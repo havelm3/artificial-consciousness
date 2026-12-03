@@ -60,6 +60,11 @@
 
 ### M4 — hybridní vazba
 
+`scripts/check-hybrid-reference.ps1` ověřuje místní Cognia runner na
+instalovaném příkladu 44. Vstupy jsou dva předem zaznamenané podněty.
+Příklad ověřuje typovaný přenos mezi DPSH a Transformerem. Amy potřebuje
+vlastní deklaraci systému, mapování portů a manifest s hashi artefaktů.
+
 - zmrazit Transformer a trénovat pouze projekční adaptér;
 - přenášet omezený embedding, identitu adaptéru a confidence;
 - vracet návrh přes pojmenovanou interní modalitu, kde jej DPSH může potvrdit,
