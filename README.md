@@ -33,6 +33,11 @@ předchozí `language.ctm` přes `--init`. Pro nestandardní instalaci použijte
 `--bin-dir` s cestou ke složce obsahující Cognia CLI. Stupeň 0 obsahuje
 jen jednotlivá slova a má vlastní validační a testovací slova. Stupeň 1
 přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovacího postupu.
+
+Česká sada v `training/data` vychází z běžných věcí a situací. U stejného
+předmětu přechází od slova „hruška“ k popisu „zelená hruška“, větě „Vidím
+zelenou hrušku.“ a otázce s odpovědí „Co vidíš? Vidím hrušku.“ Nové
+validační a testovací lekce používají vlastní seznamy předmětů.
 Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
 můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
