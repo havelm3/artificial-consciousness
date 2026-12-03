@@ -123,6 +123,14 @@ zvýšilo validační ztrátu z 3,619 na 3,781. Cognia kandidáta neschválila a
 neuložila, takže zůstává předchozí checkpoint a sonda odpovědí se na
 kandidátovi nespustila.
 
+Kontrola kapacity `--capacity-probe` záměrně používá tři stejné známé
+scény pro fit a měření. Při shodných datech, tokenizéru, seedu 42,
+256 krocích, rychlosti 0,003 a okně 24 měla šířka 32 ztrátu 0,709
+a šířka 64 ztrátu 0,109. Sonda `--suite position --split known`
+naměřila u obou 0/3 přesných odpovědí. Širší model lépe fituje známé
+tréninkové úseky. Příčina rozdílu mezi ztrátou a generováním zůstává otevřená.
+Tento záměrný test zapamatování se nepočítá jako validace domény.
+
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
 - postupovat po stupních kurikula a ukládat nejlepší i poslední checkpoint;

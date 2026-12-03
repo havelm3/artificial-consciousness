@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 from uuid import uuid4
 
-from home_position import POSITION_CASES, position_chat_prompt, position_prompt
+from home_position import CAPACITY_CASES, POSITION_CASES, position_chat_prompt, position_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +20,8 @@ def main():
     parser.add_argument("--assistant-only", action="store_true", help="Train only on answer spans for poloha-doma.")
     parser.add_argument("--position-bpe", action="store_true", help="Train a 320-token BPE tokenizer from this run's training corpus.")
     parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
+    parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--capacity-probe", action="store_true", help="Fit three known examples and score those same examples.")
     parser.add_argument("--position-phase", choices=("all", "stated"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
@@ -33,6 +35,11 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
     bpe = args.position_bpe or args.position_tokenizer is not None
+    if args.position_width != 32 and not bpe:
+        parser.error("--position-width 64 requires a position tokenizer")
+    if args.capacity_probe and (not args.position_tokenizer or args.assistant_only or args.init
+                                or args.evaluate or args.random_baseline):
+        parser.error("--capacity-probe requires a reused tokenizer and a fresh plain-text model")
     if bpe and (args.lesson != "poloha-doma" or args.stage != 5 or args.percept_model):
         parser.error("The position tokenizer requires --lesson poloha-doma --stage 5 and a text model.")
     if args.position_bpe and (args.init or args.position_tokenizer or args.evaluate or args.random_baseline):
@@ -54,7 +61,7 @@ def main():
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
     if bpe:
-        model_name = "amy_position_bpe.cognia"
+        model_name = "amy_position_bpe_wide.cognia" if args.position_width == 64 else "amy_position_bpe.cognia"
     model = ROOT / "cognia" / model_name
     initial = args.init.resolve(strict=True) if args.init else None
     run = ROOT / "snapshots/transformer" / uuid4().hex
@@ -63,10 +70,16 @@ def main():
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
-    evaluation_split = "test" if evaluate_only else "validation"
+    evaluation_split = "known" if args.capacity_probe else "test" if evaluate_only else "validation"
     for split in ("train", evaluation_split):
-        source = ROOT / f"training/data/curriculum-{split}.jsonl"
-        rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
+        if args.capacity_probe:
+            rows = [
+                {"text": f"{position_prompt(scene, question)} {answer}", "stage": 5, "lesson": "poloha-doma"}
+                for scene, question, answer in CAPACITY_CASES
+            ]
+        else:
+            source = ROOT / f"training/data/curriculum-{split}.jsonl"
+            rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
         corpus = "\n".join(
             row["text"] for row in rows
             if row["stage"] <= args.stage and (args.lesson is None or row.get("lesson") == args.lesson)
@@ -101,7 +114,8 @@ def main():
         command.append("--assistant-only")
     if evaluate_only:
         command.append("--dry-run")
-    mode = "random-baseline" if args.random_baseline else "evaluate" if args.evaluate else "train"
+    mode = ("capacity-probe" if args.capacity_probe else "random-baseline" if args.random_baseline
+            else "evaluate" if args.evaluate else "train")
     manifest = {"stage": args.stage, "lesson": args.lesson, "position_phase": args.position_phase,
                 "evaluation_split": evaluation_split,
                 "mode": mode, "command": command, "sha256": {

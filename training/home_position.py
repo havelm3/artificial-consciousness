@@ -49,5 +49,8 @@ def position_prompt(scene, question):
     return f"{scene} {question}"
 
 
+CAPACITY_CASES = tuple(POSITION_CASES["train"][index] for index in (0, 1, 8))
+
+
 def position_chat_prompt(text):
     return f"<|user|>\n{text}\n<|eot|>\n<|assistant|>\n"
