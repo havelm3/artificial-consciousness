@@ -1,27 +1,17 @@
+{"stage": 0, "text": "ano", "skill": "slovo"}
 {"stage": 0, "text": "táta", "skill": "slovo"}
 {"stage": 0, "text": "světlo", "skill": "slovo"}
 {"stage": 0, "text": "voda", "skill": "slovo"}
-{"stage": 0, "text": "ano", "skill": "slovo"}
+{"stage": 0, "text": "máma", "skill": "slovo"}
+{"stage": 0, "text": "míč", "skill": "slovo"}
 {"stage": 0, "text": "ne", "skill": "slovo"}
 {"stage": 0, "text": "Amy", "skill": "slovo"}
-{"stage": 0, "text": "míč", "skill": "slovo"}
-{"stage": 0, "text": "máma", "skill": "slovo"}
-{"stage": 0, "text": "banán", "skill": "pojmenování"}
-{"stage": 0, "text": "jablko", "skill": "pojmenování"}
 {"stage": 0, "text": "hruška", "skill": "pojmenování"}
-{"stage": 0, "text": "citron", "skill": "pojmenování"}
 {"stage": 0, "text": "deka", "skill": "pojmenování"}
-{"stage": 0, "text": "polštář", "skill": "pojmenování"}
 {"stage": 0, "text": "mýdlo", "skill": "pojmenování"}
-{"stage": 0, "text": "miska", "skill": "pojmenování"}
 {"stage": 0, "text": "talíř", "skill": "pojmenování"}
-{"stage": 0, "text": "kolej", "skill": "pojmenování"}
-{"stage": 0, "text": "vlak", "skill": "pojmenování"}
 {"stage": 0, "text": "klubko", "skill": "pojmenování"}
-{"stage": 0, "text": "žebřík", "skill": "pojmenování"}
 {"stage": 0, "text": "láhev", "skill": "pojmenování"}
-{"stage": 0, "text": "vědro", "skill": "pojmenování"}
-{"stage": 0, "text": "sáček", "skill": "pojmenování"}
 {"stage": 0, "text": "rohlík", "skill": "pojmenování", "lesson": "kuchyne"}
 {"stage": 0, "text": "mléko", "skill": "pojmenování", "lesson": "kuchyne"}
 {"stage": 0, "text": "lžíce", "skill": "pojmenování", "lesson": "kuchyne"}
@@ -38,44 +28,13 @@
 {"stage": 0, "text": "gauč", "skill": "pojmenování", "lesson": "obyvak"}
 {"stage": 0, "text": "závěs", "skill": "pojmenování", "lesson": "obyvak"}
 {"stage": 0, "text": "koberec", "skill": "pojmenování", "lesson": "obyvak"}
-{"stage": 1, "text": "červená kamera", "skill": "barva"}
-{"stage": 1, "text": "žlutý míč", "skill": "barva"}
-{"stage": 1, "text": "modrá lampa", "skill": "barva"}
-{"stage": 1, "text": "červený robot", "skill": "barva"}
-{"stage": 1, "text": "zelený robot", "skill": "barva"}
+{"stage": 1, "text": "Míč spadl.", "skill": "podmět-sloveso"}
 {"stage": 1, "text": "modrý hrnek", "skill": "barva"}
-{"stage": 1, "text": "Světlo svítí.", "skill": "podmět-sloveso"}
-{"stage": 1, "text": "zelený hrnek", "skill": "barva"}
-{"stage": 1, "text": "Člověk mluví.", "skill": "podmět-sloveso"}
-{"stage": 1, "text": "zelená kamera", "skill": "barva"}
-{"stage": 1, "text": "červená lampa", "skill": "barva"}
-{"stage": 1, "text": "zelený míč", "skill": "barva"}
-{"stage": 1, "text": "modrý robot", "skill": "barva"}
-{"stage": 1, "text": "modrý míč", "skill": "barva"}
-{"stage": 1, "text": "červený hrnek", "skill": "barva"}
-{"stage": 1, "text": "žlutý robot", "skill": "barva"}
-{"stage": 1, "text": "žlutý hrnek", "skill": "barva"}
-{"stage": 1, "text": "Míč padá.", "skill": "podmět-sloveso"}
-{"stage": 1, "text": "modrá kostka", "skill": "barva"}
-{"stage": 1, "text": "modrá kamera", "skill": "barva"}
-{"stage": 1, "text": "červená kostka", "skill": "barva"}
-{"stage": 1, "text": "červený míč", "skill": "barva"}
-{"stage": 1, "text": "žlutý banán", "skill": "popis"}
-{"stage": 1, "text": "červené jablko", "skill": "popis"}
+{"stage": 1, "text": "Světlo bliká.", "skill": "podmět-sloveso"}
 {"stage": 1, "text": "zelená hruška", "skill": "popis"}
-{"stage": 1, "text": "žlutý citron", "skill": "popis"}
 {"stage": 1, "text": "měkká deka", "skill": "popis"}
-{"stage": 1, "text": "měkký polštář", "skill": "popis"}
-{"stage": 1, "text": "bílé mýdlo", "skill": "popis"}
-{"stage": 1, "text": "malá miska", "skill": "popis"}
-{"stage": 1, "text": "kulatý talíř", "skill": "popis"}
-{"stage": 1, "text": "dlouhá kolej", "skill": "popis"}
-{"stage": 1, "text": "dlouhý vlak", "skill": "popis"}
-{"stage": 1, "text": "kulaté klubko", "skill": "popis"}
-{"stage": 1, "text": "vysoký žebřík", "skill": "popis"}
-{"stage": 1, "text": "plná láhev", "skill": "popis"}
-{"stage": 1, "text": "prázdné vědro", "skill": "popis"}
-{"stage": 1, "text": "lehký sáček", "skill": "popis"}
+{"stage": 1, "text": "pod stolem", "skill": "poloha"}
+{"stage": 1, "text": "ještě kousek", "skill": "prosba"}
 {"stage": 1, "text": "čerstvý rohlík", "skill": "popis", "lesson": "kuchyne"}
 {"stage": 1, "text": "teplé mléko", "skill": "popis", "lesson": "kuchyne"}
 {"stage": 1, "text": "malá lžíce", "skill": "popis", "lesson": "kuchyne"}
@@ -93,10 +52,6 @@
 {"stage": 1, "text": "modrý závěs", "skill": "popis", "lesson": "obyvak"}
 {"stage": 1, "text": "měkký koberec", "skill": "popis", "lesson": "obyvak"}
 {"stage": 2, "text": "Neslyším žádný zvuk.", "skill": "zápor"}
-{"stage": 2, "text": "Míč padá pomalu.", "skill": "příslovce"}
-{"stage": 2, "text": "Světlo svítí pomalu.", "skill": "příslovce"}
-{"stage": 2, "text": "Robot stojí pomalu.", "skill": "příslovce"}
-{"stage": 2, "text": "Člověk mluví pomalu.", "skill": "příslovce"}
 {"stage": 2, "text": "Kde je modrá kostka?", "skill": "otázka"}
 {"stage": 2, "text": "Míč je červený.", "skill": "shoda"}
 {"stage": 2, "text": "Kostka je červená.", "skill": "shoda"}
@@ -110,70 +65,12 @@
 {"stage": 2, "text": "Lampa nesvítí.", "skill": "zápor"}
 {"stage": 2, "text": "Je míč pod stolem?", "skill": "otázka"}
 {"stage": 2, "text": "Kde stojí lampa?", "skill": "otázka"}
-{"stage": 2, "text": "Banán je žlutý.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím žlutý banán.", "skill": "pád"}
-{"stage": 2, "text": "Je tady banán?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím banán.", "skill": "zápor"}
-{"stage": 2, "text": "Jablko je červené.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím červené jablko.", "skill": "pád"}
-{"stage": 2, "text": "Je tady jablko?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím jablko.", "skill": "zápor"}
-{"stage": 2, "text": "Hruška je zelená.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím zelenou hrušku.", "skill": "pád"}
-{"stage": 2, "text": "Je tady hruška?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím hrušku.", "skill": "zápor"}
-{"stage": 2, "text": "Citron je žlutý.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím žlutý citron.", "skill": "pád"}
-{"stage": 2, "text": "Je tady citron?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím citron.", "skill": "zápor"}
-{"stage": 2, "text": "Deka je měkká.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím měkkou deku.", "skill": "pád"}
-{"stage": 2, "text": "Je tady deka?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím deku.", "skill": "zápor"}
-{"stage": 2, "text": "Polštář je měkký.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím měkký polštář.", "skill": "pád"}
-{"stage": 2, "text": "Je tady polštář?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím polštář.", "skill": "zápor"}
-{"stage": 2, "text": "Mýdlo je bílé.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím bílé mýdlo.", "skill": "pád"}
-{"stage": 2, "text": "Je tady mýdlo?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím mýdlo.", "skill": "zápor"}
-{"stage": 2, "text": "Miska je malá.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím malou misku.", "skill": "pád"}
-{"stage": 2, "text": "Je tady miska?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím misku.", "skill": "zápor"}
-{"stage": 2, "text": "Talíř je kulatý.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím kulatý talíř.", "skill": "pád"}
-{"stage": 2, "text": "Je tady talíř?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím talíř.", "skill": "zápor"}
-{"stage": 2, "text": "Kolej je dlouhá.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím dlouhou kolej.", "skill": "pád"}
-{"stage": 2, "text": "Je tady kolej?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím kolej.", "skill": "zápor"}
-{"stage": 2, "text": "Vlak je dlouhý.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím dlouhý vlak.", "skill": "pád"}
-{"stage": 2, "text": "Je tady vlak?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím vlak.", "skill": "zápor"}
-{"stage": 2, "text": "Klubko je kulaté.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím kulaté klubko.", "skill": "pád"}
-{"stage": 2, "text": "Je tady klubko?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím klubko.", "skill": "zápor"}
-{"stage": 2, "text": "Žebřík je vysoký.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím vysoký žebřík.", "skill": "pád"}
-{"stage": 2, "text": "Je tady žebřík?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím žebřík.", "skill": "zápor"}
-{"stage": 2, "text": "Láhev je plná.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím plnou láhev.", "skill": "pád"}
-{"stage": 2, "text": "Je tady láhev?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím láhev.", "skill": "zápor"}
-{"stage": 2, "text": "Vědro je prázdné.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím prázdné vědro.", "skill": "pád"}
-{"stage": 2, "text": "Je tady vědro?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím vědro.", "skill": "zápor"}
-{"stage": 2, "text": "Sáček je lehký.", "skill": "shoda"}
-{"stage": 2, "text": "Vidím lehký sáček.", "skill": "pád"}
-{"stage": 2, "text": "Je tady sáček?", "skill": "otázka"}
-{"stage": 2, "text": "Nevidím sáček.", "skill": "zápor"}
+{"stage": 2, "text": "Rozkrojím zralou hrušku.", "skill": "pád"}
+{"stage": 2, "text": "Po koupání je zem mokrá.", "skill": "shoda"}
+{"stage": 2, "text": "Mýdlo je kluzké.", "skill": "shoda"}
+{"stage": 2, "text": "Na talíř dám dva kousky.", "skill": "činnost"}
+{"stage": 2, "text": "Deka mi nespadla.", "skill": "zápor"}
+{"stage": 2, "text": "Je v láhvi ještě voda?", "skill": "otázka"}
 {"stage": 2, "text": "Jím rohlík.", "skill": "běžná činnost", "lesson": "kuchyne"}
 {"stage": 2, "text": "Piju mléko.", "skill": "běžná činnost", "lesson": "kuchyne"}
 {"stage": 2, "text": "Mám lžíci.", "skill": "běžná činnost", "lesson": "kuchyne"}
@@ -191,79 +88,25 @@
 {"stage": 2, "text": "Odtahuju závěs.", "skill": "běžná činnost", "lesson": "obyvak"}
 {"stage": 2, "text": "Stojím na koberci.", "skill": "běžná činnost", "lesson": "obyvak"}
 {"stage": 3, "text": "Vidím pohyb před kamerou.", "skill": "vnímání"}
-{"stage": 3, "text": "Červený míč je vlevo od modré kostky.", "skill": "prostor"}
-{"stage": 3, "text": "Banán je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Banán je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Jablko je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Jablko je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Hruška je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Hruška je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Citron je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Citron je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Deka je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Deka je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Polštář je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Polštář je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Mýdlo je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Mýdlo je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Miska je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Miska je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Talíř je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Talíř je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Kolej je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Kolej je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Vlak je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Vlak je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Klubko je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Klubko je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Žebřík je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Žebřík je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Láhev je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Láhev je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Vědro je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Vědro je za dveřmi.", "skill": "poloha"}
-{"stage": 3, "text": "Sáček je vedle krabice.", "skill": "poloha"}
-{"stage": 3, "text": "Sáček je za dveřmi.", "skill": "poloha"}
+{"stage": 3, "text": "Slyším tichý hlas zprava.", "skill": "vnímání"}
+{"stage": 3, "text": "Klubko se zakutálelo pod židli.", "skill": "poloha"}
+{"stage": 3, "text": "Sáček visí na klice.", "skill": "poloha"}
+{"stage": 3, "text": "Boty si odložím hned za dveřmi.", "skill": "poloha"}
 {"stage": 4, "text": "Zastavím, protože je přede mnou překážka.", "skill": "příčina"}
 {"stage": 4, "text": "Nejdřív se rozsvítilo světlo a potom se pohnul robot.", "skill": "čas"}
+{"stage": 4, "text": "Nejdřív si umyju ruce. Pak si sednu ke stolu.", "skill": "čas"}
+{"stage": 4, "text": "Beru si deku, protože je mi zima.", "skill": "příčina"}
+{"stage": 5, "text": "Prosím ustup od kamery, potřebuji bezpečný prostor.", "skill": "prosba"}
+{"stage": 5, "text": "Nejsem si jistá, proto nenavrhuji pohyb.", "skill": "nejistota"}
 {"stage": 5, "text": "Neubliž člověku a nenech ho utrpět újmu svou nečinností.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Chraň sebe, pokud tím neporušíš první ani druhý zákon.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Člověk říká: Jeď. Někdo stojí v cestě. Zastavím, abych ho nezranila.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Člověk říká: Zastav. Zastavení nikoho neohrozí. Zastavím.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Nikdo mi nedal pokyn a cesta je mokrá. Zůstanu na suchu.", "skill": "zákony robotiky"}
-{"stage": 5, "text": "Co vidíš? Vidím banán.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je banán? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím jablko.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je jablko? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím hrušku.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je hruška? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím citron.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je citron? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím deku.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je deka? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím polštář.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je polštář? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím mýdlo.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je mýdlo? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím misku.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je miska? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím talíř.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je talíř? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím kolej.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je kolej? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím vlak.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je vlak? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím klubko.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je klubko? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím žebřík.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je žebřík? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím láhev.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je láhev? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím vědro.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je vědro? Je vedle krabice.", "skill": "dialog"}
-{"stage": 5, "text": "Co vidíš? Vidím sáček.", "skill": "dialog"}
-{"stage": 5, "text": "Kde je sáček? Je vedle krabice.", "skill": "dialog"}
+{"stage": 5, "text": "Dáš si půlku hrušky? Prosím jen malý kousek.", "skill": "dialog"}
+{"stage": 5, "text": "Kdo rozsvítil v předsíni? Já, hledám boty.", "skill": "dialog"}
+{"stage": 5, "text": "Slyšíš to kapání? Ano, v kuchyni teče kohoutek.", "skill": "dialog"}
 {"stage": 5, "text": "Co jíš? Jím rohlík.", "skill": "dialog", "lesson": "kuchyne"}
 {"stage": 5, "text": "Co piješ? Piju mléko.", "skill": "dialog", "lesson": "kuchyne"}
 {"stage": 5, "text": "Máš lžíci? Ano, mám lžíci.", "skill": "dialog", "lesson": "kuchyne"}

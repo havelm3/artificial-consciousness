@@ -35,8 +35,9 @@ jen jednotlivá slova a má vlastní validační a testovací slova. Stupeň 1
 přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovacího postupu.
 
 Česká sada v `training/data` vychází z běžných věcí a situací. U stejného
-předmětu přechází od slova „hruška“ k popisu „zelená hruška“, větě „Vidím
-zelenou hrušku.“ a otázce s odpovědí „Co vidíš? Vidím hrušku.“ Nové
+předmětu přechází od slova „hruška“ k popisu „zelená hruška“, větě
+„Rozkrojím zralou hrušku.“ a rozhovoru „Dáš si půlku hrušky? Prosím jen
+malý kousek.“ Věty jsou napsané jednotlivě. Nové
 validační a testovací lekce používají vlastní seznamy předmětů.
 
 Domácí lekce pokrývají kuchyni, koupelnu, pokoj a obývák. Každá obsahuje

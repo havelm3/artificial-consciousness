@@ -10,12 +10,12 @@ HOME_LESSONS = {
             ("polévka", "teplá polévka", "Jím polévku.", "Chceš polévku? Ano, prosím."),
         ],
         "validation": [
-            ("čaj", "teplý čaj", "Piju čaj.", "Co piješ? Piju čaj."),
-            ("chléb", "čerstvý chléb", "Jím chléb.", "Chceš chléb? Ano, prosím."),
+            ("čaj", "teplý čaj", "Čaj už vychladl.", "Naliješ mi čaj? Ano, podej mi hrnek."),
+            ("chléb", "čerstvý chléb", "Mažu si chléb.", "Co si dáš k večeři? Chléb s máslem."),
         ],
         "test": [
             ("kakao", "teplé kakao", "Piju kakao.", "Co piješ? Piju kakao."),
-            ("sýr", "měkký sýr", "Jím sýr.", "Co jíš? Jím sýr."),
+            ("sýr", "měkký sýr", "Sýr je v lednici.", "Kde najdu sýr? Podívej se do lednice."),
         ],
     },
     "koupelna": {
@@ -26,7 +26,7 @@ HOME_LESSONS = {
             ("pasta", "zubní pasta", "Čistím si zuby.", "Co děláš? Čistím si zuby."),
         ],
         "validation": [
-            ("vana", "bílá vana", "Sedím ve vaně.", "Kde jsi? Jsem ve vaně."),
+            ("vana", "bílá vana", "Napouštím vanu.", "Je voda ve vaně teplá? Je tak akorát."),
             ("hřeben", "malý hřeben", "Češu si vlasy.", "Co děláš? Češu si vlasy."),
         ],
         "test": [
@@ -46,7 +46,7 @@ HOME_LESSONS = {
             ("panenka", "malá panenka", "Hraju si s panenkou.", "S čím si hraješ? S panenkou."),
         ],
         "test": [
-            ("plyšák", "měkký plyšák", "Držím plyšáka.", "Co držíš? Držím plyšáka."),
+            ("plyšák", "měkký plyšák", "Plyšák spadl na zem.", "Kde máš plyšáka? Už ho držím."),
             ("budík", "malý budík", "Budík zvoní.", "Co zvoní? Zvoní budík."),
         ],
     },

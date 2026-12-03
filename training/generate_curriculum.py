@@ -13,22 +13,13 @@ SEED = 20261203
 
 
 def rows() -> list[dict]:
-    colours = [("červený", "červená"), ("modrý", "modrá"), ("zelený", "zelená"), ("žlutý", "žlutá")]
-    masculine = ["míč", "hrnek", "robot"]
-    feminine = ["kostka", "lampa", "kamera"]
-    actions = [("robot", "stojí"), ("míč", "padá"), ("člověk", "mluví"), ("světlo", "svítí")]
     data: list[dict] = []
     for word in ["ano", "ne", "máma", "táta", "Amy", "míč", "voda", "světlo"]:
         data.append({"stage": 0, "text": word, "skill": "slovo"})
-    for cm, cf in colours:
-        for noun in masculine:
-            data.append({"stage": 1, "text": f"{cm} {noun}", "skill": "barva"})
-        for noun in feminine:
-            data.append({"stage": 1, "text": f"{cf} {noun}", "skill": "barva"})
-    for subject, verb in actions:
-        data.append({"stage": 1, "text": f"{subject.capitalize()} {verb}.", "skill": "podmět-sloveso"})
-        data.append({"stage": 2, "text": f"{subject.capitalize()} {verb} pomalu.", "skill": "příslovce"})
     data.extend([
+        {"stage": 1, "text": "modrý hrnek", "skill": "barva"},
+        {"stage": 1, "text": "Světlo bliká.", "skill": "podmět-sloveso"},
+        {"stage": 1, "text": "Míč spadl.", "skill": "podmět-sloveso"},
         {"stage": 2, "text": "Vidím červený míč.", "skill": "SVO"},
         {"stage": 2, "text": "Neslyším žádný zvuk.", "skill": "zápor"},
         {"stage": 2, "text": "Kde je modrá kostka?", "skill": "otázka"},

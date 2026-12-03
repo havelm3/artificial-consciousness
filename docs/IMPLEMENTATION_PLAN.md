@@ -60,6 +60,10 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 
 ### M2 — samostatný Transformer
 
+Aktuální revize má 235 příkladů. Věty a dialogy v dětských a domácích
+lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
+duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
+
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
 - postupovat po stupních kurikula a ukládat nejlepší i poslední checkpoint;
