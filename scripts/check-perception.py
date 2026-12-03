@@ -1,7 +1,8 @@
-"""Replay a synthetic sensory sample through the installed Cognia DPSH runner."""
+"""Replay a sensory sample through the installed Cognia DPSH runner."""
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -11,10 +12,34 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def snapshot_values(snapshot):
+    if snapshot["schema"] != "amy-runtime-state-v1":
+        raise ValueError("Neočekávané schéma snapshotu.")
+    vision = snapshot["sensors"]["vision"]
+    audio = snapshot["sensors"]["audio"]
+    channels = [vision["red_green"], vision["blue_yellow"], vision["motion"],
+                audio["onset"], audio["low"], audio["mid"], audio["high"]]
+    for index, value in enumerate(channels):
+        minimum = -1 if index < 2 else 0
+        if type(value) not in (int, float) or not minimum <= value <= 1 or not math.isfinite(value):
+            raise ValueError("Senzorická hodnota je mimo rozsah kontraktu.")
+    return channels[:4] + [sum(channels[4:]) / 3]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
+    parser.add_argument("--snapshot", type=Path)
     args = parser.parse_args()
+    values = [0.7, -0.3, 0.6, 0.5, 0.2]
+    source = {"kind": "synthetic"}
+    if args.snapshot:
+        try:
+            data = args.snapshot.read_bytes()
+            values = snapshot_values(json.loads(data))
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.error(f"Neplatný snapshot: {error}")
+        source = {"kind": "runtime-snapshot", "sha256": hashlib.sha256(data).hexdigest()}
     runner = (args.bin_dir / "cognia_system_run.exe").resolve(strict=True)
     run = ROOT / "snapshots/dpsh" / f"amy-perception-{uuid4().hex}"
     run.mkdir(parents=True)
@@ -44,7 +69,8 @@ def main():
     write_json("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmyPerception",
                                   "system_graph_hash": 7049958741222893048, "engines": engines})
     write_json("input.jsonl", {"schema": "cognia-input-v1", "engine": "stimulus",
-                               "time": 1, "values": [0.7, -0.3, 0.6, 0.5, 0.2]})
+                               "time": 1, "values": values})
+    write_json("input-source.json", source)
     print(run, flush=True)
     return subprocess.run([
         str(runner), "--system", str(ROOT / "cognia/amy_perception.system.cognia"),
