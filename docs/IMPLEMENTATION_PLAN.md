@@ -74,12 +74,28 @@ Pořadí pravidel pro schvalování akcí:
 2. Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.
 3. Chraň vlastní existenci, pokud tím neporušíš první ani druhý zákon.
 
-České příklady jsou součástí 5. lekce. Schvalování motorických návrhů
-podle těchto priorit je samostatný krok M5.
+České příklady v 5. lekci učí Transformer rozpoznat konflikt a vysvětlit
+rozhodnutí. Schválení motorického návrhu provádí samostatná kontrola mimo
+DPSH a Transformer. Každý návrh z webu, API i modelu projde stejnou kontrolou.
 
-- zachovat fail-closed kontrakt a hardwarový `STOP` mimo neuronovou síť;
-- přidat simulátor a watchdog před fyzickým adaptérem;
-- fyzické `MOVE` povolit jen po explicitním zapnutí operátorem.
+1. Zavést strukturovaný návrh akce se zdrojem, časem a platností příkazu.
+   Kontrola použije aktuální senzorický stav a dostupnost nezávislého bezpečného
+   zásahu. Při chybějících, rozporných nebo zastaralých datech zablokuje pohyb,
+   ohlásí nejistotu a vyžádá zásah operátora.
+2. Vyhodnotit riziko újmy člověku při provedení návrhu i při nečinnosti. Při
+   konfliktu zvolit ověřený ochranný krok dostupný v dané situaci, například
+   zastavení a varování. Příkaz člověka schválit, pokud projde prvním zákonem.
+   Ochranu robota zohlednit v prostoru, který ponechávají první dva zákony.
+3. Do webové konzole zapsat původní návrh, rozhodnutí, rozhodující zákon
+   a důvod. Výsledek musí jít přehrát se stejnými vstupy. Virtuální chemie
+   může měnit návrhy modelu, ale kontrola zákonů vychází z evidovaných vstupů
+   a pevných priorit.
+4. V simulaci otestovat bezpečný příkaz, příkaz ohrožující člověka, riziko
+   při nečinnosti, konflikt ochrany robota s příkazem a výpadek senzoru.
+   U každého scénáře ověřit rozhodnutí i záznam v konzoli.
+5. Před připojením fyzického adaptéru ověřit nezávislý nouzový `STOP`,
+   watchdog a výchozí zákaz pohybu. Fyzické `MOVE` vyžaduje explicitní
+   zapnutí operátorem a úspěšnou kontrolu návrhu.
 
 ## Snapshoty a reprodukovatelnost
 
