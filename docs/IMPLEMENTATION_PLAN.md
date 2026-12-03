@@ -77,7 +77,9 @@ kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
 | 43 | 258,231 | 255,799 |
 
 Test obsahuje 162 bajtových tokenů. Výsledek měří predikci dalšího tokenu.
-Zvládnutí české gramatiky zbývá ověřit cílenými sondami.
+Příkaz `python training/probe_grammar.py cesta.ctm` navíc srovná ztrátu
+správné a chybné shody ve třech dvojicích stejně dlouhých vět. Po 32 krocích
+se seedem 42 model upřednostnil správnou variantu v jedné ze tří dvojic.
 
 ### M3 — DPSH percepční experiment
 
