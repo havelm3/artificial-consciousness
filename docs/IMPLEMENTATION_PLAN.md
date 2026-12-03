@@ -156,6 +156,11 @@ známým hrnkem tak odpověděl správně v 1/1. Opakování kontroly kapacity n
 třech známých scénách dalo 1/3 pro šířku 32 a 3/3 pro šířku 64.
 Textový checkpoint BPE naučený na 24 scénách měl přes HTTP přesnost
 0/4 na validaci a 0/6 na testu. Brána pro postup stále není splněná.
+Širší model 64 následně trénoval od nuly na všech 24 scénách se stejným
+tokenizérem BPE, 160 kroky, rychlostí 0,003, oknem 48 a seedem 42.
+Cognia checkpoint schválila po poklesu validační ztráty z 5,773 na 3,660.
+Přes UTF-8 odpověděl přesně v 0/24 známých a 0/4 validačních scénách.
+Oddělený test nebyl pro tento checkpoint spuštěn.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
