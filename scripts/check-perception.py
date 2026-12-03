@@ -23,7 +23,7 @@ def snapshot_values(snapshot):
         minimum = -1 if index < 2 else 0
         if type(value) not in (int, float) or not minimum <= value <= 1 or not math.isfinite(value):
             raise ValueError("Senzorická hodnota je mimo rozsah kontraktu.")
-    return channels[:4] + [sum(channels[4:]) / 3]
+    return channels
 
 
 def main():
@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--snapshot", type=Path)
     args = parser.parse_args()
-    values = [0.7, -0.3, 0.6, 0.5, 0.2]
+    values = [0.7, -0.3, 0.6, 0.5, 0.1, 0.2, 0.3]
     source = {"kind": "synthetic"}
     if args.snapshot:
         try:
@@ -57,7 +57,7 @@ def main():
         "schema": "cognia-dpsh-engine-v1", "network": "AmyFunctionalCenters",
         "backend": "cpu", "seed": 42, "horizon_ns": 20000000,
         "inputs": {"sensory": ["colour_red_green", "colour_blue_yellow",
-                               "luminance_motion", "audio_onset", "audio_bands"]},
+                               "luminance_motion", "audio_onset", "audio_low", "audio_mid", "audio_high"]},
         "outputs": {"salience": "Brain.amygdala"},
     })
     engines = []
@@ -67,7 +67,7 @@ def main():
             components.append(component("brain.cognia", "declaration"))
         engines.append({"id": engine, "config_hash": config, "components": components})
     write_json("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmyPerception",
-                                  "system_graph_hash": 7049958741222893048, "engines": engines})
+                                  "system_graph_hash": 7847022780844597512, "engines": engines})
     write_json("input.jsonl", {"schema": "cognia-input-v1", "engine": "stimulus",
                                "time": 1, "values": values})
     write_json("input-source.json", source)

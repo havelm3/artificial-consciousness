@@ -2,11 +2,11 @@ cognia "1.0";
 
 system AmyPerception {
     engine stimulus using sync config "amy-source-v1" {
-        output out schema "Signal/1" shape [5] dtype float32 clock dpsh;
+        output out schema "Signal/1" shape [7] dtype float32 clock dpsh;
     }
 
     engine brain using dpsh config "amy-brain-v1" {
-        input sensory schema "Signal/1" shape [5] dtype float32 clock dpsh;
+        input sensory schema "Signal/1" shape [7] dtype float32 clock dpsh;
         output salience schema "Signal/1" shape [12] dtype float32 clock dpsh;
     }
 

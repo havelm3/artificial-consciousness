@@ -34,7 +34,9 @@ modality colour_red_green { delay: 1 ms; gain: 4.0; target: Brain.visual_colour;
 modality colour_blue_yellow { delay: 1 ms; gain: 4.0; target: Brain.visual_colour; }
 modality luminance_motion { delay: 1 ms; gain: 4.0; target: Brain.visual_motion; }
 modality audio_onset { delay: 1 ms; gain: 3.0; target: Brain.auditory; }
-modality audio_bands { delay: 2 ms; gain: 3.0; target: Brain.auditory; }
+modality audio_low { delay: 2 ms; gain: 3.0; target: Brain.auditory_low; }
+modality audio_mid { delay: 2 ms; gain: 3.0; target: Brain.auditory_mid; }
+modality audio_high { delay: 2 ms; gain: 3.0; target: Brain.auditory_high; }
 modality report_proposal { delay: 1 ms; gain: 2.0; target: Brain.language_proposal; }
 modality external_chemistry { delay: 1 ms; gain: 1.0; target: Brain.homeostasis; }
 
@@ -49,6 +51,9 @@ module AmyBrain {
         visual_colour: CenterCell[24];
         visual_motion: CenterCell[16];
         auditory: CenterCell[24];
+        auditory_low: CenterCell[8];
+        auditory_mid: CenterCell[8];
+        auditory_high: CenterCell[8];
         amygdala: CenterCell[12];
         hippocampus: CenterCell[16];
         prefrontal: CenterCell[20];
@@ -62,6 +67,9 @@ module AmyBrain {
     connect visual_colour -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
     connect visual_motion -> thalamus { pattern: full; weight: 0.04; synapse: Fast; }
     connect auditory -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
+    connect auditory_low -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
+    connect auditory_mid -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
+    connect auditory_high -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
 
     connect thalamus -> amygdala { pattern: full; weight: 0.035; synapse: Fast; }
     connect thalamus -> hippocampus { pattern: full; weight: 0.025; synapse: Slow; }
