@@ -36,6 +36,12 @@ přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovac�
 Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
 můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
+Vygenerovaný checkpoint můžete vyzkoušet doplněním textu:
+
+```powershell
+.\scripts\generate.ps1 -Artifact .\snapshots\transformer\<run-id>\language.ctm -Prompt 'Vidím'
+```
+
 Snapshot lze vytvořit tlačítkem ve webu nebo příkazem:
 
 ```powershell
