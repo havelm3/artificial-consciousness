@@ -92,6 +92,9 @@ Sonda `probe_position_choices.py cesta.ctm` na stejné validaci porovnává
 ztrátu očekávané odpovědi, „Nevím“ a konkurenční polohy, pokud je dostupná.
 Checkpoint dal správnou odpověď na první místo v 1/4 scén. Sonda měří
 výběr z nabídky. Pro postup platí samostatné generování podle brány výše.
+Na validaci checkpoint bez korekce vybíral „Nevím“ ve všech čtyřech scénách.
+Volba `--subtract-question-only` odečte od každého skóre ztrátu stejné
+odpovědi při otázce bez popisu scény. Po této korekci zůstalo skóre 1/4.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

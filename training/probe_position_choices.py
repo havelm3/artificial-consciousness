@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
+    parser.add_argument("--subtract-question-only", action="store_true")
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
@@ -45,6 +46,7 @@ def main():
 
     cases = POSITION_CASES["validation"]
     rows = []
+    question_only = {}
     for index, (scene, question, expected) in enumerate(cases):
         choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
         prompt = position_chat_prompt(position_prompt(scene, question))
@@ -52,13 +54,23 @@ def main():
             answer: score(f"{index}-{choice}", prompt + f"{answer}\n<|eot|>\n<|end|>\n")
             for choice, answer in enumerate(choices)
         }
-        best = min(losses.values())
-        winners = [answer for answer, loss in losses.items() if loss == best]
+        ranking = losses
+        if args.subtract_question_only:
+            if question not in question_only:
+                question_only[question] = {
+                    answer: score(f"question-{index}-{choice}", position_chat_prompt(question)
+                                  + f"{answer}\n<|eot|>\n<|end|>\n")
+                    for choice, answer in enumerate(choices)
+                }
+            ranking = {answer: loss - question_only[question][answer] for answer, loss in losses.items()}
+        best = min(ranking.values())
+        winners = [answer for answer, loss in ranking.items() if loss == best]
         predicted = winners[0] if len(winners) == 1 else None
         rows.append({"scene": scene, "question": question, "expected": expected,
-                     "predicted": predicted, "answer_losses": losses})
+                     "predicted": predicted, "answer_losses": losses, "ranking_scores": ranking})
     correct = sum(row["expected"] == row["predicted"] for row in rows)
     report = {"schema": "amy-position-choice-probe-v1", "split": "validation",
+              "subtract_question_only": args.subtract_question_only, "question_only_losses": question_only,
               "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
               "correct": correct, "cases": rows}
     path = run / "report.json"
