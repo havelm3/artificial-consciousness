@@ -106,7 +106,9 @@ Perplexita na stejných tematických testech před a po všech čtyřech lekcíc
 | Obývák | 16,22 | 14,95 |
 
 Každý nový tematický test obsahuje osm příkladů. Výsledek hodnotí
-predikci textu. Samostatné odpovídání na otázky zatím nebylo změřeno.
+predikci textu. Sonda `python training/probe_home_dialogue.py cesta.ctm`
+zkouší osm otázek s vodítkem v předchozí větě a kontroluje očekávaný výraz
+v prvních 32 tokenech. Před domácími lekcemi i po nich byl výsledek 0/8.
 
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
