@@ -32,6 +32,10 @@
 
 ### M1 — senzorické kontrakty
 
+Webový vstup ukládá do snapshotu mřížku 8 × 8 v řádkovém pořadí.
+Každá oblast má čtyři hodnoty v pořadí R−G, B−Y, jas a pohyb.
+Stávající DPSH přehrávač zatím používá souhrnné kanály.
+
 - [x] nahradit jednoduchý RGB frontend opponentními kanály R−G, B−Y,
   luminancí a pohybem;
 - [x] rozdělit audio frontend na energii, onset a nízké/střední/vysoké pásmo;

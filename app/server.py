@@ -113,9 +113,18 @@ class BrainState:
         with self.lock:
             if kind not in self.sensors:
                 raise ValueError("Neznámý senzor")
+            grid = data.get("grid") if kind == "vision" else None
+            if grid is not None:
+                if not isinstance(grid, list) or len(grid) != 256 or any(
+                    type(value) not in (int, float)
+                    or not (-1 if index % 4 < 2 else 0) <= value <= 1
+                    for index, value in enumerate(grid)
+                ):
+                    raise ValueError("Obrazová mřížka musí mít 8 × 8 oblastí po čtyřech kanálech.")
+                self.sensors[kind]["grid"] = tuple(grid)
             values = {}
             for key, value in data.items():
-                if key in self.sensors[kind] and type(value) in (int, float) and math.isfinite(value):
+                if key != "grid" and key in self.sensors[kind] and type(value) in (int, float) and math.isfinite(value):
                     values[key] = self.clamp(float(value))
             self.sensors[kind].update(values)
             received = time.monotonic()

@@ -6,7 +6,55 @@ function render(s){$('#uptime').textContent=`${s.uptime_s} s`;$('#centers').inne
 function signed(v){return `${v>=0?'+':''}${v.toFixed(2)}`}
 function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
 async function poll(){try{render(await (await fetch('/api/state',{cache:'no-store'})).json())}catch(e){$('#headline').textContent='Server není dostupný.'}}
-async function startCamera(){const stream=await navigator.mediaDevices.getUserMedia({video:true});const video=$('#camera');video.srcObject=stream;await video.play();$('#cameraStatus').textContent='aktivní';$('#cameraButton').disabled=true;const canvas=$('#sample'),ctx=canvas.getContext('2d',{willReadFrequently:true});cameraTimer=setInterval(async()=>{ctx.drawImage(video,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let r=0,g=0,b=0,diff=0,count=pixels.length/4;const frame=new Uint8Array(count);for(let i=0,j=0;i<pixels.length;i+=4,j++){r+=pixels[i];g+=pixels[i+1];b+=pixels[i+2];frame[j]=(pixels[i]+pixels[i+1]+pixels[i+2])/3;if(previousFrame)diff+=Math.abs(frame[j]-previousFrame[j])}previousFrame=frame;await post('/api/sensor/vision',{r:r/count/255,g:g/count/255,b:b/count/255,motion:Math.min(1,diff/count/50)})},600)}
+function visionSample(pixels, width, height, previous) {
+  const cells = Array.from({ length: 64 }, () => [0, 0, 0, 0, 0]);
+  const frame = new Float32Array(width * height);
+  let r = 0, g = 0, b = 0, movement = 0;
+  for (let i = 0; i < frame.length; i++) {
+    const red = pixels[i * 4] / 255;
+    const green = pixels[i * 4 + 1] / 255;
+    const blue = pixels[i * 4 + 2] / 255;
+    const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    frame[i] = luminance;
+    const delta = previous ? Math.abs(luminance - previous[i]) : 0;
+    const x = Math.floor((i % width) * 8 / width);
+    const y = Math.floor(Math.floor(i / width) * 8 / height);
+    const cell = cells[y * 8 + x];
+    cell[0] += red - green;
+    cell[1] += blue - (red + green) / 2;
+    cell[2] += luminance;
+    cell[3] += delta;
+    cell[4]++;
+    r += red;
+    g += green;
+    b += blue;
+    movement += delta;
+  }
+  const motion = average => Math.min(1, average * 255 / 50);
+  const grid = cells.flatMap(([rg, by, light, delta, count]) => (
+    [rg / count, by / count, light / count, motion(delta / count)]
+  ));
+  const size = frame.length;
+  return { frame, payload: { r: r / size, g: g / size, b: b / size, motion: motion(movement / size), grid } };
+}
+
+async function startCamera() {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+  const video = $('#camera');
+  video.srcObject = stream;
+  await video.play();
+  $('#cameraStatus').textContent = 'aktivní';
+  $('#cameraButton').disabled = true;
+  const canvas = $('#sample');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  cameraTimer = setInterval(async () => {
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const { frame, payload } = visionSample(pixels, canvas.width, canvas.height, previousFrame);
+    previousFrame = frame;
+    await post('/api/sensor/vision', payload);
+  }, 600);
+}
 async function startMic() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   audioContext = new AudioContext();
