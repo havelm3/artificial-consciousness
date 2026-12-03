@@ -71,6 +71,9 @@ lekcí s 20 kroky na lekci a seedem 42. Na odděleném testu lekce 2
 (556 bajtových tokenů) klesla perplexita z 258,958 na 254,172.
 V sondě rodové shody checkpoint preferoval správnou větu v jedné ze tří
 dvojic, stejně jako v prvním pokusu.
+Sonda `probe_grammar.py cesta.ctm --suite child --compare-random`
+porovnává rodovou shodu u čtyř předmětů z nové testovací sady. Checkpoint
+i nenatrénovaný model upřednostnily správný tvar ve dvou ze čtyř dvojic.
 
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží

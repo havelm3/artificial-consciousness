@@ -14,6 +14,12 @@ PAIRS = (
     ("Tužka je žlutá.", "Tužka je žlutý."),
     ("Pravítko je žluté.", "Pravítko je žlutý."),
 )
+CHILD_PAIRS = (
+    ("Ponožka je čistá.", "Ponožka je čisté."),
+    ("Meloun je velký.", "Meloun je velká."),
+    ("Koště je dlouhé.", "Koště je dlouhá."),
+    ("Houba je mokrá.", "Houba je mokré."),
+)
 
 
 def main():
@@ -22,7 +28,9 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--compare-random", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--suite", choices=["original", "child"], default="original")
     args = parser.parse_args()
+    pairs = CHILD_PAIRS if args.suite == "child" else PAIRS
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     run = ROOT / "snapshots/transformer" / f"grammar-{uuid4().hex}"
@@ -54,7 +62,7 @@ def main():
 
     def probe(label, initial):
         rows = []
-        for index, (correct, incorrect) in enumerate(PAIRS):
+        for index, (correct, incorrect) in enumerate(pairs):
             if len(correct.encode("utf-8")) != len(incorrect.encode("utf-8")):
                 raise ValueError("Both alternatives must have the same byte length.")
             correct_loss = score(f"{label}-{index}-correct", correct, initial)
@@ -67,7 +75,7 @@ def main():
         return rows
 
     report = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-              "seed": args.seed, "pairs": probe("checkpoint", checkpoint)}
+              "seed": args.seed, "suite": args.suite, "pairs": probe("checkpoint", checkpoint)}
     if args.compare_random:
         report["random_baseline"] = probe("random", None)
     (run / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
