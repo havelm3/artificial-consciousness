@@ -63,6 +63,8 @@ def main():
     run.mkdir(parents=True)
     report = {"schema": "amy-position-centroids-v1", "representation": representation, "feature_width": width,
               "dataset_sha256": hashlib.sha256(manifest_data).hexdigest(),
+              "artifact_manifest_sha256": manifest["artifact_manifest_sha256"],
+              "sample_time_ns": manifest["sample_time_ns"],
               "centroids": centroids, "metrics": metrics}
     path = run / "report.json"
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")

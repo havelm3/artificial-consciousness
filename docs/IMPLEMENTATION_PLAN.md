@@ -123,6 +123,10 @@ příznaků DPSH exportuje 258 skóre tokenů z nativního českého Transformer
 Stejný centroidový klasifikátor ze skóre správně dekódoval všechny čtyři
 validační i čtyři testovací kvadranty při kontrolní intenzitě 0,6 v testu.
 Tento výsledek měří, zda se informace o poloze dá vyčíst ze skóre.
+Příkaz `python scripts/report-position.py report.json cesta-k-výsledku`
+načte naučené centroidy a výstup konkrétního přehrání. Ověří shodu manifestu
+Cognia a vytvoří krátkou českou větu podle odhadnutého kvadrantu. Při nulovém
+vstupu nebo shodě nejbližších centroidů vyjádří nejistotu.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
