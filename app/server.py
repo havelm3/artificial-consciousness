@@ -88,12 +88,17 @@ class BrainState:
     def payload(self) -> dict:
         with self.lock:
             self.tick()
+            captured = self.last_tick
+            sensor_age_ms = {kind: {} for kind in self.sensors}
+            for (kind, channel), received in self.sensor_times.items():
+                sensor_age_ms[kind][channel] = round(max(0.0, captured - received) * 1000)
             return {
                 "schema": "amy-runtime-state-v1",
-                "uptime_s": round(time.monotonic() - self.started, 1),
+                "uptime_s": round(captured - self.started, 1),
                 "chemistry": self.chemistry.copy(),
                 "centers": self.centers.copy(),
                 "sensors": {name: values.copy() for name, values in self.sensors.items()},
+                "sensor_age_ms": sensor_age_ms,
                 "action": self.action.copy(),
                 "simulation_action": self.simulation_action.copy() if self.simulation_action else None,
                 "events": list(self.events),

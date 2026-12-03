@@ -13,8 +13,10 @@ class RoboticsTest(unittest.TestCase):
         later = 10.1 + SENSOR_TTL_S
         with patch("app.server.time.monotonic", return_value=later):
             state.sensor("audio", {"rms": 0.25})
+            captured = state.payload()
         self.assertEqual(state.fresh_signal("audio", "onset", later), 0.0)
         self.assertEqual(state.fresh_signal("audio", "rms", later), 0.25)
+        self.assertEqual(captured["sensor_age_ms"]["audio"], {"onset": 2100, "rms": 0})
 
     def test_priority_and_missing_evidence(self):
         cases = [
