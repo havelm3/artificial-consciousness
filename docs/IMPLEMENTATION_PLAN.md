@@ -114,6 +114,10 @@ a volba `--split train` umožňuje ověřit, zda se model naučil známé přík
 Kontrolní běh `--position-bpe` bez `--assistant-only` použil prostý text
 bez dialogových značek (100 kroků, rychlost 0,003, okno 48). Přesnost
 zůstala 0/24 na známých scénách a 0/4 na validaci.
+Pokračování z tohoto textového checkpointu přidalo 256 kroků při rychlosti
+0,003, stejném okně 48 a nezměněném tokenizéru. Validační ztráta klesla
+z 3,966 na 3,619. Přesná první odpověď zůstala na 0/24 ve známých scénách
+a 0/4 na validaci. Ve výstupech se opakovaly části otázky, například „Kde je“.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
