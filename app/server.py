@@ -12,6 +12,7 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -37,7 +38,8 @@ class BrainState:
         self.log("SYSTEM", "Amy laboratoř spuštěna; hardwarový výstup je vypnutý.")
 
     def log(self, source: str, message: str, **data: object) -> None:
-        self.events.appendleft({"time": datetime.now().astimezone().isoformat(timespec="seconds"), "source": source, "message": message, "data": data})
+        with self.lock:
+            self.events.appendleft({"time": datetime.now().astimezone().isoformat(timespec="seconds"), "source": source, "message": message, "data": data})
 
     @staticmethod
     def clamp(value: float) -> float:
@@ -71,9 +73,18 @@ class BrainState:
                 self.action = {"type": "STOP", "confidence": round(0.6 + threat * 0.4, 3), "executed": False}
 
     def payload(self) -> dict:
-        self.tick()
         with self.lock:
-            return {"schema": "amy-runtime-state-v1", "uptime_s": round(time.monotonic() - self.started, 1), "chemistry": self.chemistry, "centers": self.centers, "sensors": self.sensors, "action": self.action, "events": list(self.events), "hardware_output_enabled": False}
+            self.tick()
+            return {
+                "schema": "amy-runtime-state-v1",
+                "uptime_s": round(time.monotonic() - self.started, 1),
+                "chemistry": self.chemistry.copy(),
+                "centers": self.centers.copy(),
+                "sensors": {name: values.copy() for name, values in self.sensors.items()},
+                "action": self.action.copy(),
+                "events": list(self.events),
+                "hardware_output_enabled": False,
+            }
 
     def chemical(self, name: str, operation: str, value: float) -> None:
         with self.lock:
@@ -100,9 +111,15 @@ class BrainState:
     def snapshot(self) -> Path:
         directory = ROOT / "snapshots" / "runtime"
         directory.mkdir(parents=True, exist_ok=True)
-        name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json"
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+        name = f"{timestamp}-{uuid4().hex}.json"
         path = directory / name
-        path.write_text(json.dumps(self.payload(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary = path.with_suffix(".tmp")
+        try:
+            temporary.write_text(json.dumps(self.payload(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
         self.log("SNAPSHOT", f"Uložen {path.relative_to(ROOT)}")
         return path
 
@@ -160,8 +177,9 @@ class Handler(SimpleHTTPRequestHandler):
                 action = str(data.get("type", "STOP")).upper()
                 if action not in {"STOP", "MOVE", "TURN", "LOOK", "SPEAK"}:
                     raise ValueError("Neplatná akce")
-                STATE.action = {"type": action, "confidence": float(data.get("confidence", 0.5)), "executed": False}
-                STATE.log("ACTION", f"Navrženo {action}; hardware zůstal odpojen.")
+                with STATE.lock:
+                    STATE.action = {"type": action, "confidence": float(data.get("confidence", 0.5)), "executed": False}
+                    STATE.log("ACTION", f"Navrženo {action}; hardware zůstal odpojen.")
             elif path == "/api/snapshot":
                 result = STATE.snapshot()
                 self.json_response({"ok": True, "path": str(result.relative_to(ROOT))})
