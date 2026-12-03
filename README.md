@@ -1,5 +1,8 @@
 # Amy — hybridní multimodální Cognia 8 laboratoř
 
+[Vývojový deník Amy](docs/AMY_DIARY.md) zachycuje pokusy, změny ve výuce a
+výsledky, které rozhodly o dalším postupu.
+
 Lokální výzkumná aplikace pro postupné sestavení hybridu:
 
 `kamera + mikrofon -> DPSH funkční centra -> hybridní adaptér -> samostatně trénovaný Transformer -> řeč / bezpečný akční návrh`

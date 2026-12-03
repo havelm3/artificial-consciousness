@@ -1,0 +1,55 @@
+# Vývojový deník Amy
+
+Amy se učí rozeznávat jednoduché situace a odpovídat česky. Její vývoj
+sledujeme od prvních senzorických pokusů po schopnost použít naučenou
+odpověď v jinak popsané scéně. V pracovní doméně „Kde je…?“ má stejná
+otázka vést ke dvěma různým odpovědím podle pozorování. Když údaj chybí,
+má Amy říct „Nevím.“
+
+## 3. prosince 2026 První funkční části
+
+Webový prototyp zpřístupnil kameru, zvuk, virtuální chemii a stav center.
+Pravidla robotiky dostala vlastní kontrolu motorických návrhů v simulaci.
+V nativním DPSH jsme pak ověřili, že červený bod vlevo a vpravo vyvolá
+jinou odezvu, i když je průměrná barva snímku stejná. Prostorová mřížka
+tak uchovala právě tu informaci, která by se v průměru ztratila.
+Komity `16dbe06`, `8a51182` a `cd58e22`.
+
+## 3. prosince 2026 Od vět k jedné schopnosti
+
+Čeština začala slovy, krátkými větami a domácími rozhovory. Věty vzniklé
+dosazováním do šablon jsme nahradili jednotlivě psanými příklady. Predikce
+textu se při tréninku zlepšovala, ale při zkoušce odpovědí se úspěch
+nedostavil. Omezili jsme výuku na polohu předmětů doma a vyhradili
+oddělené scény, v nichž se poloha mění nebo údaj chybí.
+Komity `fb9da34`, `af0af4c` a `98cddf2`.
+
+## 4. prosince 2026 Čeština změnila výsledek měření
+
+Na jedné známé scéně skóroval checkpoint správné počáteční „N“ lépe než
+„h“, které vrátil generátor. Stejný model přes místní UTF-8 HTTP rozhraní
+odpověděl „Na stole.“ Příkazová řádka na Windows v tomto prostředí předávala
+český vstup v kódové stránce 1250. Po opravě vyhodnocení zvládl širší model
+tři ze tří známých scén. Na oddělené sadě šesti scén zůstal dosavadní
+checkpoint trénovaný na celé sadě na nule. Oprava změnila závěr
+o zapamatování a ukázala, kolik práce ještě zbývá u nových situací.
+Komity `b778b16` a `d69dece`.
+
+## 4. prosince 2026 První přenos na jiné znění
+
+Širší model se nejdřív naučil dvě scény s hrnkem. Na otázku „Kde je hrnek?“
+podle popisu odpověděl „Na stole.“ nebo „Ve dřezu.“ Obě nově formulované
+verze minul. Po tréninku na deseti jednotlivě napsaných scénách s hrnkem
+zvládl obě původní obměny. Další tři validační případy, mezi nimi i případ
+bez známé polohy, nezvládl. Výsledek `2/2` a `0/3` patří dvěma různým
+sadám. Trénink proto zůstává u stejné domény.
+Komity `2894f42` a `36c23a7`.
+
+## Co zachycovat při dalším pokusu
+
+U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
+výsledek a rozhodnutí pro další běh. Uvést, zda scénu model znal, potkal
+v jiném znění, nebo ji viděl poprvé. Pokud se změní způsob měření,
+zopakovat srovnání na stejném checkpointu a zachovat oba záznamy.
+Technické parametry a podmínka pro přechod k další doméně jsou
+v [implementačním plánu](IMPLEMENTATION_PLAN.md).
