@@ -13,6 +13,7 @@ SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
 GRAPH_HASH = 15011981281948376587
 HYBRID_GRAPH_HASH = 10097700708095869229
+CZECH_GRAPH_HASH = 8543053504032075236
 PLANES = (
     ("red", 0, 1),
     ("green", 0, -1),
@@ -33,9 +34,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--snapshot", type=Path, help="Replay camera features from a web snapshot.")
-    parser.add_argument("--reference-transformer", action="store_true")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--reference-transformer", action="store_true")
+    native.add_argument("--percept-checkpoint", type=Path, help="Native Czech model with a 32-value percept input.")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
     args = parser.parse_args()
+    native_transformer = args.reference_transformer or args.percept_checkpoint is not None
     if args.czech_checkpoint:
         args.czech_checkpoint = args.czech_checkpoint.resolve(strict=True)
     grid = None
@@ -110,6 +114,27 @@ def main():
             {"id": "transformed", "config_hash": "spatial-transform-result-v1",
              "components": [component("sink.json", "configuration")]},
         ])
+    elif args.percept_checkpoint:
+        system_name = "AmySpatialCzech"
+        declaration = "amy_spatial_czech.system.cognia"
+        graph_hash = CZECH_GRAPH_HASH
+        (run / "language.cognia").write_bytes((ROOT / "cognia/amy_language_percept.cognia").read_bytes())
+        (run / "language.ctm").write_bytes(args.percept_checkpoint.read_bytes())
+        tokenizer = runner.parent.parent / "Cognia/examples/44-virtualized-percept-system/artifacts/language.ctok"
+        (run / "language.ctok").write_bytes(tokenizer.read_bytes())
+        write("language.json", {
+            "schema": "cognia-transformer-engine-v1", "transformer": "AmyLanguage",
+            "inputs": {"context": "percept_embedding"}, "outputs": {"scores": "logits"},
+        })
+        engines.extend([
+            {"id": "language", "config_hash": "amy-language-percept-v1", "components": [
+                component("language.cognia", "declaration"), component("language.ctm", "checkpoint"),
+                component("language.ctok", "tokenizer"),
+                component("language.json", "configuration"),
+            ]},
+            {"id": "transformed", "config_hash": "spatial-transform-result-v1",
+             "components": [component("sink.json", "configuration")]},
+        ])
     else:
         engines.append({"id": "features", "config_hash": "spatial-features-v1",
                         "components": [component("sink.json", "configuration")]})
@@ -127,11 +152,11 @@ def main():
         sampled = {row["engine"]: row["values"] for row in records if row["time"] == SAMPLE_TIME}
         if len(sampled.get("sink", [])) != 64 or len(sampled.get("summary", [])) != 4:
             raise RuntimeError(f"{name}: expected 64 field values and four quadrant values.")
-        if not args.reference_transformer:
+        if not native_transformer:
             features = sampled.get("features", [])
             if len(features) != 32 or not all(math.isfinite(value) for value in features):
                 raise RuntimeError(f"{name}: expected 32 finite spatial features.")
-        if args.reference_transformer:
+        if native_transformer:
             scores = sampled.get("transformed", [])
             if len(scores) != 258 or not all(math.isfinite(score) for score in scores):
                 raise RuntimeError(f"{name}: expected 258 finite Transformer token scores.")
@@ -168,7 +193,7 @@ def main():
             plane[position] = 1.0
             sampled = replay(name, plane)
             output, summary = sampled["sink"], sampled["summary"]
-            if args.reference_transformer:
+            if native_transformer:
                 token_scores.append(sampled["transformed"])
             if output[position] <= max(output[:position] + output[position + 1:]):
                 raise RuntimeError(f"{name}: position {position} was not the strongest response: {output}")
@@ -179,8 +204,11 @@ def main():
                 strongest = max(range(len(summary)), key=summary.__getitem__)
                 prompt = f"Červený bod je {QUADRANTS_CS[strongest]}."
                 generate_report(name, summary, prompt)
-        if args.reference_transformer:
-            print(f"Transformer token scores differ: {token_scores[0] != token_scores[1]}")
+        if native_transformer:
+            distinct = token_scores[0] != token_scores[1]
+            if args.percept_checkpoint and not distinct:
+                raise RuntimeError("The Czech Transformer produced identical scores for both positions.")
+            print(f"Transformer token scores differ: {distinct}")
     print(run)
 
 

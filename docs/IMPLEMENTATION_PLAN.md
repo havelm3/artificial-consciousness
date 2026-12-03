@@ -102,6 +102,11 @@ s upravenou deklarací nenačte. Pro nativní vazbu je třeba připravit
 kompatibilní checkpoint a naučit projekci. Volba `--percept-model`
 v českém trénovacím skriptu používá deklaraci s embeddingovým portem.
 Trénink v této fázi stále používá pouze text.
+Příkaz `python scripts/check-spatial.py --percept-checkpoint cesta.ctm`
+propojí kompatibilní český checkpoint přímo s 32 hodnotami DPSH. Manifest
+váže checkpoint a bajtový tokenizér dodaný s příkladem 44. V testu přesun
+bodu změnil výstupní skóre tokenů. Význam příznaků zatím nebyl učen na
+spárovaných obrazových a textových příkladech.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
