@@ -54,10 +54,23 @@ def main():
             distances = [math.dist(row["features"], center) for center in centroids]
             best = min(distances)
             predicted = distances.index(best) if distances.count(best) == 1 else None
-            predictions.append({"id": row["id"], "actual": row["quadrant"], "predicted": predicted})
+            predictions.append({
+                "id": row["id"], "actual": row["quadrant"], "predicted": predicted, "distance": best,
+            })
         correct = sum(row["actual"] == row["predicted"] for row in predictions)
         metrics[split] = {"correct": correct, "count": len(predictions), "predictions": predictions}
         print(f"{split}: {correct}/{len(predictions)}")
+    valid_distances = [row["distance"] for row in metrics["validation"]["predictions"]
+                       if row["actual"] == row["predicted"]]
+    distance_limit = max(valid_distances, default=None)
+    test_rows = metrics["test"]["predictions"]
+    accepted = [row for row in test_rows if row["predicted"] is not None
+                and distance_limit is not None and row["distance"] <= distance_limit]
+    metrics["test"]["calibrated"] = {
+        "accepted": len(accepted),
+        "correct": sum(row["actual"] == row["predicted"] for row in accepted),
+        "abstained": len(test_rows) - len(accepted),
+    }
 
     run = ROOT / "snapshots/adapter" / f"position-{uuid4().hex}"
     run.mkdir(parents=True)
@@ -65,6 +78,7 @@ def main():
               "dataset_sha256": hashlib.sha256(manifest_data).hexdigest(),
               "artifact_manifest_sha256": manifest["artifact_manifest_sha256"],
               "sample_time_ns": manifest["sample_time_ns"],
+              "distance_limit": distance_limit,
               "centroids": centroids, "metrics": metrics}
     path = run / "report.json"
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")

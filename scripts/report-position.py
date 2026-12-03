@@ -34,7 +34,8 @@ def main():
     input_values = json.loads((case.parent / f"{case.name}.jsonl").read_bytes())["values"]
     distances = [math.dist(vectors[0], center) for center in centers]
     nearest = min(distances)
-    if not any(input_values) or distances.count(nearest) != 1:
+    limit = adapter.get("distance_limit", math.inf)
+    if not any(input_values) or distances.count(nearest) != 1 or limit is None or nearest > limit:
         print("Poloha podnětu je nejistá.")
     else:
         print(f"Odhad polohy podnětu je {POSITIONS[distances.index(nearest)]}.")
