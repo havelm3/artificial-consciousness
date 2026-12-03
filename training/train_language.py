@@ -1,0 +1,59 @@
+"""Run the installed Cognia CPU trainer on the Czech curriculum."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=int, choices=range(6), default=1)
+    parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--init", type=Path)
+    parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
+    args = parser.parse_args()
+    if args.steps < 1:
+        parser.error("--steps must be positive")
+    trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
+    model = ROOT / "cognia/amy_language.cognia"
+    initial = args.init.resolve(strict=True) if args.init else None
+    run = ROOT / "snapshots/transformer" / uuid4().hex
+    run.mkdir(parents=True)
+
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    for split in ("train", "validation"):
+        source = ROOT / f"training/data/curriculum-{split}.jsonl"
+        rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
+        corpus = "\n".join(row["text"] for row in rows if row["stage"] <= args.stage) + "\n"
+        if len(corpus.strip().encode("utf-8")) < 8:
+            parser.error(f"stage {args.stage}: insufficient {split} data")
+        (run / f"{split}.txt").write_bytes(corpus.encode("utf-8"))
+
+    command = [str(trainer), "--model", str(model), "--network", "AmyLanguage",
+               "--corpus", "train.txt", "--validation", "validation.txt",
+               "--output", "language.ctm", "--steps", str(args.steps),
+               "--sequence-length", "8", "--batch-size", "2", "--seed", str(args.seed)]
+    if initial:
+        command.extend(["--init", str(initial)])
+    manifest = {"stage": args.stage, "command": command, "sha256": {
+        "trainer": digest(trainer), "model": digest(model),
+        "train": digest(run / "train.txt"), "validation": digest(run / "validation.txt"),
+        "init": digest(initial) if initial else None,
+    }}
+    (run / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(run, flush=True)
+    with (run / "training.log").open("wb") as log:
+        result = subprocess.run(command, cwd=run, stdout=log, stderr=subprocess.STDOUT)
+    return result.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

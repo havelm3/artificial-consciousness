@@ -26,6 +26,14 @@ stisku příslušného tlačítka a souhlasu prohlížeče.
 
 ## Snapshot
 
+Samostatný český Transformer spustíte příkazem
+`python training/train_language.py --stage 1 --steps 20`.
+Stupeň zahrnuje i předchozí lekce. Pro přechod na vyšší stupeň předejte
+předchozí `language.ctm` přes `--init`. Pro nestandardní instalaci použijte
+`--bin-dir` s cestou ke složce obsahující Cognia CLI. Stupeň 0 zatím nemá
+dost validačních dat, proto začínáme slovy a dvouslovnými spojeními společně.
+Mini-kurikulum slouží k ověření trénovacího postupu.
+
 Snapshot lze vytvořit tlačítkem ve webu nebo příkazem:
 
 ```powershell

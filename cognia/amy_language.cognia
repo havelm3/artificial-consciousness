@@ -1,0 +1,10 @@
+cognia "3.0";
+runtime "transformer";
+
+transformer AmyLanguage {
+    vocabulary 258; context 128; layers 2; model_dim 32; ffn_dim 64;
+    query_heads 4; kv_heads 4; head_dim 8; feed_forward swiglu;
+    tied_embeddings true;
+    input { name tokens; kind token_ids; width 1; schema "TokenIds/1"; }
+    output { name logits; kind logits; width 258; schema "Logits/258"; }
+}
