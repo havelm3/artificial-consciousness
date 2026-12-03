@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -58,13 +59,34 @@ def main() -> None:
         buckets[split].extend(
             {"stage": 0, "text": word, "skill": "slovo"} for word in words
         )
+    seen: dict[str, str] = {}
+    for split, items in buckets.items():
+        for item in items:
+            key = " ".join(item["text"].casefold().split())
+            if key in seen:
+                raise ValueError(f"Duplicate text in {seen[key]} and {split}: {item['text']}")
+            seen[key] = split
+
+    hashes = {}
     for split, items in buckets.items():
         path = OUT / f"curriculum-{split}.jsonl"
         with path.open("w", encoding="utf-8", newline="\n") as handle:
             for item in items:
                 handle.write(json.dumps(item, ensure_ascii=False) + "\n")
-    manifest = {"schema": "amy-dataset-manifest-v1", "seed": SEED, "generator": "generate_curriculum.py", "counts": {k: len(v) for k, v in buckets.items()}}
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    manifest = {
+        "schema": "amy-dataset-manifest-v1",
+        "seed": SEED,
+        "generator": "generate_curriculum.py",
+        "source": "Project-authored synthetic Czech examples",
+        "license": None,
+        "split_method": "Seeded row split for stages 1–5, explicit word lists for stage 0",
+        "counts": {split: len(items) for split, items in buckets.items()},
+        "sha256": hashes,
+    }
+    manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    (OUT / "manifest.json").write_bytes(manifest_text.encode("utf-8"))
 
 
 if __name__ == "__main__":

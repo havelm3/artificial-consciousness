@@ -2,9 +2,17 @@
   "schema": "amy-dataset-manifest-v1",
   "seed": 20261203,
   "generator": "generate_curriculum.py",
+  "source": "Project-authored synthetic Czech examples",
+  "license": null,
+  "split_method": "Seeded row split for stages 1–5, explicit word lists for stage 0",
   "counts": {
     "train": 40,
     "validation": 9,
     "test": 9
+  },
+  "sha256": {
+    "curriculum-train.jsonl": "b919e53cd613fb25f2d6354c89071cb33bde71befd92334f3edd94a611538af5",
+    "curriculum-validation.jsonl": "deda78eb949c55678cab017bda51bfcdad6a49b6547d58b7710912a10199a20d",
+    "curriculum-test.jsonl": "d2bd0742a8d00a160f9bea8b0aabc84390aff6d5010b5d8c4f92f538a611c239"
   }
 }
