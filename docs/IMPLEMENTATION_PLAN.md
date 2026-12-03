@@ -80,6 +80,8 @@ Test obsahuje 162 bajtových tokenů. Výsledek měří predikci dalšího token
 Příkaz `python training/probe_grammar.py cesta.ctm` navíc srovná ztrátu
 správné a chybné shody ve třech dvojicích stejně dlouhých vět. Po 32 krocích
 se seedem 42 model upřednostnil správnou variantu v jedné ze tří dvojic.
+Kontrola `--compare-random --seed 42` zaznamenala u nenatrénovaného modelu
+nula správných preferencí ze tří.
 
 ### M3 — DPSH percepční experiment
 
