@@ -129,6 +129,8 @@ Cognia a vytvoří krátkou českou větu podle odhadnutého kvadrantu. Při nul
 vstupu nebo shodě nejbližších centroidů vyjádří nejistotu. Nově naučený
 adaptér se zdrží i při větší vzdálenosti, než zaznamenal u správných
 validačních odhadů. Test zaznamená počet přijatých odhadů a abstencí.
+Se snímkem a odpovídajícím adaptérem stačí přidat `--position-adapter report.json`
+k `check-spatial.py`. Výsledná věta pro červený kanál je v `position-report.txt`.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři

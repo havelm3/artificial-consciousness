@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,11 +39,14 @@ def main():
     native.add_argument("--reference-transformer", action="store_true")
     native.add_argument("--percept-checkpoint", type=Path, help="Native Czech model with a 32-value percept input.")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
+    parser.add_argument("--position-adapter", type=Path, help="Write a bounded red-channel report for a snapshot.")
     parser.add_argument("--export-position-data", action="store_true", help="Export labelled native DPSH features.")
     parser.add_argument("--test-intensity", type=float, default=1.0,
                         help="Dot intensity on the exported test split.")
     args = parser.parse_args()
     native_transformer = args.reference_transformer or args.percept_checkpoint is not None
+    if args.position_adapter and (not args.snapshot or args.reference_transformer):
+        parser.error("--position-adapter requires --snapshot and supports DPSH or the Czech percept checkpoint.")
     if args.export_position_data and (args.snapshot or args.reference_transformer or args.czech_checkpoint):
         parser.error("--export-position-data uses synthetic stimuli, optionally with --percept-checkpoint.")
     if not 0 < args.test_intensity <= 1 or (args.test_intensity != 1 and not args.export_position_data):
@@ -219,6 +223,12 @@ def main():
         for name, offset, sign in PLANES:
             plane = [max(0.0, sign * value) for value in grid[offset::4]]
             sampled = replay(name, plane)
+            if name == "red" and args.position_adapter:
+                report = subprocess.run([
+                    sys.executable, "-X", "utf8", str(ROOT / "scripts/report-position.py"),
+                    str(args.position_adapter), str(run / name),
+                ], check=True, stdout=subprocess.PIPE)
+                (run / "position-report.txt").write_bytes(report.stdout)
             if args.czech_checkpoint:
                 summary = sampled["summary"]
                 strongest = max(summary)
