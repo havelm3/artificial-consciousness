@@ -5,7 +5,11 @@ import json
 import os
 from pathlib import Path
 import re
+import socket
 import subprocess
+import time
+import urllib.request
+from contextlib import contextmanager, nullcontext
 from uuid import uuid4
 
 from home_position import CAPACITY_CASES, POSITION_CASES, position_chat_prompt, position_prompt
@@ -23,6 +27,54 @@ CASES = (
 )
 
 
+@contextmanager
+def utf8_server(runner, model, checkpoint, tokenizer):
+    with socket.socket() as reservation:
+        reservation.bind(("127.0.0.1", 0))
+        port = reservation.getsockname()[1]
+    url = f"http://127.0.0.1:{port}"
+    command = [str(runner.with_name("cognia_transformer_serve.exe")), str(model), str(checkpoint),
+               "--network", "AmyLanguage", "--host", "127.0.0.1", "--port", str(port)]
+    if tokenizer:
+        command.extend(["--tokenizer", str(tokenizer)])
+    flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    with subprocess.Popen(command, stdout=subprocess.DEVNULL, creationflags=flags) as server:
+        try:
+            for _ in range(50):
+                if server.poll() is not None:
+                    raise RuntimeError(f"Cognia server exited with status {server.returncode}.")
+                try:
+                    with urllib.request.urlopen(url + "/_health", timeout=1):
+                        break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                raise RuntimeError("Cognia server did not become ready.")
+            yield url
+        finally:
+            if server.poll() is None:
+                server.terminate()
+
+
+def generate(prompt, runner, model, checkpoint, tokenizer, url):
+    if url:
+        data = json.dumps({"prompt": prompt, "max_new_tokens": 32, "mode": "greedy"}).encode("utf-8")
+        request = urllib.request.Request(url + "/generate", data=data,
+                                         headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=15) as response:
+            result = json.load(response)
+        return result["text"].strip(), result["stop_reason"]
+    command = [str(runner), prompt, "32", "--model", str(model),
+               "--network", "AmyLanguage", "--artifact", str(checkpoint)]
+    if tokenizer:
+        command.extend(["--tokenizer", str(tokenizer)])
+    result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+    lines = result.stdout.decode("utf-8", errors="replace").splitlines()
+    if not lines or not lines[-1].startswith("stop="):
+        raise RuntimeError("Unexpected output from Cognia generation.")
+    return "\n".join(lines[:-1]).strip(), lines[-1]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
@@ -33,6 +85,7 @@ def main():
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--transport", choices=("http", "cli"), default="http")
     args = parser.parse_args()
     if args.known_count != 3 and args.split != "known":
         parser.error("--known-count requires --split known")
@@ -55,26 +108,18 @@ def main():
             CAPACITY_CASES[:args.known_count] if args.split == "known" else POSITION_CASES[args.split]
         )
     ]
-    for theme, question, target in cases:
-        command = [
-            str(runner), position_chat_prompt(question) if args.chat_format else question + " ",
-            "32", "--model", str(model),
-            "--network", "AmyLanguage", "--artifact", str(checkpoint),
-        ]
-        if tokenizer:
-            command.extend(["--tokenizer", str(tokenizer)])
-        result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
-        lines = result.stdout.decode("utf-8", errors="replace").splitlines()
-        if not lines or not lines[-1].startswith("stop="):
-            raise RuntimeError("Unexpected output from Cognia generation.")
-        completion = "\n".join(lines[:-1]).strip()
-        if args.suite == "position":
-            first_sentence = re.split(r"[.!?\n]", completion, maxsplit=1)[0].strip()
-            matched = first_sentence.casefold() == target.removesuffix(".").casefold()
-        else:
-            matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
-        rows.append({"lesson": theme, "prompt": question, "target": target,
-                     "completion": completion, "target_present": matched, "runner_status": lines[-1]})
+    server = utf8_server(runner, model, checkpoint, tokenizer) if args.transport == "http" else nullcontext()
+    with server as url:
+        for theme, question, target in cases:
+            prompt = position_chat_prompt(question) if args.chat_format else question + " "
+            completion, status = generate(prompt, runner, model, checkpoint, tokenizer, url)
+            if args.suite == "position":
+                first_sentence = re.split(r"[.!?\n]", completion, maxsplit=1)[0].strip()
+                matched = first_sentence.casefold() == target.removesuffix(".").casefold()
+            else:
+                matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
+            rows.append({"lesson": theme, "prompt": question, "target": target,
+                         "completion": completion, "target_present": matched, "runner_status": status})
     run = ROOT / "snapshots/transformer" / f"home-dialogue-{uuid4().hex}"
     run.mkdir(parents=True)
     matches = sum(row["target_present"] for row in rows)
@@ -83,6 +128,7 @@ def main():
         "suite": args.suite,
         "split": args.split,
         "chat_format": args.chat_format,
+        "transport": args.transport,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,

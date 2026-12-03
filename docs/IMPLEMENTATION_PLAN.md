@@ -149,6 +149,13 @@ bajt se skóre stejně dlouhých pokračování za identickým prefixem. U bajto
 checkpointu s oknem 55 vyšlo správné „N“ lépe než vygenerované „h“
 (průměrná ztráta 0,166 proti 0,211). Sonda potvrzuje rozdíl mezi výsledky
 skórování a generování. Příčinu v runtime zatím neurčuje.
+Starší výsledky generování pomocí CLI na Windows jsou zatížené převodem
+českého textu přes kódovou stránku 1250. Sonda nyní standardně posílá
+text přes lokální UTF-8 HTTP rozhraní Cognia. Bajtový checkpoint se
+známým hrnkem tak odpověděl správně v 1/1. Opakování kontroly kapacity na
+třech známých scénách dalo 1/3 pro šířku 32 a 3/3 pro šířku 64.
+Textový checkpoint BPE naučený na 24 scénách měl přes HTTP přesnost
+0/4 na validaci a 0/6 na testu. Brána pro postup stále není splněná.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
