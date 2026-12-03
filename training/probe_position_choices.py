@@ -8,7 +8,7 @@ import re
 import subprocess
 from uuid import uuid4
 
-from home_position import POSITION_CASES, position_chat_prompt, position_prompt
+from home_position import CUP_QUESTION, POSITION_CASES, position_chat_record, position_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,23 +18,38 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--subtract-question-only", action="store_true")
+    parser.add_argument("--cup", action="store_true")
+    parser.add_argument("--compact-chat", action="store_true")
+    parser.add_argument("--position-tokenizer", type=Path)
+    parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
-    model = ROOT / "cognia/amy_language.cognia"
+    tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
+    if args.position_width == 64 and not tokenizer:
+        parser.error("--position-width 64 requires --position-tokenizer")
+    if tokenizer:
+        model_name = "amy_position_bpe_wide.cognia" if args.position_width == 64 else "amy_position_bpe.cognia"
+    else:
+        model_name = "amy_language.cognia"
+    model = ROOT / "cognia" / model_name
     run = ROOT / "snapshots/transformer" / f"position-choices-{uuid4().hex}"
     run.mkdir(parents=True)
 
     def score(index, text):
-        data = text.encode("utf-8")
+        # The CLI requires a corpus longer than the window. One evaluation
+        # window selects only the first dialogue, so copies only satisfy loading.
+        data = (text * 8).encode("utf-8")
         corpus = run / f"{index}.txt"
         corpus.write_bytes(data)
         command = [
             str(runner), "--model", str(model), "--network", "AmyLanguage",
             "--init", str(checkpoint), "--corpus", str(corpus), "--validation", str(corpus),
-            "--output", "unused.ctm", "--sequence-length", str(len(data) - 1),
+            "--output", "unused.ctm", "--sequence-length", "128",
             "--eval-windows", "1", "--assistant-only", "--dry-run",
         ]
+        if tokenizer:
+            command.extend(["--tokenizer", str(tokenizer)])
         result = subprocess.run(command, cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, encoding="utf-8")
         (run / f"{index}.log").write_text(result.stdout, encoding="utf-8")
@@ -44,22 +59,21 @@ def main():
             raise RuntimeError(f"No frozen answer score. See {index}.log.")
         return float(loss.group(1))
 
-    cases = POSITION_CASES["validation"]
+    cases = [case for case in POSITION_CASES["validation"] if not args.cup or case[1] == CUP_QUESTION]
     rows = []
     question_only = {}
     for index, (scene, question, expected) in enumerate(cases):
         choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
-        prompt = position_chat_prompt(position_prompt(scene, question))
+        prompt = position_prompt(scene, question)
         losses = {
-            answer: score(f"{index}-{choice}", prompt + f"{answer}\n<|eot|>\n<|end|>\n")
+            answer: score(f"{index}-{choice}", position_chat_record(prompt, answer, args.compact_chat))
             for choice, answer in enumerate(choices)
         }
         ranking = losses
         if args.subtract_question_only:
             if question not in question_only:
                 question_only[question] = {
-                    answer: score(f"question-{index}-{choice}", position_chat_prompt(question)
-                                  + f"{answer}\n<|eot|>\n<|end|>\n")
+                    answer: score(f"question-{index}-{choice}", position_chat_record(question, answer, args.compact_chat))
                     for choice, answer in enumerate(choices)
                 }
             ranking = {answer: loss - question_only[question][answer] for answer, loss in losses.items()}
@@ -70,6 +84,8 @@ def main():
                      "predicted": predicted, "answer_losses": losses, "ranking_scores": ranking})
     correct = sum(row["expected"] == row["predicted"] for row in rows)
     report = {"schema": "amy-position-choice-probe-v1", "split": "validation",
+              "cup": args.cup, "compact_chat": args.compact_chat,
+              "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
               "subtract_question_only": args.subtract_question_only, "question_only_losses": question_only,
               "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
               "correct": correct, "cases": rows}
