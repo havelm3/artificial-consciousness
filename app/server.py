@@ -100,6 +100,7 @@ class BrainState:
                 "centers": self.centers.copy(),
                 "sensors": {name: values.copy() for name, values in self.sensors.items()},
                 "sensor_age_ms": sensor_age_ms,
+                "sensor_ttl_ms": round(SENSOR_TTL_S * 1000),
                 "audio_timing": self.audio_timing.copy() if self.audio_timing else None,
                 "action": self.action.copy(),
                 "simulation_action": self.simulation_action.copy() if self.simulation_action else None,
