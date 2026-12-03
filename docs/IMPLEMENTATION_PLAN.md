@@ -107,6 +107,9 @@ propojí kompatibilní český checkpoint přímo s 32 hodnotami DPSH. Manifest
 váže checkpoint a bajtový tokenizér dodaný s příkladem 44. V testu přesun
 bodu změnil výstupní skóre tokenů. Význam příznaků zatím nebyl učen na
 spárovaných obrazových a textových příkladech.
+Volba `--export-position-data` připraví první takové páry. Pro 16
+syntetických poloh vyexportuje 32 hodnot z nativního DPSH a českou větu.
+Trénink, validace a test mají různé polohy bodu a pokrývají všechny kvadranty.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři

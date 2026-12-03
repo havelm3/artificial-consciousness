@@ -38,8 +38,11 @@ def main():
     native.add_argument("--reference-transformer", action="store_true")
     native.add_argument("--percept-checkpoint", type=Path, help="Native Czech model with a 32-value percept input.")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
+    parser.add_argument("--export-position-data", action="store_true", help="Export labelled native DPSH features.")
     args = parser.parse_args()
     native_transformer = args.reference_transformer or args.percept_checkpoint is not None
+    if args.export_position_data and (args.snapshot or native_transformer or args.czech_checkpoint):
+        parser.error("--export-position-data uses its own synthetic stimuli and DPSH readout.")
     if args.czech_checkpoint:
         args.czech_checkpoint = args.czech_checkpoint.resolve(strict=True)
     grid = None
@@ -172,7 +175,36 @@ def main():
         with (run / f"{name}-text.log").open("wb") as log:
             subprocess.run(command, cwd=run, check=True, stdout=log, stderr=subprocess.STDOUT)
 
-    if grid is not None:
+    if args.export_position_data:
+        rows = {"train": [], "validation": [], "test": []}
+        offsets = (("train", 1, 1), ("train", 2, 2), ("validation", 2, 1), ("test", 1, 2))
+        for quadrant, label in enumerate(QUADRANTS_CS):
+            for split, x, y in offsets:
+                column = quadrant % 2 * 4 + x
+                row = quadrant // 2 * 4 + y
+                position = row * 8 + column
+                name = f"position-{position}"
+                plane = [0.0] * 64
+                plane[position] = 1.0
+                sampled = replay(name, plane)
+                rows[split].append({
+                    "id": name, "position": position, "quadrant": quadrant,
+                    "text": f"Červený bod je {label}.", "features": sampled["features"],
+                })
+        hashes = {}
+        for split, records in rows.items():
+            path = run / f"position-{split}.jsonl"
+            with path.open("w", encoding="utf-8", newline="\n") as stream:
+                for record in records:
+                    stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+            hashes[split] = hashlib.sha256(path.read_bytes()).hexdigest()
+        write("position-manifest.json", {
+            "schema": "amy-spatial-position-v1", "source": "synthetic-red-dot",
+            "feature_width": 32, "sample_time_ns": SAMPLE_TIME, "seed": 42,
+            "artifact_manifest_sha256": hashlib.sha256((run / "artifacts.json").read_bytes()).hexdigest(),
+            "counts": {split: len(records) for split, records in rows.items()}, "sha256": hashes,
+        })
+    elif grid is not None:
         write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
         for name, offset, sign in PLANES:
             plane = [max(0.0, sign * value) for value in grid[offset::4]]
