@@ -51,6 +51,12 @@ def position_prompt(scene, question):
 
 CAPACITY_CASES = tuple(POSITION_CASES["train"][index] for index in (0, 1, 8))
 
+# Held-out wording for the same two locations and the same question.
+POSITION_PARAPHRASES = (
+    ("Hrnek jsem nechala na stole, hned u talíře.", "Kde je hrnek?", "Na stole."),
+    ("Ve dřezu čeká špinavý hrnek.", "Kde je hrnek?", "Ve dřezu."),
+)
+
 
 def position_chat_prompt(text):
     return f"<|user|>\n{text}\n<|eot|>\n<|assistant|>\n"

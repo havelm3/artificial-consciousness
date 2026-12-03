@@ -12,7 +12,9 @@ import urllib.request
 from contextlib import contextmanager, nullcontext
 from uuid import uuid4
 
-from home_position import CAPACITY_CASES, POSITION_CASES, position_chat_prompt, position_prompt
+from home_position import (
+    CAPACITY_CASES, POSITION_CASES, POSITION_PARAPHRASES, position_chat_prompt, position_prompt,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
@@ -81,7 +83,7 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
-    parser.add_argument("--split", choices=("train", "validation", "test", "known"), default="test")
+    parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase"), default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
@@ -90,7 +92,7 @@ def main():
     if args.known_count != 3 and args.split != "known":
         parser.error("--known-count requires --split known")
     if args.suite == "home" and args.split != "test":
-        parser.error("--split train or validation requires --suite position")
+        parser.error("Only --suite position supports custom splits.")
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
     if args.position_width != 32 and not args.position_tokenizer:
@@ -102,11 +104,11 @@ def main():
     model = ROOT / "cognia" / name
     tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
     rows = []
+    position_splits = {**POSITION_CASES, "known": CAPACITY_CASES[:args.known_count],
+                       "paraphrase": POSITION_PARAPHRASES}
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question), answer)
-        for scene, question, answer in (
-            CAPACITY_CASES[:args.known_count] if args.split == "known" else POSITION_CASES[args.split]
-        )
+        for scene, question, answer in position_splits[args.split]
     ]
     server = utf8_server(runner, model, checkpoint, tokenizer) if args.transport == "http" else nullcontext()
     with server as url:

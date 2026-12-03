@@ -161,6 +161,10 @@ tokenizérem BPE, 160 kroky, rychlostí 0,003, oknem 48 a seedem 42.
 Cognia checkpoint schválila po poklesu validační ztráty z 5,773 na 3,660.
 Přes UTF-8 odpověděl přesně v 0/24 známých a 0/4 validačních scénách.
 Oddělený test nebyl pro tento checkpoint spuštěn.
+Kontrola dvou scén s hrnkem trénovala šířku 64 od nuly po 256 krocích,
+s rychlostí 0,003, oknem 24 a stejným BPE. Přes UTF-8 model správně odpověděl
+v obou známých scénách, ale v obou nově formulovaných scénách
+(`--suite position --split paraphrase`) selhal. Parafráze jsou mimo trénink.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
