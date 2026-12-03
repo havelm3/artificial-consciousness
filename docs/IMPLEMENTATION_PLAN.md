@@ -99,7 +99,9 @@ Prostorový přehrávač má také typovaný výstup o 32 hodnotách. Prvních
 pole. Rozměr odpovídá českému Transformeru. Přidání embeddingového vstupu
 do jeho deklarace mění hash specifikace a stávající textový checkpoint se
 s upravenou deklarací nenačte. Pro nativní vazbu je třeba připravit
-kompatibilní checkpoint a naučit projekci.
+kompatibilní checkpoint a naučit projekci. Volba `--percept-model`
+v českém trénovacím skriptu používá deklaraci s embeddingovým portem.
+Trénink v této fázi stále používá pouze text.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři

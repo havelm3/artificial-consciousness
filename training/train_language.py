@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--init", type=Path)
     parser.add_argument("--evaluate", action="store_true", help="Score --init against the test split without training.")
     parser.add_argument("--random-baseline", action="store_true", help="Score an untrained model on the test split.")
+    parser.add_argument("--percept-model", action="store_true", help="Use the declaration with an embedding input.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
     if args.steps < 1:
@@ -30,7 +31,8 @@ def main():
     evaluate_only = args.evaluate or args.random_baseline
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
-    model = ROOT / "cognia/amy_language.cognia"
+    model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
+    model = ROOT / "cognia" / model_name
     initial = args.init.resolve(strict=True) if args.init else None
     run = ROOT / "snapshots/transformer" / uuid4().hex
     run.mkdir(parents=True)

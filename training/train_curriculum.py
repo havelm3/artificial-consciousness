@@ -13,6 +13,7 @@ def main() -> None:
     parser.add_argument("--steps-per-stage", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--bin-dir", type=Path)
+    parser.add_argument("--percept-model", action="store_true")
     args = parser.parse_args()
     if args.steps_per_stage < 1:
         parser.error("--steps-per-stage must be positive")
@@ -25,6 +26,8 @@ def main() -> None:
         ]
         if args.bin_dir:
             command.extend(["--bin-dir", str(args.bin_dir)])
+        if args.percept_model:
+            command.append("--percept-model")
         if checkpoint:
             command.extend(["--init", str(checkpoint)])
         result = subprocess.run(command, stdout=subprocess.PIPE, text=True)
