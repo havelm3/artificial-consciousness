@@ -83,6 +83,7 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
+    parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase", "cup-validation"),
                         default="test")
     parser.add_argument("--position-tokenizer", type=Path)
@@ -90,6 +91,8 @@ def main():
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--transport", choices=("http", "cli"), default="http")
     args = parser.parse_args()
+    if args.compact_chat and not args.chat_format:
+        parser.error("--compact-chat requires --chat-format")
     if args.known_count != 3 and args.split != "known":
         parser.error("--known-count requires --split known")
     if args.suite == "home" and args.split != "test":
@@ -115,7 +118,7 @@ def main():
     server = utf8_server(runner, model, checkpoint, tokenizer) if args.transport == "http" else nullcontext()
     with server as url:
         for theme, question, target in cases:
-            prompt = position_chat_prompt(question) if args.chat_format else question + " "
+            prompt = position_chat_prompt(question, args.compact_chat) if args.chat_format else question + " "
             completion, status = generate(prompt, runner, model, checkpoint, tokenizer, url)
             if args.suite == "position":
                 first_sentence = re.split(r"[.!?\n]", completion, maxsplit=1)[0].strip()
@@ -132,6 +135,7 @@ def main():
         "suite": args.suite,
         "split": args.split,
         "chat_format": args.chat_format,
+        "compact_chat": args.compact_chat,
         "transport": args.transport,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,

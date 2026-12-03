@@ -79,5 +79,12 @@ POSITION_PARAPHRASES = (
 )
 
 
-def position_chat_prompt(text):
+def position_chat_prompt(text, compact=False):
+    if compact:
+        return f"<|user|>{text}<|assistant|>"
     return f"<|user|>\n{text}\n<|eot|>\n<|assistant|>\n"
+
+
+def position_chat_record(prompt, answer, compact=False):
+    suffix = "<|end|>\n" if compact else "\n<|eot|>\n<|end|>\n"
+    return position_chat_prompt(prompt, compact) + answer + suffix

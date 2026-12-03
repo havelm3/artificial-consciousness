@@ -178,6 +178,10 @@ Po přidání tří kontrastních scén proběhlo 64 kroků z checkpointu, kter�
 zvládl obě parafráze, s rychlostí 0,001 a oknem 32. V 19 tréninkových
 scénách s hrnkem bylo sedm odpovědí „Nevím“. Nový checkpoint měl 0/3
 na validaci hrnku a 0/2 na parafrázích. V neúplné scéně opět uvedl dřez.
+Kompaktní formát `--assistant-only --compact-chat` snižuje počet oddělovačů
+v dialogu a odpověď hodnotí samostatně. Po 32 krocích s rychlostí 0,001
+a oknem 64 dosáhl checkpoint 1/3 na validaci hrnku a 1/2 na parafrázích.
+Model všech pět odpovědí začal „Na stole.“, i když poloha chyběla.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
