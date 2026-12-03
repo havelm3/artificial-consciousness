@@ -144,6 +144,11 @@ Stejná scéna s bajtovým tokenizérem má 56 tokenů. Po 160 krocích s oknem
 48 byla ztráta 0,253, při okně 55 byla 0,161. Ani jeden běh nedodal
 přesnou odpověď. Výsledek přetrvává i s bajtovým tokenizérem a oknem,
 které zahrnuje celý tréninkový příklad při predikci dalšího tokenu.
+Sonda `probe_position_boundary.py cesta.ctm` srovnává první vygenerovaný
+bajt se skóre stejně dlouhých pokračování za identickým prefixem. U bajtového
+checkpointu s oknem 55 vyšlo správné „N“ lépe než vygenerované „h“
+(průměrná ztráta 0,166 proti 0,211). Sonda potvrzuje rozdíl mezi výsledky
+skórování a generování. Příčinu v runtime zatím neurčuje.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
