@@ -110,6 +110,11 @@ spárovaných obrazových a textových příkladech.
 Volba `--export-position-data` připraví první takové páry. Pro 16
 syntetických poloh vyexportuje 32 hodnot z nativního DPSH a českou větu.
 Trénink, validace a test mají různé polohy bodu a pokrývají všechny kvadranty.
+Příkaz `python training/fit_position.py cesta-k-exportu` ověří hashe
+a odlišnost poloh, ze 32 hodnot naučí čtyři centroidy a uloží predikce.
+Na první syntetické sadě určil správný kvadrant ve všech čtyřech validačních
+i čtyřech testovacích případech. Tento klasifikátor měří čitelnost DPSH
+příznaků. Naučená vazba na jazyk zůstává samostatný krok.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
