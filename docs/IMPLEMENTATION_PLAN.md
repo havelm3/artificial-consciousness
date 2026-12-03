@@ -78,6 +78,11 @@ Referenční checkpoint v tomto pokusu vrací stejná skóre pro obě polohy,
 i když se hodnoty kvadrantů liší. Český checkpoint a naučená
 projekce se připojí v dalším kroku.
 
+Volba `--czech-checkpoint cesta.ctm` ověří srovnávací textovou cestu.
+Z nejsilnějšího kvadrantu vytvoří krátkou českou větu a předá ji
+samostatnému Transformeru Amy. Vstupní věta a výstup se uloží vedle
+trasy DPSH. Tato cesta slouží jako základ pro srovnání s naučenou projekcí.
+
 `python scripts/check-perception.py` spustí vlastní DPSH síť Amy na jednom
 syntetickém sedmikanálovém vstupu. Ve výstupu je stav 12 neuronů amygdaly
 po přijetí vstupu a znovu po 10 ms simulačního času. Manifest a trasu

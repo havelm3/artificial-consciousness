@@ -14,6 +14,7 @@ HORIZON = 20_000_000
 GRAPH_HASH = 5641622804036864733
 HYBRID_GRAPH_HASH = 10097700708095869229
 PLANES = ("red-green", "blue-yellow", "luminance", "motion")
+QUADRANTS_CS = ("vlevo nahoře", "vpravo nahoře", "vlevo dole", "vpravo dole")
 
 
 def main():
@@ -21,7 +22,12 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--snapshot", type=Path, help="Replay all four planes from a web snapshot.")
     parser.add_argument("--reference-transformer", action="store_true")
+    parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
     args = parser.parse_args()
+    if args.snapshot and args.czech_checkpoint:
+        parser.error("--czech-checkpoint currently supports the matched synthetic position pair.")
+    if args.czech_checkpoint:
+        args.czech_checkpoint = args.czech_checkpoint.resolve(strict=True)
     grid = None
     if args.snapshot:
         try:
@@ -130,6 +136,17 @@ def main():
             if summary[quadrant] <= max(summary[:quadrant] + summary[quadrant + 1:]):
                 raise RuntimeError(f"{name}: quadrant {quadrant} was not the strongest response: {summary}")
             print(f"{name}: strongest response at cell {position}, quadrant {quadrant}")
+            if args.czech_checkpoint:
+                strongest = max(range(len(summary)), key=summary.__getitem__)
+                prompt = f"Červený bod je {QUADRANTS_CS[strongest]}."
+                write(f"{name}-prompt.json", {"quadrants": summary, "prompt": prompt})
+                command = [
+                    str(runner.with_name("cognia_transformer_run.exe")), prompt, "8",
+                    "--model", str(ROOT / "cognia/amy_language.cognia"),
+                    "--network", "AmyLanguage", "--artifact", str(args.czech_checkpoint),
+                ]
+                with (run / f"{name}-text.log").open("wb") as log:
+                    subprocess.run(command, cwd=run, check=True, stdout=log, stderr=subprocess.STDOUT)
         if args.reference_transformer:
             print(f"Transformer token scores differ: {token_scores[0] != token_scores[1]}")
     print(run)
