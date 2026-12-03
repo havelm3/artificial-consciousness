@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
 GRAPH_HASH = 5641622804036864733
+HYBRID_GRAPH_HASH = 16930492000930451767
 PLANES = ("red-green", "blue-yellow", "luminance", "motion")
 
 
@@ -18,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--snapshot", type=Path, help="Replay all four planes from a web snapshot.")
+    parser.add_argument("--reference-transformer", action="store_true")
     args = parser.parse_args()
     grid = None
     if args.snapshot:
@@ -64,13 +66,30 @@ def main():
         engines.append({"id": name, "config_hash": f"spatial-{name}-v1", "components": components})
     engines.append({"id": "summary", "config_hash": "spatial-summary-v1",
                     "components": [component("sink.json", "configuration")]})
-    write("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmySpatialReplay",
-                            "system_graph_hash": GRAPH_HASH, "engines": engines})
+    system_name, declaration, graph_hash = "AmySpatialReplay", "amy_spatial.system.cognia", GRAPH_HASH
+    if args.reference_transformer:
+        system_name = "AmySpatialHybrid"
+        declaration = "amy_spatial_hybrid.system.cognia"
+        graph_hash = HYBRID_GRAPH_HASH
+        reference = runner.parent.parent / "Cognia/examples/44-virtualized-percept-system/artifacts"
+        components = []
+        for suffix, role in (("cognia", "declaration"), ("ctm", "checkpoint"),
+                             ("ctok", "tokenizer"), ("json", "configuration")):
+            name = f"language.{suffix}"
+            (run / name).write_bytes((reference / name).read_bytes())
+            components.append(component(name, role))
+        engines.extend([
+            {"id": "language", "config_hash": "bounded-language-v1", "components": components},
+            {"id": "transformed", "config_hash": "spatial-transform-result-v1",
+             "components": [component("sink.json", "configuration")]},
+        ])
+    write("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": system_name,
+                            "system_graph_hash": graph_hash, "engines": engines})
 
     def replay(name, plane):
         write(f"{name}.jsonl", {"schema": "cognia-input-v1", "engine": "source", "time": 1, "values": plane})
         subprocess.run([
-            str(runner), "--system", str(ROOT / "cognia/amy_spatial.system.cognia"),
+            str(runner), "--system", str(ROOT / "cognia" / declaration),
             "--artifact-manifest", "artifacts.json", "--input-stream", f"{name}.jsonl",
             "--sample-at", f"vision@{SAMPLE_TIME}", "--until", str(HORIZON), "--output-dir", name,
         ], cwd=run, check=True, stdout=subprocess.DEVNULL)
@@ -78,6 +97,8 @@ def main():
         sampled = {row["engine"]: row["values"] for row in records if row["time"] == SAMPLE_TIME}
         if len(sampled.get("sink", [])) != 64 or len(sampled.get("summary", [])) != 4:
             raise RuntimeError(f"{name}: expected 64 field values and four quadrant values.")
+        if args.reference_transformer and len(sampled.get("transformed", [])) != 4:
+            raise RuntimeError(f"{name}: expected four Transformer output values.")
         return sampled["sink"], sampled["summary"]
 
     if grid is not None:

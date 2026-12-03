@@ -71,6 +71,12 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 
 ### M4 — hybridní vazba
 
+`python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
+a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
+kvadranty přes typovaný port a kontrola ověří čtyři hodnoty na výstupu
+Transformeru. Test ověřuje přenos aktivací. Český checkpoint a naučená
+projekce se připojí v dalším kroku.
+
 `python scripts/check-perception.py` spustí vlastní DPSH síť Amy na jednom
 syntetickém sedmikanálovém vstupu. Ve výstupu je stav 12 neuronů amygdaly
 po přijetí vstupu a znovu po 10 ms simulačního času. Manifest a trasu

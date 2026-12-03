@@ -1,0 +1,44 @@
+cognia "1.0";
+
+system AmySpatialHybrid {
+    engine source using sync config "spatial-source-v1" {
+        output out schema "Signal/1" shape [64] dtype float32 clock dpsh;
+    }
+
+    engine vision using dpsh config "spatial-vision-v1" {
+        input pixels schema "Signal/1" shape [64] dtype float32 clock dpsh;
+        output field schema "Signal/1" shape [64] dtype float32 clock dpsh;
+        output quadrants schema "Embedding/1" shape [4] dtype float32 clock dpsh
+            embedding model "bounded-language-v1" tokenizer "byte-258-v1" pooling "spatial-quadrants"
+            normalization "none" metric "dot" projection "amy-quadrants-v1" lora "";
+    }
+
+    engine language using transformer config "bounded-language-v1" {
+        input context schema "Embedding/1" shape [4] dtype float32 clock dpsh
+            embedding model "bounded-language-v1" tokenizer "byte-258-v1" pooling "spatial-quadrants"
+            normalization "none" metric "dot" projection "amy-quadrants-v1" lora "";
+        output proposal schema "Control/1" shape [4] dtype float32 clock dpsh;
+    }
+
+    engine sink using sync config "spatial-sink-v1" {
+        input in schema "Signal/1" shape [64] dtype float32 clock dpsh;
+    }
+
+    engine summary using sync config "spatial-summary-v1" {
+        input in schema "Embedding/1" shape [4] dtype float32 clock dpsh
+            embedding model "bounded-language-v1" tokenizer "byte-258-v1" pooling "spatial-quadrants"
+            normalization "none" metric "dot" projection "amy-quadrants-v1" lora "";
+    }
+
+    engine transformed using sync config "spatial-transform-result-v1" {
+        input in schema "Control/1" shape [4] dtype float32 clock dpsh;
+    }
+
+    connect sensory source.out -> vision.pixels delay 0 ns queue 4 overflow block;
+    connect readout vision.field -> sink.in delay 0 ns queue 4 overflow block;
+    connect pooled vision.quadrants -> summary.in delay 0 ns queue 4 overflow block;
+    connect embedding_route vision.quadrants -> language.context delay 0 ns queue 4 overflow block;
+    connect transform_route language.proposal -> transformed.in delay 0 ns queue 4 overflow block;
+    scheduling deterministic;
+    failure stop_system;
+}
