@@ -7,7 +7,54 @@ function signed(v){return `${v>=0?'+':''}${v.toFixed(2)}`}
 function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
 async function poll(){try{render(await (await fetch('/api/state',{cache:'no-store'})).json())}catch(e){$('#headline').textContent='Server není dostupný.'}}
 async function startCamera(){const stream=await navigator.mediaDevices.getUserMedia({video:true});const video=$('#camera');video.srcObject=stream;await video.play();$('#cameraStatus').textContent='aktivní';$('#cameraButton').disabled=true;const canvas=$('#sample'),ctx=canvas.getContext('2d',{willReadFrequently:true});cameraTimer=setInterval(async()=>{ctx.drawImage(video,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let r=0,g=0,b=0,diff=0,count=pixels.length/4;const frame=new Uint8Array(count);for(let i=0,j=0;i<pixels.length;i+=4,j++){r+=pixels[i];g+=pixels[i+1];b+=pixels[i+2];frame[j]=(pixels[i]+pixels[i+1]+pixels[i+2])/3;if(previousFrame)diff+=Math.abs(frame[j]-previousFrame[j])}previousFrame=frame;await post('/api/sensor/vision',{r:r/count/255,g:g/count/255,b:b/count/255,motion:Math.min(1,diff/count/50)})},600)}
-async function startMic(){const stream=await navigator.mediaDevices.getUserMedia({audio:true});audioContext=new AudioContext();const source=audioContext.createMediaStreamSource(stream),analyser=audioContext.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.65;source.connect(analyser);const wave=new Uint8Array(analyser.fftSize),freq=new Uint8Array(analyser.frequencyBinCount);let previousRms=0;$('#micButton').disabled=true;setInterval(async()=>{analyser.getByteTimeDomainData(wave);analyser.getByteFrequencyData(freq);let sum=0;for(const x of wave){const y=(x-128)/128;sum+=y*y}const rms=Math.min(1,Math.sqrt(sum/wave.length)*4),hz=audioContext.sampleRate/analyser.fftSize,band=(from,to)=>{let a=Math.max(0,Math.floor(from/hz)),b=Math.min(freq.length,Math.ceil(to/hz)),total=0;for(let i=a;i<b;i++)total+=freq[i];return b>a?total/(b-a)/255:0};const payload={rms,onset:Math.min(1,Math.max(0,rms-previousRms)*5),low:band(60,300),mid:band(300,3000),high:band(3000,10000)};previousRms=rms;await post('/api/sensor/audio',payload)},400)}
+async function startMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  audioContext = new AudioContext();
+  const source = audioContext.createMediaStreamSource(stream);
+  const bands = [
+    { name: 'low', from: 60, to: 300, size: 8192 },
+    { name: 'mid', from: 300, to: 3000, size: 2048 },
+    { name: 'high', from: 3000, to: 10000, size: 512 }
+  ].map(spec => {
+    const analyser = audioContext.createAnalyser();
+    analyser.fftSize = spec.size;
+    analyser.smoothingTimeConstant = 0;
+    source.connect(analyser);
+    return { ...spec, analyser, bins: new Uint8Array(analyser.frequencyBinCount) };
+  });
+  const fast = bands[2].analyser;
+  const wave = new Float32Array(fast.fftSize);
+  let previousRms = 0;
+  const button = $('#micButton');
+  button.disabled = true;
+
+  async function sample() {
+    try {
+      fast.getFloatTimeDomainData(wave);
+      const energy = wave.reduce((sum, value) => sum + value * value, 0);
+      const rms = Math.min(1, Math.sqrt(energy / wave.length) * 4);
+      const payload = { rms, onset: Math.min(1, Math.max(0, rms - previousRms) * 5) };
+      previousRms = rms;
+      for (const { name, from, to, size, analyser, bins } of bands) {
+        analyser.getByteFrequencyData(bins);
+        const hzPerBin = audioContext.sampleRate / size;
+        const first = Math.ceil(from / hzPerBin);
+        const end = Math.min(bins.length, Math.ceil(to / hzPerBin));
+        let total = 0;
+        for (let i = first; i < end; i++) total += bins[i];
+        payload[name] = end > first ? total / (end - first) / 255 : 0;
+      }
+      await post('/api/sensor/audio', payload);
+      setTimeout(sample, 80);
+    } catch (error) {
+      stream.getTracks().forEach(track => track.stop());
+      await audioContext.close();
+      button.disabled = false;
+      alert(error.message);
+    }
+  }
+  await sample();
+}
 $('#cameraButton').onclick=()=>startCamera().catch(e=>alert(e.message));$('#micButton').onclick=()=>startMic().catch(e=>alert(e.message));$('#snapshotButton').onclick=()=>post('/api/snapshot').then(x=>alert(`Uloženo: ${x.path}`));$('#chemicalButton').onclick=()=>post('/api/chemistry',{chemical:$('#chemical').value,operation:'impulse',value:Number($('#chemicalValue').value)});$('#speakButton').onclick=()=>post('/api/speak',{text:$('#speechText').value});
 ['dopamine','serotonin','noradrenaline','acetylcholine','cortisol','energy','fatigue'].forEach(x=>$('#chemical').add(new Option(x,x)));poll();setInterval(poll,1000);
 

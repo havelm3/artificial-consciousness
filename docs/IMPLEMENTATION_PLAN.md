@@ -35,6 +35,8 @@
 - [x] nahradit jednoduchý RGB frontend opponentními kanály R−G, B−Y,
   luminancí a pohybem;
 - [x] rozdělit audio frontend na energii, onset a nízké/střední/vysoké pásmo;
+- [x] použít samostatná FFT okna 8192, 2048 a 512 vzorků. Při 48 kHz jde
+  přibližně o 171, 43 a 11 ms. Web zatím posílá společný snímek všech pásem;
 - [ ] nahradit tři široká audio pásma vícečasovým asynchronním grafem s
   frekvenčně závislými okny a explicitní latencí;
 - přidat datasetové manifesty s licencí, hashem, split metodou a původem;
