@@ -1,0 +1,27 @@
+cognia "2.0";
+runtime "dpsh";
+
+neuron FieldCell {
+    state { activation: float = 0; }
+    tau_m: 20 ms;
+    tau_a: 120 ms;
+    threshold: 0;
+    refractory: absolute 1 ms;
+    hazard: 10;
+    stochastic_scale: 0;
+    explicit_memory: false;
+}
+
+synapse Feed { delay: 1 ms; min_delay: 1 ms; polarity: excitatory; }
+synapse Neighbor { delay: 2 ms; min_delay: 1 ms; polarity: excitatory; }
+
+module Grid {
+    neurons { cells: FieldCell[64]; }
+}
+
+network AmySpatial {
+    use module Grid as Retina;
+    use module Grid as Field;
+    connect Retina.cells -> Field.cells { pattern: one_to_one; weight: 0.2; synapse: Feed; }
+    connect Field.cells -> Field.cells { pattern: local; weight: 0.03; synapse: Neighbor; }
+}

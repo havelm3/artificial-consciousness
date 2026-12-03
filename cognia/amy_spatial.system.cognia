@@ -1,0 +1,21 @@
+cognia "1.0";
+
+system AmySpatialReplay {
+    engine source using sync config "spatial-source-v1" {
+        output out schema "Signal/1" shape [64] dtype float32 clock dpsh;
+    }
+
+    engine vision using dpsh config "spatial-vision-v1" {
+        input pixels schema "Signal/1" shape [64] dtype float32 clock dpsh;
+        output field schema "Signal/1" shape [64] dtype float32 clock dpsh;
+    }
+
+    engine sink using sync config "spatial-sink-v1" {
+        input in schema "Signal/1" shape [64] dtype float32 clock dpsh;
+    }
+
+    connect sensory source.out -> vision.pixels delay 0 ns queue 4 overflow block;
+    connect readout vision.field -> sink.in delay 0 ns queue 4 overflow block;
+    scheduling deterministic;
+    failure stop_system;
+}
