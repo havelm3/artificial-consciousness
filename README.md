@@ -44,6 +44,8 @@ Pokud Cognia checkpoint neschválí, postup se u dané lekce zastaví.
 Checkpoint lze vyhodnotit na oddělené testovací sadě příkazem
 `python training/train_language.py --stage 2 --evaluate --init cesta.ctm`.
 Výsledná ztráta a perplexita jsou v `training.log` příslušného běhu.
+Výchozí skóre nenatrénovaného modelu získáte volbou `--random-baseline`
+se stejnou lekcí, délkou okna a seedem jako u vyhodnocení checkpointu.
 
 Vygenerovaný checkpoint můžete vyzkoušet doplněním textu:
 

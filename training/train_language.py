@@ -18,12 +18,16 @@ def main():
     parser.add_argument("--sequence-length", type=int, choices=range(2, 129), metavar="2..128")
     parser.add_argument("--init", type=Path)
     parser.add_argument("--evaluate", action="store_true", help="Score --init against the test split without training.")
+    parser.add_argument("--random-baseline", action="store_true", help="Score an untrained model on the test split.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
+    if args.random_baseline and (args.init is not None or args.evaluate):
+        parser.error("--random-baseline excludes --init and --evaluate")
     if args.evaluate and args.init is None:
         parser.error("--evaluate requires --init")
+    evaluate_only = args.evaluate or args.random_baseline
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model = ROOT / "cognia/amy_language.cognia"
@@ -34,7 +38,7 @@ def main():
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
-    evaluation_split = "test" if args.evaluate else "validation"
+    evaluation_split = "test" if evaluate_only else "validation"
     for split in ("train", evaluation_split):
         source = ROOT / f"training/data/curriculum-{split}.jsonl"
         rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
@@ -50,10 +54,11 @@ def main():
                "--sequence-length", str(sequence_length), "--batch-size", "2", "--seed", str(args.seed)]
     if initial:
         command.extend(["--init", str(initial)])
-    if args.evaluate:
+    if evaluate_only:
         command.append("--dry-run")
+    mode = "random-baseline" if args.random_baseline else "evaluate" if args.evaluate else "train"
     manifest = {"stage": args.stage, "evaluation_split": evaluation_split,
-                "mode": "evaluate" if args.evaluate else "train", "command": command, "sha256": {
+                "mode": mode, "command": command, "sha256": {
         "trainer": digest(trainer), "model": digest(model),
         "launcher": digest(Path(__file__)),
         "train": digest(run / "train.txt"), evaluation_split: digest(run / f"{evaluation_split}.txt"),
