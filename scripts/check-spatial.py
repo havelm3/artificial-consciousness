@@ -39,10 +39,14 @@ def main():
     native.add_argument("--percept-checkpoint", type=Path, help="Native Czech model with a 32-value percept input.")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
     parser.add_argument("--export-position-data", action="store_true", help="Export labelled native DPSH features.")
+    parser.add_argument("--test-intensity", type=float, default=1.0,
+                        help="Dot intensity on the exported test split.")
     args = parser.parse_args()
     native_transformer = args.reference_transformer or args.percept_checkpoint is not None
     if args.export_position_data and (args.snapshot or native_transformer or args.czech_checkpoint):
         parser.error("--export-position-data uses its own synthetic stimuli and DPSH readout.")
+    if not 0 < args.test_intensity <= 1 or (args.test_intensity != 1 and not args.export_position_data):
+        parser.error("--test-intensity must be in (0, 1] and requires --export-position-data.")
     if args.czech_checkpoint:
         args.czech_checkpoint = args.czech_checkpoint.resolve(strict=True)
     grid = None
@@ -185,11 +189,13 @@ def main():
                 position = row * 8 + column
                 name = f"position-{position}"
                 plane = [0.0] * 64
-                plane[position] = 1.0
+                intensity = args.test_intensity if split == "test" else 1.0
+                plane[position] = intensity
                 sampled = replay(name, plane)
                 rows[split].append({
                     "id": name, "position": position, "quadrant": quadrant,
                     "text": f"Červený bod je {label}.", "features": sampled["features"],
+                    "intensity": intensity,
                 })
         hashes = {}
         for split, records in rows.items():
@@ -201,6 +207,7 @@ def main():
         write("position-manifest.json", {
             "schema": "amy-spatial-position-v1", "source": "synthetic-red-dot",
             "feature_width": 32, "sample_time_ns": SAMPLE_TIME, "seed": 42,
+            "test_intensity": args.test_intensity,
             "artifact_manifest_sha256": hashlib.sha256((run / "artifacts.json").read_bytes()).hexdigest(),
             "counts": {split: len(records) for split, records in rows.items()}, "sha256": hashes,
         })

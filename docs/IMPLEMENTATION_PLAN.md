@@ -115,6 +115,9 @@ a odlišnost poloh, ze 32 hodnot naučí čtyři centroidy a uloží predikce.
 Na první syntetické sadě určil správný kvadrant ve všech čtyřech validačních
 i čtyřech testovacích případech. Tento klasifikátor měří čitelnost DPSH
 příznaků. Naučená vazba na jazyk zůstává samostatný krok.
+Kontrola `--export-position-data --test-intensity 0.6` zeslabí bod pouze
+v testu. Při intenzitě 0,6 klasifikátor stále správně určil čtyři ze čtyř
+testovacích poloh. Tréninkové a validační body měly intenzitu 1.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
