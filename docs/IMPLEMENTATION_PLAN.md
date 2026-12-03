@@ -130,6 +130,9 @@ a šířka 64 ztrátu 0,109. Sonda `--suite position --split known`
 naměřila u obou 0/3 přesných odpovědí. Širší model lépe fituje známé
 tréninkové úseky. Příčina rozdílu mezi ztrátou a generováním zůstává otevřená.
 Tento záměrný test zapamatování se nepočítá jako validace domény.
+U šířky 32 jsem zkusil také delší okno 48. Po 96 krocích zůstala přesnost
+na stejných známých scénách 0/3. Tento běh měl méně kroků než zkouška
+s oknem 24, takže neizoluje samotný vliv délky okna.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
