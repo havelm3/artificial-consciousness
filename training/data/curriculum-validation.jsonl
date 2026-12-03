@@ -52,3 +52,7 @@
 {"stage": 5, "text": "S čím si hraješ? S panenkou.", "skill": "dialog", "lesson": "pokoj"}
 {"stage": 5, "text": "Kde je obraz? Je na zdi.", "skill": "dialog", "lesson": "obyvak"}
 {"stage": 5, "text": "Co posloucháš? Poslouchám rádio.", "skill": "dialog", "lesson": "obyvak"}
+{"stage": 5, "text": "V koupelně visí ručník u umyvadla. Kde je ručník? U umyvadla.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Čistý ručník čeká na pračce. Kde je ručník? Na pračce.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Pod stolem leží kostka. Kde je kostka? Pod stolem.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Vidím jen otevřené dveře. Kde je ručník? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}

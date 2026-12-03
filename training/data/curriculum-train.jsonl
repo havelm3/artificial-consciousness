@@ -123,3 +123,15 @@
 {"stage": 5, "text": "Kde je táta? Leží na gauči.", "skill": "dialog", "lesson": "obyvak"}
 {"stage": 5, "text": "Co děláš? Odtahuju závěs.", "skill": "dialog", "lesson": "obyvak"}
 {"stage": 5, "text": "Kde stojíš? Stojím na koberci.", "skill": "dialog", "lesson": "obyvak"}
+{"stage": 5, "text": "Na stole stojí hrnek s čajem. Kde je hrnek? Na stole.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Po mytí zůstal hrnek ve dřezu. Kde je hrnek? Ve dřezu.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Kočka spí na židli. Kde je kočka? Na židli.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Kočka se schovala pod postel. Kde je kočka? Pod postelí.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Máma dala talíř do skříně. Kde je talíř? Ve skříni.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Talíř leží vedle lžíce. Kde je talíř? Vedle lžíce.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Míč se zakutálel pod gauč. Kde je míč? Pod gaučem.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "U dveří leží míč. Kde je míč? U dveří.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Na lince vidím jen talíř. Kde je nůž? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Dívám se na prázdnou židli. Kde je kočka? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "V předsíni stojí boty. Kde je klobouk? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Na posteli leží deka. Kde je míč? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}

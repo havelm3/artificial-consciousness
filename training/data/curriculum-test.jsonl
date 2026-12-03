@@ -54,3 +54,9 @@
 {"stage": 5, "text": "Co zvoní? Zvoní budík.", "skill": "dialog", "lesson": "pokoj"}
 {"stage": 5, "text": "Co vypínáš? Vypínám televizi.", "skill": "dialog", "lesson": "obyvak"}
 {"stage": 5, "text": "Kde je váza? Je na stole.", "skill": "dialog", "lesson": "obyvak"}
+{"stage": 5, "text": "Vedle misky je jablko. Kde je jablko? Vedle misky.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Táta uložil jablko do lednice. Kde je jablko? V lednici.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Na stole vidím hrnek a lžíci. Kde je jablko? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Knížka leží na polštáři. Kde je knížka? Na polštáři.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Pod lampou zůstala otevřená knížka. Kde je knížka? Pod lampou.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Na polštáři je jen deka. Kde je knížka? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}

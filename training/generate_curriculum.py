@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 from child_czech import lessons
 from home_czech import home_lessons
+from home_position import POSITION_CASES, position_prompt
 import json
 import random
 from pathlib import Path
@@ -121,6 +122,11 @@ def main() -> None:
         buckets[split].extend(
             {"stage": stage, "text": example, "skill": skill, "lesson": theme}
             for theme, stage, skill, example in home_lessons(split)
+        )
+        buckets[split].extend(
+            {"stage": 5, "text": f"{position_prompt(scene, question)} {answer}",
+             "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+            for scene, question, answer in POSITION_CASES[split]
         )
         buckets[split].sort(key=lambda row: row["stage"])
 

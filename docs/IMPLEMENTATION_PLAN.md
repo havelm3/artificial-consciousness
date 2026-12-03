@@ -60,9 +60,16 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 
 ### M2 — samostatný Transformer
 
-Aktuální revize má 235 příkladů. Věty a dialogy v dětských a domácích
+Aktuální revize má 257 příkladů. Věty a dialogy v dětských a domácích
 lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
+
+Lekce `poloha-doma` má 12 tréninkových, 4 validační a 6 testovacích scén.
+Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
+pozorování. Scény jsou zatím popsané textem. Při 100 krocích, rychlosti
+0,001 a okně 48 klesla validační ztráta z 5,556 na 3,927. Sonda
+`probe_home_dialogue.py cesta.ctm --suite position` našla 0/6 přesných prvních
+odpovědí před cíleným tréninkem i po něm.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
-    parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak"))
+    parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak", "poloha-doma"))
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)

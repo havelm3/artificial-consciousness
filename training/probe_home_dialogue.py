@@ -8,6 +8,8 @@ import re
 import subprocess
 from uuid import uuid4
 
+from home_position import POSITION_CASES, position_prompt
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
     ("kuchyne", "Piju kakao. Co piješ?", "kakao"),
@@ -25,12 +27,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
+    parser.add_argument("--suite", choices=("home", "position"), default="home")
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
     model = ROOT / "cognia/amy_language.cognia"
     rows = []
-    for theme, question, target in CASES:
+    cases = CASES if args.suite == "home" else [
+        ("poloha-doma", position_prompt(scene, question), answer)
+        for scene, question, answer in POSITION_CASES["test"]
+    ]
+    for theme, question, target in cases:
         result = subprocess.run([
             str(runner), question + " ", "32", "--model", str(model),
             "--network", "AmyLanguage", "--artifact", str(checkpoint),
@@ -39,7 +46,11 @@ def main():
         if not lines or not lines[-1].startswith("stop="):
             raise RuntimeError("Unexpected output from Cognia generation.")
         completion = "\n".join(lines[:-1]).strip()
-        matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
+        if args.suite == "position":
+            first_sentence = re.split(r"[.!?\n]", completion, maxsplit=1)[0].strip()
+            matched = first_sentence.casefold() == target.removesuffix(".").casefold()
+        else:
+            matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
         rows.append({"lesson": theme, "prompt": question, "target": target,
                      "completion": completion, "target_present": matched})
     run = ROOT / "snapshots/transformer" / f"home-dialogue-{uuid4().hex}"
@@ -47,12 +58,14 @@ def main():
     matches = sum(row["target_present"] for row in rows)
     report = {
         "schema": "amy-home-dialogue-probe-v1",
+        "suite": args.suite,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,
     }
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Expected phrase present: {matches}/{len(rows)}")
+    metric = "Exact first answer" if args.suite == "position" else "Expected phrase present"
+    print(f"{metric}: {matches}/{len(rows)}")
     print(path)
 
 
