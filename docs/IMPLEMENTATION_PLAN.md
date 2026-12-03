@@ -102,6 +102,11 @@ Volba `--position-phase stated` umožňuje průpravu na scénách s uvedenou
 polohou při zachování celé validace včetně „Nevím“. Po 32 dalších krocích
 při rychlosti 0,001 zůstaly výsledky 0/4 a 1/4. Pro plný trénink domény
 se používá výchozí režim `all`.
+Experiment `--position-bpe` vytvořil 320prvkový tokenizér pouze z tréninkových
+scén této domény. Stejný korpus se zkrátil z 2 636 bajtových tokenů na
+1 264 tokenů BPE. Po 40 krocích od nuly zůstalo generování na validaci 0/4.
+Pro validaci tohoto checkpointu předejte soubor `position.ctok` pomocí
+`--position-tokenizer`. Ztráty různých tokenizérů nejsou přímo srovnatelné.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

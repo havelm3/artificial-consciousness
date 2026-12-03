@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
     parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak", "poloha-doma"))
     parser.add_argument("--assistant-only", action="store_true", help="Train only on answer spans for poloha-doma.")
+    parser.add_argument("--position-bpe", action="store_true", help="Train a 320-token BPE tokenizer from this run's training corpus.")
+    parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
     parser.add_argument("--position-phase", choices=("all", "stated"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
@@ -30,6 +32,11 @@ def main():
     parser.add_argument("--percept-model", action="store_true", help="Use the declaration with an embedding input.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
+    bpe = args.position_bpe or args.position_tokenizer is not None
+    if bpe and (not args.assistant_only or args.percept_model):
+        parser.error("The position tokenizer requires --assistant-only and a text model.")
+    if args.position_bpe and (args.init or args.position_tokenizer or args.evaluate or args.random_baseline):
+        parser.error("--position-bpe starts a fresh model; reuse its tokenizer with --position-tokenizer.")
     if args.assistant_only and (args.lesson != "poloha-doma" or args.stage != 5):
         parser.error("--assistant-only requires --lesson poloha-doma --stage 5")
     if args.position_phase != "all" and (not args.assistant_only or args.evaluate or args.random_baseline):
@@ -46,6 +53,8 @@ def main():
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
+    if bpe:
+        model_name = "amy_position_bpe.cognia"
     model = ROOT / "cognia" / model_name
     initial = args.init.resolve(strict=True) if args.init else None
     run = ROOT / "snapshots/transformer" / uuid4().hex
@@ -73,6 +82,12 @@ def main():
             parser.error(f"stage {args.stage}: {split} corpus must exceed the {sequence_length}-byte window")
         (run / f"{split}.txt").write_bytes(encoded)
 
+    tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
+    if args.position_bpe:
+        tokenizer = run / "position.ctok"
+        subprocess.run([str(trainer.with_name("cognia_transformer_tokenizer.exe")),
+                        str(run / "train.txt"), str(tokenizer), "320"], check=True, stdout=subprocess.DEVNULL)
+
     command = [str(trainer), "--model", str(model), "--network", "AmyLanguage",
                "--corpus", "train.txt", "--validation", f"{evaluation_split}.txt",
                "--output", "language.ctm", "--steps", str(args.steps),
@@ -80,6 +95,8 @@ def main():
                "--sequence-length", str(sequence_length), "--batch-size", "2", "--seed", str(args.seed)]
     if initial:
         command.extend(["--init", str(initial)])
+    if tokenizer:
+        command.extend(["--tokenizer", str(tokenizer)])
     if args.assistant_only:
         command.append("--assistant-only")
     if evaluate_only:
@@ -92,6 +109,7 @@ def main():
         "launcher": digest(Path(__file__)),
         "train": digest(run / "train.txt"), evaluation_split: digest(run / f"{evaluation_split}.txt"),
         "init": digest(initial) if initial else None,
+        "tokenizer": digest(tokenizer) if tokenizer else None,
     }}
     (run / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(run, flush=True)

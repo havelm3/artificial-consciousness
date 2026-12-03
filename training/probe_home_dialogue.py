@@ -30,23 +30,28 @@ def main():
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
     parser.add_argument("--split", choices=("validation", "test"), default="test")
+    parser.add_argument("--position-tokenizer", type=Path)
     args = parser.parse_args()
     if args.suite == "home" and args.split != "test":
         parser.error("--split validation requires --suite position")
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
-    model = ROOT / "cognia/amy_language.cognia"
+    model = ROOT / "cognia" / ("amy_position_bpe.cognia" if args.position_tokenizer else "amy_language.cognia")
+    tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
     rows = []
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question), answer)
         for scene, question, answer in POSITION_CASES[args.split]
     ]
     for theme, question, target in cases:
-        result = subprocess.run([
+        command = [
             str(runner), position_chat_prompt(question) if args.chat_format else question + " ",
             "32", "--model", str(model),
             "--network", "AmyLanguage", "--artifact", str(checkpoint),
-        ], check=True, stdout=subprocess.PIPE)
+        ]
+        if tokenizer:
+            command.extend(["--tokenizer", str(tokenizer)])
+        result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
         lines = result.stdout.decode("utf-8", errors="replace").splitlines()
         if not lines or not lines[-1].startswith("stop="):
             raise RuntimeError("Unexpected output from Cognia generation.")
@@ -67,6 +72,7 @@ def main():
         "split": args.split,
         "chat_format": args.chat_format,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,
     }
     if args.suite == "position" and args.split == "test":
