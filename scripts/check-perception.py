@@ -30,6 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--snapshot", type=Path, action="append", help="Repeat in replay order.")
+    parser.add_argument("--mute-audio", action="store_true", help="Zero audio channels for a matched control.")
     args = parser.parse_args()
     samples = [[0.7, -0.3, 0.6, 0.5, 0.1, 0.2, 0.3]]
     source = {"kind": "synthetic"}
@@ -41,6 +42,9 @@ def main():
             parser.error(f"Neplatný snapshot: {error}")
         source = {"kind": "runtime-snapshot", "sha256": [hashlib.sha256(data).hexdigest()
                                                           for data in snapshots]}
+    if args.mute_audio:
+        samples = [values[:3] + [0.0] * 4 for values in samples]
+    source["audio_muted"] = args.mute_audio
     interval_ns = 5_000_000
     sample_time = (len(samples) - 1) * interval_ns + 10_000_000
     horizon = sample_time + 10_000_000

@@ -73,6 +73,8 @@ pásmo v pořadí nízké, střední a vysoké. Kontrola ověřuje oba výstupy 
 Opakováním `--snapshot` lze přehrát několik snímků v jedné běžící síti.
 Skript je dávkuje po 5 ms modelového času a měří výstup po posledním snímku.
 Jde o experimentální časování přehrávání.
+Při srovnání se stejnými vstupy volba `--mute-audio` vynuluje nástup a
+frekvenční pásma. Obrazové hodnoty, časování i seed zůstanou stejné.
 
 `scripts/check-hybrid-reference.ps1` ověřuje místní Cognia runner na
 instalovaném příkladu 44. Vstupy jsou dva předem zaznamenané podněty.
