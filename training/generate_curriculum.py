@@ -48,7 +48,16 @@ def main() -> None:
     buckets = {"train": [], "validation": [], "test": []}
     for index, row in enumerate(data):
         split = "test" if index % 10 == 0 else "validation" if index % 10 == 1 else "train"
+        if row["stage"] == 0:
+            split = "train"
         buckets[split].append(row)
+    for split, words in {
+        "validation": ("pes", "okno", "kočka", "dveře"),
+        "test": ("les", "dům", "ryba", "strom"),
+    }.items():
+        buckets[split].extend(
+            {"stage": 0, "text": word, "skill": "slovo"} for word in words
+        )
     for split, items in buckets.items():
         path = OUT / f"curriculum-{split}.jsonl"
         with path.open("w", encoding="utf-8", newline="\n") as handle:

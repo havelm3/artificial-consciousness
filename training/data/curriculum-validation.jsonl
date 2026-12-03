@@ -3,3 +3,7 @@
 {"stage": 1, "text": "žlutá kostka", "skill": "barva"}
 {"stage": 3, "text": "Slyším tichý hlas zprava.", "skill": "vnímání"}
 {"stage": 1, "text": "zelená kostka", "skill": "barva"}
+{"stage": 0, "text": "pes", "skill": "slovo"}
+{"stage": 0, "text": "okno", "skill": "slovo"}
+{"stage": 0, "text": "kočka", "skill": "slovo"}
+{"stage": 0, "text": "dveře", "skill": "slovo"}

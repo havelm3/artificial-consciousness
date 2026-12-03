@@ -4,7 +4,7 @@
   "generator": "generate_curriculum.py",
   "counts": {
     "train": 40,
-    "validation": 5,
-    "test": 5
+    "validation": 9,
+    "test": 9
   }
 }

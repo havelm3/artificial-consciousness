@@ -3,3 +3,7 @@
 {"stage": 1, "text": "zelená lampa", "skill": "barva"}
 {"stage": 1, "text": "žlutá kamera", "skill": "barva"}
 {"stage": 5, "text": "Prosím ustup od kamery, potřebuji bezpečný prostor.", "skill": "prosba"}
+{"stage": 0, "text": "les", "skill": "slovo"}
+{"stage": 0, "text": "dům", "skill": "slovo"}
+{"stage": 0, "text": "ryba", "skill": "slovo"}
+{"stage": 0, "text": "strom", "skill": "slovo"}
