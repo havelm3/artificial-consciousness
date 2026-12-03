@@ -65,6 +65,20 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 - měřit held-out cross-entropy, přesnost další jednotky a gramatické sondy;
 - nikdy nepřimíchat validační/testovací věty do tréninku.
 
+První srovnání na oddělené testovací sadě lekce 2 používá 32 tréninkových
+kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
+`train_language.py --stage 2 --steps 32 --seed <seed>`, následovaný
+`--random-baseline` a `--evaluate --init <checkpoint>` se stejnou lekcí a seedem.
+
+| Seed | Perplexita bez tréninku | Perplexita po tréninku |
+|---|---:|---:|
+| 41 | 258,231 | 256,037 |
+| 42 | 258,231 | 255,609 |
+| 43 | 258,231 | 255,799 |
+
+Test obsahuje 162 bajtových tokenů. Výsledek měří predikci dalšího tokenu.
+Zvládnutí české gramatiky zbývá ověřit cílenými sondami.
+
 ### M3 — DPSH percepční experiment
 
 - navázat Cognia Example 45 pro kamerovou residentní session;
