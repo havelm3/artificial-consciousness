@@ -58,7 +58,11 @@ def main():
         "backend": "cpu", "seed": 42, "horizon_ns": 20000000,
         "inputs": {"sensory": ["colour_red_green", "colour_blue_yellow",
                                "luminance_motion", "audio_onset", "audio_low", "audio_mid", "audio_high"]},
-        "outputs": {"salience": "Brain.amygdala"},
+        "outputs": {
+            "salience": "Brain.amygdala",
+            "audio": {"population": ["Brain.auditory_low", "Brain.auditory_mid", "Brain.auditory_high"],
+                      "readout": "spike_count"},
+        },
     })
     engines = []
     for engine, config in (("stimulus", "amy-source-v1"), ("brain", "amy-brain-v1"), ("result", "amy-sink-v1")):
@@ -66,17 +70,27 @@ def main():
         if engine == "brain":
             components.append(component("brain.cognia", "declaration"))
         engines.append({"id": engine, "config_hash": config, "components": components})
+    engines.append({"id": "audio_result", "config_hash": "amy-audio-sink-v1",
+                    "components": [component("result.json", "configuration")]})
     write_json("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmyPerception",
-                                  "system_graph_hash": 7847022780844597512, "engines": engines})
+                                  "system_graph_hash": 1105784225539302460, "engines": engines})
     write_json("input.jsonl", {"schema": "cognia-input-v1", "engine": "stimulus",
                                "time": 1, "values": values})
     write_json("input-source.json", source)
     print(run, flush=True)
-    return subprocess.run([
+    result = subprocess.run([
         str(runner), "--system", str(ROOT / "cognia/amy_perception.system.cognia"),
         "--artifact-manifest", "artifacts.json", "--input-stream", "input.jsonl",
         "--sample-at", "brain@10000000", "--until", "20000000", "--output-dir", "output",
-    ], cwd=run).returncode
+    ], cwd=run)
+    if result.returncode:
+        return result.returncode
+    records = [json.loads(line) for line in (run / "output/output.jsonl").read_text().splitlines()]
+    for engine, width in (("result", 12), ("audio_result", 24)):
+        sampled = [row for row in records if row["engine"] == engine and row["time"] == 10_000_000]
+        if len(sampled) != 1 or len(sampled[0]["values"]) != width:
+            raise RuntimeError(f"Chybí očekávaný výstup {engine} o šířce {width}.")
+    return 0
 
 
 if __name__ == "__main__":

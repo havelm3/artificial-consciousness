@@ -68,6 +68,8 @@ Volba `--snapshot cesta.json` přehraje uložený webový snímek senzorů.
 Sedm kanálů přenáší R−G, B−Y, pohyb, nástup zvuku a tři frekvenční pásma.
 Každé pásmo vstupuje do vlastní populace DPSH. Kanály se zatím přehrávají
 ze společného snímku.
+Výstup `audio_result` ukládá počty výbojů po osmi neuronech pro každé
+pásmo v pořadí nízké, střední a vysoké. Kontrola ověřuje oba výstupy po 10 ms.
 
 `scripts/check-hybrid-reference.ps1` ověřuje místní Cognia runner na
 instalovaném příkladu 44. Vstupy jsou dva předem zaznamenané podněty.
