@@ -27,12 +27,23 @@ POSITION_CASES = {
         ("Ve skříni vidím jen kabát.", "Kde je tričko?", "Nevím."),
         ("Zpod židle vykukuje bačkora.", "Kde je bačkora?", "Pod židlí."),
         ("Do předsíně jsem přinesl bačkoru. Je v botníku.", "Kde je bačkora?", "V botníku."),
+        ("Hrnek s ouškem stojí na stole. U dřezu je jen utěrka.", "Kde je hrnek?", "Na stole."),
+        ("Na stůl jsem postavila hrnek a nalila do něj vodu.", "Kde je hrnek?", "Na stole."),
+        ("Na stole mezi snídaní a novinami zůstal hrnek.", "Kde je hrnek?", "Na stole."),
+        ("Hrnek po kakau ještě není umytý. Dal jsem ho do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Když pustím vodu, teče rovnou do hrnku ve dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("V dřezu leží hrnek na boku. Stůl jsem už utřela.", "Kde je hrnek?", "Ve dřezu."),
+        ("Stůl je prázdný. V dřezu vidím dva talíře.", "Kde je hrnek?", "Nevím."),
+        ("Vidím jen utěrku na lince. Do dřezu odsud nevidím.", "Kde je hrnek?", "Nevím."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
         ("Čistý ručník čeká na pračce.", "Kde je ručník?", "Na pračce."),
         ("Pod stolem leží kostka.", "Kde je kostka?", "Pod stolem."),
         ("Vidím jen otevřené dveře.", "Kde je ručník?", "Nevím."),
+        ("Sedím u stolu. Vedle mého talíře tu stojí hrnek.", "Kde je hrnek?", "Na stole."),
+        ("Hrnek se namáčí v dřezu pod tekoucí vodou.", "Kde je hrnek?", "Ve dřezu."),
+        ("V kuchyni vidím jen zavřenou skříňku a prázdnou linku.", "Kde je hrnek?", "Nevím."),
     ],
     "test": [
         ("Vedle misky je jablko.", "Kde je jablko?", "Vedle misky."),
@@ -50,6 +61,7 @@ def position_prompt(scene, question):
 
 
 CAPACITY_CASES = tuple(POSITION_CASES["train"][index] for index in (0, 1, 8))
+CUP_QUESTION = "Kde je hrnek?"
 
 # Held-out wording for the same two locations and the same question.
 POSITION_PARAPHRASES = (

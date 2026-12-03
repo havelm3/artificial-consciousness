@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 from uuid import uuid4
 
-from home_position import CAPACITY_CASES, POSITION_CASES, position_chat_prompt, position_prompt
+from home_position import CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, position_chat_prompt, position_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     parser.add_argument("--capacity-probe", action="store_true", help="Fit known examples and score those same examples.")
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
-    parser.add_argument("--position-phase", choices=("all", "stated"), default="all",
+    parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
@@ -50,8 +50,11 @@ def main():
         parser.error("--position-bpe starts a fresh model; reuse its tokenizer with --position-tokenizer.")
     if args.assistant_only and (args.lesson != "poloha-doma" or args.stage != 5):
         parser.error("--assistant-only requires --lesson poloha-doma --stage 5")
-    if args.position_phase != "all" and (not args.assistant_only or args.evaluate or args.random_baseline):
+    if args.position_phase == "stated" and (not args.assistant_only or args.evaluate or args.random_baseline):
         parser.error("--position-phase stated requires answer-only training.")
+    if args.position_phase == "cup" and (args.lesson != "poloha-doma" or args.stage != 5
+                                         or args.evaluate or args.random_baseline or args.capacity_probe):
+        parser.error("--position-phase cup requires home position training.")
     if args.steps < 1:
         parser.error("--steps must be positive")
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
@@ -94,6 +97,16 @@ def main():
                 for scene, question, answer in POSITION_CASES[split]
                 if split != "train" or args.position_phase == "all" or answer != "Nevím."
             )
+        if args.position_phase == "cup":
+            records = [
+                (position_prompt(scene, question), answer)
+                for scene, question, answer in POSITION_CASES[split] if question == CUP_QUESTION
+            ]
+            if args.assistant_only:
+                corpus = "".join(position_chat_prompt(prompt) + f"{answer}\n<|eot|>\n<|end|>\n"
+                                 for prompt, answer in records)
+            else:
+                corpus = "".join(f"{prompt} {answer}\n" for prompt, answer in records)
         encoded = corpus.encode("utf-8")
         if len(encoded) <= sequence_length:
             parser.error(f"stage {args.stage}: {split} corpus must exceed the {sequence_length}-byte window")

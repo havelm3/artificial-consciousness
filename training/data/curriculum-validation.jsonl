@@ -56,3 +56,6 @@
 {"stage": 5, "text": "Čistý ručník čeká na pračce. Kde je ručník? Na pračce.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
 {"stage": 5, "text": "Pod stolem leží kostka. Kde je kostka? Pod stolem.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
 {"stage": 5, "text": "Vidím jen otevřené dveře. Kde je ručník? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Sedím u stolu. Vedle mého talíře tu stojí hrnek. Kde je hrnek? Na stole.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "Hrnek se namáčí v dřezu pod tekoucí vodou. Kde je hrnek? Ve dřezu.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}
+{"stage": 5, "text": "V kuchyni vidím jen zavřenou skříňku a prázdnou linku. Kde je hrnek? Nevím.", "skill": "odpověď podle pozorování", "lesson": "poloha-doma"}

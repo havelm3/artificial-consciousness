@@ -13,7 +13,7 @@ from contextlib import contextmanager, nullcontext
 from uuid import uuid4
 
 from home_position import (
-    CAPACITY_CASES, POSITION_CASES, POSITION_PARAPHRASES, position_chat_prompt, position_prompt,
+    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_PARAPHRASES, position_chat_prompt, position_prompt,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,7 +83,8 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
-    parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase"), default="test")
+    parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase", "cup-validation"),
+                        default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
@@ -105,7 +106,8 @@ def main():
     tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
     rows = []
     position_splits = {**POSITION_CASES, "known": CAPACITY_CASES[:args.known_count],
-                       "paraphrase": POSITION_PARAPHRASES}
+                       "paraphrase": POSITION_PARAPHRASES,
+                       "cup-validation": [case for case in POSITION_CASES["validation"] if case[1] == CUP_QUESTION]}
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question), answer)
         for scene, question, answer in position_splits[args.split]
