@@ -33,8 +33,8 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
     bpe = args.position_bpe or args.position_tokenizer is not None
-    if bpe and (not args.assistant_only or args.percept_model):
-        parser.error("The position tokenizer requires --assistant-only and a text model.")
+    if bpe and (args.lesson != "poloha-doma" or args.stage != 5 or args.percept_model):
+        parser.error("The position tokenizer requires --lesson poloha-doma --stage 5 and a text model.")
     if args.position_bpe and (args.init or args.position_tokenizer or args.evaluate or args.random_baseline):
         parser.error("--position-bpe starts a fresh model; reuse its tokenizer with --position-tokenizer.")
     if args.assistant_only and (args.lesson != "poloha-doma" or args.stage != 5):

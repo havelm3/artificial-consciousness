@@ -111,6 +111,9 @@ Po dalších 100 krocích s tímto tokenizérem dosáhl model 0/24 na známých
 tréninkových scénách a 0/4 na validaci. Ve všech čtyřech validačních
 výstupech opakoval značky konce dialogu. Sonda nyní ukládá stav generátoru
 a volba `--split train` umožňuje ověřit, zda se model naučil známé příklady.
+Kontrolní běh `--position-bpe` bez `--assistant-only` použil prostý text
+bez dialogových značek (100 kroků, rychlost 0,003, okno 48). Přesnost
+zůstala 0/24 na známých scénách a 0/4 na validaci.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
