@@ -1,0 +1,10 @@
+{
+  "schema": "amy-dataset-manifest-v1",
+  "seed": 20261203,
+  "generator": "generate_curriculum.py",
+  "counts": {
+    "train": 40,
+    "validation": 5,
+    "test": 5
+  }
+}

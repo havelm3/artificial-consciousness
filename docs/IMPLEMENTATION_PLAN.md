@@ -1,0 +1,98 @@
+# Implementační plán
+
+## Cílová architektura
+
+1. **Vizuální transdukce** — kamera, opponentní barevné kanály (R/G, B/Y,
+   jas), hrany, optický pohyb a projekce do nízkorozměrné barevné variety.
+2. **Sluchová transdukce** — vícečasové frekvenční pásmo, onset, energie a
+   směrové spektrotemporální vztahy.
+3. **DPSH centra** — thalamus/router, vizuální a sluchový nosič, amygdala,
+   hippocampus, prefrontální workspace, bazální ganglia, řečový a motorický
+   readout. Názvy označují funkční role, ne biologickou ekvivalenci.
+4. **Virtuální chemie** — ohraničené modulátory s relaxací k baseline,
+   interními impulsy a auditovaným externím vstupem.
+5. **Hybridní adaptér** — typovaný, verzovaný embedding z DPSH do
+   Transformeru; Transformer neposílá neomezené zápisy do stavu DPSH.
+6. **Klasický Transformer** — samostatný český checkpoint, tokenizer a
+   kurikulum; nejprve zmrazený při trénování adaptéru.
+7. **Výstupy** — bounded text, lokální TTS a návrh robotické akce. Hardware je
+   ve výchozím stavu vždy odpojený.
+
+## Milníky
+
+### M0 — hotovo v této kostře
+
+- lokální webová konzole a audit událostí;
+- browserový kamerový a mikrofonní vstup;
+- chemie s externím impulsem a interní reakcí amygdaly;
+- bezpečné akční návrhy a Windows TTS;
+- snapshot běhového stavu;
+- DPSH deklarace center a validační skript;
+- české kurikulum a generátor malého syntetického základu.
+
+### M1 — senzorické kontrakty
+
+- nahradit jednoduchý RGB/RMS frontend opponentní barevnou varietou a
+  vícečasovým audio grafem;
+- přidat datasetové manifesty s licencí, hashem, split metodou a původem;
+- testovat stejný lokální vstup v rozdílném kontextu a center-only baseline.
+
+### M2 — samostatný Transformer
+
+- vybrat velikost podle dostupné VRAM;
+- natrénovat tokenizer pouze na train splitu;
+- postupovat po stupních kurikula a ukládat nejlepší i poslední checkpoint;
+- měřit held-out cross-entropy, přesnost další jednotky a gramatické sondy;
+- nikdy nepřimíchat validační/testovací věty do tréninku.
+
+### M3 — DPSH percepční experiment
+
+- navázat Cognia Example 45 pro kamerovou residentní session;
+- přidat barvu bez redukce syrového obrazu na několik anonymních skalárů;
+- ověřit rychlou/pomalou návratovou cestu, ablace a replay;
+- chemické tvrzení přijmout jen s no-chemistry, timing-sham a dose-matched
+  kontrolou.
+
+### M4 — hybridní vazba
+
+- zmrazit Transformer a trénovat pouze projekční adaptér;
+- přenášet omezený embedding, identitu adaptéru a confidence;
+- vracet návrh přes pojmenovanou interní modalitu, kde jej DPSH může potvrdit,
+  odmítnout nebo označit za zastaralý;
+- až potom volitelně odemknout poslední vrstvy Transformeru.
+
+### M5 — robotický výstup
+
+- zachovat fail-closed kontrakt a hardwarový `STOP` mimo neuronovou síť;
+- přidat simulátor a watchdog před fyzickým adaptérem;
+- fyzické `MOVE` povolit jen po explicitním zapnutí operátorem.
+
+## Snapshoty a reprodukovatelnost
+
+```text
+snapshots/
+  runtime/<UTC timestamp>.json
+  transformer/<run-id>/{last,best,optimizer,metrics,manifest}
+  dpsh/<run-id>/{network,weights,rng,event-queue,chemistry,metrics}
+  adapter/<run-id>/{projection,normalization,hash,metrics}
+```
+
+Každý tréninkový manifest musí nést seed, verzi Cognia, konfiguraci, hash dat,
+tokenizeru a kódu. Vyhodnocení běží se zavřeným učením alespoň na třech
+čerstvých seedech; mechanismus se nesmí potvrdit jediným skóre.
+
+## České datasety — pořadí použití
+
+1. Vlastní licenčně čisté syntetické mini-kurikulum v `training/data`.
+2. Ručně kontrolované krátké české věty a jednoduché gramatické minimální páry.
+3. Český Common Voice pro ASR; zvuk neslouží jako dětské jazykové kurikulum.
+4. FLEURS-cs jako menší doplňková ASR/eval sada.
+5. 11m Czech Sentences až pro pozdější jazykovou fázi po filtrování délky,
+   kvality a licence původního korpusu.
+6. PDT/ÚFAL pro morfologii a syntaktické sondy podle konkrétní licence.
+
+Dataset „dětské řeči“ neznamená automaticky vhodná data pro výuku dítěte:
+obsahuje chyby a osobní kontext. Před použitím je nutná kontrola licence,
+soukromí, věku a účelu. Základ proto začíná řízeným kurikulem, ne masivním
+webovým korpusem.
+

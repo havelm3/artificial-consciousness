@@ -1,0 +1,23 @@
+{
+  "schema": "amy-app-v1",
+  "name": "Amy",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "hardware_output_enabled": false,
+  "speech": {
+    "enabled": true,
+    "language": "cs-CZ",
+    "rate": 0,
+    "volume": 80
+  },
+  "chemistry": {
+    "dopamine": { "baseline": 0.20, "min": 0.0, "max": 1.0, "decay": 0.04 },
+    "serotonin": { "baseline": 0.50, "min": 0.0, "max": 1.0, "decay": 0.02 },
+    "noradrenaline": { "baseline": 0.20, "min": 0.0, "max": 1.0, "decay": 0.07 },
+    "acetylcholine": { "baseline": 0.40, "min": 0.0, "max": 1.0, "decay": 0.05 },
+    "cortisol": { "baseline": 0.10, "min": 0.0, "max": 1.0, "decay": 0.03 },
+    "energy": { "baseline": 0.80, "min": 0.0, "max": 1.0, "decay": 0.01 },
+    "fatigue": { "baseline": 0.10, "min": 0.0, "max": 1.0, "decay": 0.01 }
+  }
+}
+

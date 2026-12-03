@@ -1,0 +1,19 @@
+{
+  "schema": "amy-czech-curriculum-v1",
+  "principles": [
+    "postupovat od konkrétních slov ke krátkým větám",
+    "nový jev přidávat po jednom",
+    "udržovat opakování a malé minimální páry",
+    "oddělit train, validation a test podle šablony i lexému",
+    "nepoužívat testovací věty při generování tréninku"
+  ],
+  "stages": [
+    { "id": 0, "name": "slova", "max_tokens": 3, "skills": ["jména", "barvy", "předměty", "ano-ne"] },
+    { "id": 1, "name": "dvouslovné vztahy", "max_tokens": 5, "skills": ["přídavné jméno + podstatné jméno", "podmět + sloveso"] },
+    { "id": 2, "name": "jednoduchá věta", "max_tokens": 9, "skills": ["SVO", "shoda", "zápor", "otázka"] },
+    { "id": 3, "name": "prostor a vnímání", "max_tokens": 14, "skills": ["vlevo-vpravo", "před-za", "vidím-slyším", "barva a pohyb"] },
+    { "id": 4, "name": "čas a příčina", "max_tokens": 22, "skills": ["předtím-potom", "protože", "když", "krátká epizoda"] },
+    { "id": 5, "name": "dialog a bezpečí", "max_tokens": 32, "skills": ["prosba", "oprava", "nejistota", "odmítnutí nebezpečné akce"] }
+  ]
+}
+

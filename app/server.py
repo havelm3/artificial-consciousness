@@ -1,0 +1,177 @@
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import threading
+import time
+from collections import deque
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+CONFIG = json.loads((ROOT / "config" / "app.json").read_text(encoding="utf-8"))
+
+
+class BrainState:
+    def __init__(self) -> None:
+        self.lock = threading.RLock()
+        self.started = time.monotonic()
+        self.chemistry = {name: spec["baseline"] for name, spec in CONFIG["chemistry"].items()}
+        self.centers = {name: 0.0 for name in ["thalamus", "vision", "auditory", "amygdala", "hippocampus", "prefrontal", "basal_ganglia", "speech", "motor"]}
+        self.sensors = {"vision": {"r": 0, "g": 0, "b": 0, "motion": 0}, "audio": {"rms": 0}}
+        self.events: deque[dict] = deque(maxlen=300)
+        self.action = {"type": "STOP", "confidence": 1.0, "executed": False}
+        self.last_tick = time.monotonic()
+        self.log("SYSTEM", "Amy laboratoř spuštěna; hardwarový výstup je vypnutý.")
+
+    def log(self, source: str, message: str, **data: object) -> None:
+        self.events.appendleft({"time": datetime.now().astimezone().isoformat(timespec="seconds"), "source": source, "message": message, "data": data})
+
+    @staticmethod
+    def clamp(value: float) -> float:
+        return max(0.0, min(1.0, value))
+
+    def tick(self) -> None:
+        with self.lock:
+            now = time.monotonic()
+            dt = min(2.0, now - self.last_tick)
+            self.last_tick = now
+            for name, spec in CONFIG["chemistry"].items():
+                value = self.chemistry[name]
+                self.chemistry[name] = self.clamp(value + (spec["baseline"] - value) * spec["decay"] * dt)
+            motion = float(self.sensors["vision"].get("motion", 0))
+            audio = float(self.sensors["audio"].get("rms", 0))
+            threat = self.clamp(max(0.0, motion - 0.58) * 1.6 + max(0.0, audio - 0.72) * 0.8)
+            self.centers["vision"] = motion
+            self.centers["auditory"] = audio
+            self.centers["thalamus"] = self.clamp((motion + audio) / 2)
+            self.centers["amygdala"] += (threat - self.centers["amygdala"]) * min(1, dt * 2)
+            self.centers["prefrontal"] = self.clamp(0.25 + self.chemistry["acetylcholine"] * 0.5 - threat * 0.2)
+            self.centers["hippocampus"] = self.clamp(0.15 + self.chemistry["acetylcholine"] * 0.35)
+            self.centers["basal_ganglia"] = self.clamp(0.2 + self.chemistry["dopamine"] * 0.45)
+            if threat > 0.05:
+                self.chemistry["cortisol"] = self.clamp(self.chemistry["cortisol"] + threat * dt * 0.12)
+                self.chemistry["noradrenaline"] = self.clamp(self.chemistry["noradrenaline"] + threat * dt * 0.16)
+                self.action = {"type": "STOP", "confidence": round(0.6 + threat * 0.4, 3), "executed": False}
+
+    def payload(self) -> dict:
+        self.tick()
+        with self.lock:
+            return {"schema": "amy-runtime-state-v1", "uptime_s": round(time.monotonic() - self.started, 1), "chemistry": self.chemistry, "centers": self.centers, "sensors": self.sensors, "action": self.action, "events": list(self.events), "hardware_output_enabled": False}
+
+    def chemical(self, name: str, operation: str, value: float) -> None:
+        with self.lock:
+            if name not in self.chemistry:
+                raise ValueError("Neznámý chemický kanál")
+            before = self.chemistry[name]
+            after = value if operation == "set" else before + value
+            self.chemistry[name] = self.clamp(after)
+            self.log("EXTERNAL", f"{name} {before:.2f} → {self.chemistry[name]:.2f}", operation=operation)
+
+    def sensor(self, kind: str, data: dict) -> None:
+        with self.lock:
+            if kind not in self.sensors:
+                raise ValueError("Neznámý senzor")
+            self.sensors[kind].update({k: self.clamp(float(v)) for k, v in data.items() if isinstance(v, (int, float))})
+
+    def snapshot(self) -> Path:
+        directory = ROOT / "snapshots" / "runtime"
+        directory.mkdir(parents=True, exist_ok=True)
+        name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json"
+        path = directory / name
+        path.write_text(json.dumps(self.payload(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.log("SNAPSHOT", f"Uložen {path.relative_to(ROOT)}")
+        return path
+
+
+STATE = BrainState()
+
+
+def speak(text: str) -> None:
+    safe_text = text[:500].replace("'", "''")
+    command = "$s=New-Object System.Speech.Synthesis.SpeechSynthesizer; " + f"$s.Volume={int(CONFIG['speech']['volume'])}; $s.Rate={int(CONFIG['speech']['rate'])}; $s.Speak('{safe_text}')"
+    subprocess.Popen(["powershell", "-NoProfile", "-Command", "Add-Type -AssemblyName System.Speech; " + command], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(WEB), **kwargs)
+
+    def log_message(self, fmt: str, *args: object) -> None:
+        return
+
+    def json_response(self, value: object, status: int = 200) -> None:
+        body = json.dumps(value, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        return json.loads(self.rfile.read(length) or b"{}")
+
+    def do_GET(self) -> None:
+        if urlparse(self.path).path == "/api/state":
+            self.json_response(STATE.payload())
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        path = urlparse(self.path).path
+        try:
+            data = self.body()
+            if path == "/api/chemistry":
+                STATE.chemical(str(data["chemical"]), str(data.get("operation", "impulse")), float(data["value"]))
+            elif path.startswith("/api/sensor/"):
+                STATE.sensor(path.rsplit("/", 1)[-1], data)
+            elif path == "/api/speak":
+                text = str(data.get("text", "")).strip()
+                if not text:
+                    raise ValueError("Prázdný text")
+                STATE.log("SPEECH", text)
+                speak(text)
+            elif path == "/api/action":
+                action = str(data.get("type", "STOP")).upper()
+                if action not in {"STOP", "MOVE", "TURN", "LOOK", "SPEAK"}:
+                    raise ValueError("Neplatná akce")
+                STATE.action = {"type": action, "confidence": float(data.get("confidence", 0.5)), "executed": False}
+                STATE.log("ACTION", f"Navrženo {action}; hardware zůstal odpojen.")
+            elif path == "/api/snapshot":
+                result = STATE.snapshot()
+                self.json_response({"ok": True, "path": str(result.relative_to(ROOT))})
+                return
+            else:
+                self.json_response({"error": "Nenalezeno"}, HTTPStatus.NOT_FOUND)
+                return
+            self.json_response({"ok": True})
+        except (ValueError, KeyError, json.JSONDecodeError) as exc:
+            self.json_response({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default=CONFIG["host"])
+    parser.add_argument("--port", type=int, default=CONFIG["port"])
+    args = parser.parse_args()
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"Amy: http://{args.host}:{args.port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
+

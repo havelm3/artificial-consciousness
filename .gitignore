@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime and training artifacts can be large or contain captured sensor state.
+snapshots/runtime/
+snapshots/transformer/
+snapshots/dpsh/
+snapshots/adapter/
+datasets/*
+!datasets/.gitkeep
+
+# Local editor and OS state.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

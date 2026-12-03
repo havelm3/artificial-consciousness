@@ -1,0 +1,40 @@
+{"stage": 1, "text": "červená kamera", "skill": "barva"}
+{"stage": 1, "text": "žlutý míč", "skill": "barva"}
+{"stage": 0, "text": "táta", "skill": "slovo"}
+{"stage": 0, "text": "světlo", "skill": "slovo"}
+{"stage": 1, "text": "modrá lampa", "skill": "barva"}
+{"stage": 0, "text": "voda", "skill": "slovo"}
+{"stage": 1, "text": "červený robot", "skill": "barva"}
+{"stage": 1, "text": "zelený robot", "skill": "barva"}
+{"stage": 1, "text": "modrý hrnek", "skill": "barva"}
+{"stage": 2, "text": "Neslyším žádný zvuk.", "skill": "zápor"}
+{"stage": 1, "text": "Světlo svítí.", "skill": "podmět-sloveso"}
+{"stage": 2, "text": "Míč padá pomalu.", "skill": "příslovce"}
+{"stage": 2, "text": "Světlo svítí pomalu.", "skill": "příslovce"}
+{"stage": 2, "text": "Robot stojí pomalu.", "skill": "příslovce"}
+{"stage": 0, "text": "ano", "skill": "slovo"}
+{"stage": 1, "text": "zelený hrnek", "skill": "barva"}
+{"stage": 1, "text": "Člověk mluví.", "skill": "podmět-sloveso"}
+{"stage": 1, "text": "zelená kamera", "skill": "barva"}
+{"stage": 0, "text": "ne", "skill": "slovo"}
+{"stage": 1, "text": "červená lampa", "skill": "barva"}
+{"stage": 1, "text": "zelený míč", "skill": "barva"}
+{"stage": 0, "text": "Amy", "skill": "slovo"}
+{"stage": 1, "text": "modrý robot", "skill": "barva"}
+{"stage": 1, "text": "modrý míč", "skill": "barva"}
+{"stage": 4, "text": "Zastavím, protože je přede mnou překážka.", "skill": "příčina"}
+{"stage": 3, "text": "Vidím pohyb před kamerou.", "skill": "vnímání"}
+{"stage": 2, "text": "Člověk mluví pomalu.", "skill": "příslovce"}
+{"stage": 1, "text": "červený hrnek", "skill": "barva"}
+{"stage": 1, "text": "žlutý robot", "skill": "barva"}
+{"stage": 1, "text": "žlutý hrnek", "skill": "barva"}
+{"stage": 2, "text": "Kde je modrá kostka?", "skill": "otázka"}
+{"stage": 3, "text": "Červený míč je vlevo od modré kostky.", "skill": "prostor"}
+{"stage": 1, "text": "Míč padá.", "skill": "podmět-sloveso"}
+{"stage": 0, "text": "míč", "skill": "slovo"}
+{"stage": 4, "text": "Nejdřív se rozsvítilo světlo a potom se pohnul robot.", "skill": "čas"}
+{"stage": 1, "text": "modrá kostka", "skill": "barva"}
+{"stage": 1, "text": "modrá kamera", "skill": "barva"}
+{"stage": 1, "text": "červená kostka", "skill": "barva"}
+{"stage": 0, "text": "máma", "skill": "slovo"}
+{"stage": 1, "text": "červený míč", "skill": "barva"}

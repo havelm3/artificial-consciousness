@@ -1,0 +1,50 @@
+from __future__ import annotations
+
+import json
+import threading
+import unittest
+import urllib.request
+from http.server import ThreadingHTTPServer
+
+from app.server import Handler
+
+
+class ServerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_index_and_state(self) -> None:
+        with urllib.request.urlopen(self.base + "/") as response:
+            page = response.read().decode("utf-8")
+        self.assertIn("Amy — Cognia laboratoř", page)
+        with urllib.request.urlopen(self.base + "/api/state") as response:
+            state = json.load(response)
+        self.assertEqual("amy-runtime-state-v1", state["schema"])
+        self.assertFalse(state["hardware_output_enabled"])
+
+    def test_chemistry_is_clamped(self) -> None:
+        request = urllib.request.Request(
+            self.base + "/api/chemistry",
+            data=json.dumps({"chemical": "cortisol", "operation": "impulse", "value": 10}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request) as response:
+            self.assertTrue(json.load(response)["ok"])
+        with urllib.request.urlopen(self.base + "/api/state") as response:
+            state = json.load(response)
+        self.assertLessEqual(state["chemistry"]["cortisol"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+

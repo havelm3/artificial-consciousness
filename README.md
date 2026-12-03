@@ -1,0 +1,48 @@
+# Amy — hybridní multimodální Cognia 8 laboratoř
+
+Lokální výzkumná aplikace pro postupné sestavení hybridu:
+
+`kamera + mikrofon -> DPSH funkční centra -> hybridní adaptér -> samostatně trénovaný Transformer -> řeč / bezpečný akční návrh`
+
+První milník obsahuje:
+
+- webovou konzoli s kamerou, mikrofonem, stavem center a virtuální chemií;
+- bezpečný výstup akcí pouze jako návrhy (`STOP`, `MOVE`, `TURN`, `LOOK`, `SPEAK`);
+- lokální český hlas přes Windows TTS;
+- validovatelný DPSH model funkčních center v `cognia/amy_brain.cognia`;
+- snapshoty běhového stavu v `snapshots/`;
+- kurikulum pro samostatný Transformer od slov a krátkých vět k jednoduché gramatice;
+- zřetelné oddělení funkčních korelátů od tvrzení o biologickém mozku nebo vědomí.
+
+## Spuštění
+
+```powershell
+.\scripts\validate.ps1
+.\scripts\start.ps1
+```
+
+Potom otevřete `http://127.0.0.1:8765`. Kamera a mikrofon se aktivují až po
+stisku příslušného tlačítka a souhlasu prohlížeče.
+
+## Snapshot
+
+Snapshot lze vytvořit tlačítkem ve webu nebo příkazem:
+
+```powershell
+.\scripts\snapshot.ps1
+```
+
+Runtime snapshot ukládá stav center, chemii, poslední senzorické hodnoty,
+události a verzi schématu. Transformerové checkpointy budou samostatně v
+`snapshots/transformer/<run-id>/`; DPSH artefakty v
+`snapshots/dpsh/<run-id>/`. Velká data a checkpointy se nemají commitovat.
+
+## Současná hranice
+
+Cognia 8 umí referenční skutečnou kameru a tok DPSH–Transformer–DPSH, ale její
+instalovaná dokumentace stále označuje obecné supervised trénování DPSH a
+libovolnou produkční tříenginovou kompozici jako blokované. Tento projekt proto
+nepředstírá hotový biologický mozek: web a kontrakty jsou spustitelné nyní,
+Transformer se trénuje samostatně a jednotlivé Cognia části se zapojují přes
+veřejné runner kontrakty v dalších milnících.
+

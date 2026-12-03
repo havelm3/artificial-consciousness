@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amy — Cognia laboratoř</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">COGNIA 8 · LOKÁLNÍ LABORATOŘ</p><h1>Amy</h1></div>
+    <div class="safety"><span></span> Hardware odpojen</div>
+  </header>
+  <main>
+    <section class="hero panel">
+      <div><p class="kicker">Multimodální stav</p><h2 id="headline">Systém čeká na podněty.</h2><p id="subline">Funkční centra, virtuální chemie a bezpečné návrhy akcí.</p></div>
+      <div class="hero-actions"><button id="cameraButton">Spustit kameru</button><button id="micButton" class="secondary">Spustit mikrofon</button><button id="snapshotButton" class="secondary">Uložit snapshot</button></div>
+    </section>
+
+    <section class="grid sensors">
+      <article class="panel camera-card"><div class="panel-title"><h3>Barevné vidění</h3><span id="cameraStatus">vypnuto</span></div><video id="camera" autoplay muted playsinline></video><canvas id="sample" width="64" height="48" hidden></canvas><div class="rgb"><span id="red">R 0</span><span id="green">G 0</span><span id="blue">B 0</span><span id="motion">pohyb 0</span></div></article>
+      <article class="panel"><div class="panel-title"><h3>Funkční centra</h3><span>aktivace</span></div><div id="centers" class="meters"></div></article>
+    </section>
+
+    <section class="grid lower">
+      <article class="panel"><div class="panel-title"><h3>Virtuální chemie</h3><span>0–1</span></div><div id="chemistry" class="chemistry"></div></article>
+      <article class="panel console-card"><div class="panel-title"><h3>Živá konzole</h3><span id="uptime">0 s</span></div><div id="console" class="console" aria-live="polite"></div></article>
+    </section>
+
+    <section class="grid controls">
+      <article class="panel"><h3>Externí chemický impuls</h3><div class="form-row"><select id="chemical"></select><input id="chemicalValue" type="number" min="-1" max="1" step="0.05" value="0.10"><button id="chemicalButton">Aplikovat</button></div><p class="note">Každý zásah je ohraničen, auditován a postupně relaxuje k baseline.</p></article>
+      <article class="panel"><h3>Řeč</h3><div class="form-row"><input id="speechText" value="Ahoj, jsem Amy. Učím se vnímat bezpečně." maxlength="500"><button id="speakButton">Promluvit</button></div><p class="note">Text se zapíše do konzole a přehraje lokálním hlasem Windows.</p></article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+
