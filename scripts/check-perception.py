@@ -29,17 +29,21 @@ def snapshot_values(snapshot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
-    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--snapshot", type=Path, action="append", help="Repeat in replay order.")
     args = parser.parse_args()
-    values = [0.7, -0.3, 0.6, 0.5, 0.1, 0.2, 0.3]
+    samples = [[0.7, -0.3, 0.6, 0.5, 0.1, 0.2, 0.3]]
     source = {"kind": "synthetic"}
     if args.snapshot:
         try:
-            data = args.snapshot.read_bytes()
-            values = snapshot_values(json.loads(data))
+            snapshots = [path.read_bytes() for path in args.snapshot]
+            samples = [snapshot_values(json.loads(data)) for data in snapshots]
         except (OSError, ValueError, TypeError, KeyError) as error:
             parser.error(f"Neplatný snapshot: {error}")
-        source = {"kind": "runtime-snapshot", "sha256": hashlib.sha256(data).hexdigest()}
+        source = {"kind": "runtime-snapshot", "sha256": [hashlib.sha256(data).hexdigest()
+                                                          for data in snapshots]}
+    interval_ns = 5_000_000
+    sample_time = (len(samples) - 1) * interval_ns + 10_000_000
+    horizon = sample_time + 10_000_000
     runner = (args.bin_dir / "cognia_system_run.exe").resolve(strict=True)
     run = ROOT / "snapshots/dpsh" / f"amy-perception-{uuid4().hex}"
     run.mkdir(parents=True)
@@ -55,7 +59,7 @@ def main():
     write_json("result.json", {"schema": "cognia-artifact-io-engine-v1", "mode": "sink"})
     write_json("brain.json", {
         "schema": "cognia-dpsh-engine-v1", "network": "AmyFunctionalCenters",
-        "backend": "cpu", "seed": 42, "horizon_ns": 20000000,
+        "backend": "cpu", "seed": 42, "horizon_ns": horizon,
         "inputs": {"sensory": ["colour_red_green", "colour_blue_yellow",
                                "luminance_motion", "audio_onset", "audio_low", "audio_mid", "audio_high"]},
         "outputs": {
@@ -74,20 +78,23 @@ def main():
                     "components": [component("result.json", "configuration")]})
     write_json("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmyPerception",
                                   "system_graph_hash": 1105784225539302460, "engines": engines})
-    write_json("input.jsonl", {"schema": "cognia-input-v1", "engine": "stimulus",
-                               "time": 1, "values": values})
+    with (run / "input.jsonl").open("w", encoding="utf-8", newline="\n") as stream:
+        for index, values in enumerate(samples):
+            record = {"schema": "cognia-input-v1", "engine": "stimulus",
+                      "time": 1 + index * interval_ns, "values": values}
+            stream.write(json.dumps(record) + "\n")
     write_json("input-source.json", source)
     print(run, flush=True)
     result = subprocess.run([
         str(runner), "--system", str(ROOT / "cognia/amy_perception.system.cognia"),
         "--artifact-manifest", "artifacts.json", "--input-stream", "input.jsonl",
-        "--sample-at", "brain@10000000", "--until", "20000000", "--output-dir", "output",
+        "--sample-at", f"brain@{sample_time}", "--until", str(horizon), "--output-dir", "output",
     ], cwd=run)
     if result.returncode:
         return result.returncode
     records = [json.loads(line) for line in (run / "output/output.jsonl").read_text().splitlines()]
     for engine, width in (("result", 12), ("audio_result", 24)):
-        sampled = [row for row in records if row["engine"] == engine and row["time"] == 10_000_000]
+        sampled = [row for row in records if row["engine"] == engine and row["time"] == sample_time]
         if len(sampled) != 1 or len(sampled[0]["values"]) != width:
             raise RuntimeError(f"Chybí očekávaný výstup {engine} o šířce {width}.")
     return 0

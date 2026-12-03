@@ -70,6 +70,9 @@ Každé pásmo vstupuje do vlastní populace DPSH. Kanály se zatím přehrávaj
 ze společného snímku.
 Výstup `audio_result` ukládá počty výbojů po osmi neuronech pro každé
 pásmo v pořadí nízké, střední a vysoké. Kontrola ověřuje oba výstupy po 10 ms.
+Opakováním `--snapshot` lze přehrát několik snímků v jedné běžící síti.
+Skript je dávkuje po 5 ms modelového času a měří výstup po posledním snímku.
+Jde o experimentální časování přehrávání.
 
 `scripts/check-hybrid-reference.ps1` ověřuje místní Cognia runner na
 instalovaném příkladu 44. Vstupy jsou dva předem zaznamenané podněty.
