@@ -74,6 +74,10 @@ dvojic, stejně jako v prvním pokusu.
 Sonda `probe_grammar.py cesta.ctm --suite child --compare-random`
 porovnává rodovou shodu u čtyř předmětů z nové testovací sady. Checkpoint
 i nenatrénovaný model upřednostnily správný tvar ve dvou ze čtyř dvojic.
+Při 40 krocích na lekci a rychlosti učení 0,001
+(`train_curriculum.py --through-stage 2 --steps-per-stage 40 --learning-rate 0.001`)
+dosáhl model na stejném testu perplexity 52,787 a v sondě opět skóre 2/4.
+Tento běh změnil délku tréninku i rychlost učení současně.
 
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží

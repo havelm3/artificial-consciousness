@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -14,6 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
     parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sequence-length", type=int, choices=range(2, 129), metavar="2..128")
     parser.add_argument("--init", type=Path)
@@ -24,6 +26,8 @@ def main():
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        parser.error("--learning-rate must be finite and positive")
     if args.random_baseline and (args.init is not None or args.evaluate):
         parser.error("--random-baseline excludes --init and --evaluate")
     if args.evaluate and args.init is None:
@@ -53,6 +57,7 @@ def main():
     command = [str(trainer), "--model", str(model), "--network", "AmyLanguage",
                "--corpus", "train.txt", "--validation", f"{evaluation_split}.txt",
                "--output", "language.ctm", "--steps", str(args.steps),
+               "--learning-rate", str(args.learning_rate),
                "--sequence-length", str(sequence_length), "--batch-size", "2", "--seed", str(args.seed)]
     if initial:
         command.extend(["--init", str(initial)])

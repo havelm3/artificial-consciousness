@@ -11,6 +11,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through-stage", type=int, choices=range(6), default=2)
     parser.add_argument("--steps-per-stage", type=int, default=20)
+    parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--bin-dir", type=Path)
     parser.add_argument("--percept-model", action="store_true")
@@ -23,6 +24,7 @@ def main() -> None:
         command = [
             sys.executable, str(TRAINER), "--stage", str(stage),
             "--steps", str(args.steps_per_stage), "--seed", str(args.seed),
+            "--learning-rate", str(args.learning_rate),
         ]
         if args.bin_dir:
             command.extend(["--bin-dir", str(args.bin_dir)])
