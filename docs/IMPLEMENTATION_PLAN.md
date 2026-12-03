@@ -40,8 +40,9 @@ U společného zvukového snímku snapshot ukládá vzorkovací frekvenci
 a délku každého FFT okna v milisekundách. Délka okna neudává latenci transportu.
 Prostorový experiment `python scripts/check-spatial.py` přehrává osu R−G
 v nativním DPSH a srovnává červený bod vlevo a vpravo při stejném průměru.
-Volba `--snapshot cesta.json` přehraje z webového snapshotu všechny čtyři
-kanály, každý v samostatném běhu DPSH.
+Volba `--snapshot cesta.json` rozdělí každou znaménkovou barevnou osu do
+dvou cest s nezápornou intenzitou. Červená, zelená, modrá, žlutá, jas a
+pohyb se přehrávají v samostatných bězích DPSH.
 Výstup po 10 ms obsahuje 64 membránových hodnot a prostorovou agregaci
 do čtyř kvadrantů. Test ověřuje správnou polohu i kvadrant. Trasa zpráv
 se ukládá do `snapshots/dpsh`.

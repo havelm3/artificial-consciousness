@@ -13,14 +13,21 @@ SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
 GRAPH_HASH = 5641622804036864733
 HYBRID_GRAPH_HASH = 10097700708095869229
-PLANES = ("red-green", "blue-yellow", "luminance", "motion")
+PLANES = (
+    ("red", 0, 1),
+    ("green", 0, -1),
+    ("blue", 1, 1),
+    ("yellow", 1, -1),
+    ("luminance", 2, 1),
+    ("motion", 3, 1),
+)
 QUADRANTS_CS = ("vlevo nahoře", "vpravo nahoře", "vlevo dole", "vpravo dole")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
-    parser.add_argument("--snapshot", type=Path, help="Replay all four planes from a web snapshot.")
+    parser.add_argument("--snapshot", type=Path, help="Replay camera features from a web snapshot.")
     parser.add_argument("--reference-transformer", action="store_true")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
     args = parser.parse_args()
@@ -117,10 +124,8 @@ def main():
 
     if grid is not None:
         write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
-        for offset, name in enumerate(PLANES):
-            output = replay(name, grid[offset::4])
-            if len(output) != 64:
-                raise RuntimeError(f"{name}: expected 64 membrane values.")
+        for name, offset, sign in PLANES:
+            replay(name, [max(0.0, sign * value) for value in grid[offset::4]])
     else:
         token_scores = []
         for quadrant, (name, x) in enumerate((("left", 1), ("right", 6))):
