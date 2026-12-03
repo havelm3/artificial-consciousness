@@ -36,6 +36,11 @@ přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovac�
 Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
 můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
+Příkaz `python training/train_curriculum.py --through-stage 2` spustí
+postup od slov přes dvouslovná spojení po jednoduché věty. Každá lekce
+začíná z checkpointu předchozí lekce schváleného validací Cognia.
+Pokud Cognia checkpoint neschválí, postup se u dané lekce zastaví.
+
 Checkpoint lze vyhodnotit na oddělené testovací sadě příkazem
 `python training/train_language.py --stage 2 --evaluate --init cesta.ctm`.
 Výsledná ztráta a perplexita jsou v `training.log` příslušného běhu.
