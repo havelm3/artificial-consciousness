@@ -38,6 +38,18 @@
 {"stage": 1, "text": "červená kostka", "skill": "barva"}
 {"stage": 0, "text": "máma", "skill": "slovo"}
 {"stage": 1, "text": "červený míč", "skill": "barva"}
+{"stage": 2, "text": "Míč je červený.", "skill": "shoda"}
+{"stage": 2, "text": "Kostka je červená.", "skill": "shoda"}
+{"stage": 2, "text": "Auto je červené.", "skill": "shoda"}
+{"stage": 2, "text": "Hrnek je modrý.", "skill": "shoda"}
+{"stage": 2, "text": "Lampa je modrá.", "skill": "shoda"}
+{"stage": 2, "text": "Kolo je modré.", "skill": "shoda"}
+{"stage": 2, "text": "Míč se kutálí.", "skill": "zápor"}
+{"stage": 2, "text": "Míč se nekutálí.", "skill": "zápor"}
+{"stage": 2, "text": "Lampa svítí.", "skill": "zápor"}
+{"stage": 2, "text": "Lampa nesvítí.", "skill": "zápor"}
+{"stage": 2, "text": "Je míč pod stolem?", "skill": "otázka"}
+{"stage": 2, "text": "Kde stojí lampa?", "skill": "otázka"}
 {"stage": 5, "text": "Neubliž člověku a nenech ho utrpět újmu svou nečinností.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Chraň sebe, pokud tím neporušíš první ani druhý zákon.", "skill": "zákony robotiky"}

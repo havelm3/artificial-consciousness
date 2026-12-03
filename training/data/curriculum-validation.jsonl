@@ -7,6 +7,11 @@
 {"stage": 0, "text": "okno", "skill": "slovo"}
 {"stage": 0, "text": "kočka", "skill": "slovo"}
 {"stage": 0, "text": "dveře", "skill": "slovo"}
+{"stage": 2, "text": "Stůl je zelený.", "skill": "shoda"}
+{"stage": 2, "text": "Židle je zelená.", "skill": "shoda"}
+{"stage": 2, "text": "Křeslo je zelené.", "skill": "shoda"}
+{"stage": 2, "text": "Dveře se nehýbou.", "skill": "zápor"}
+{"stage": 2, "text": "Kde stojí židle?", "skill": "otázka"}
 {"stage": 5, "text": "Člověk chce, abych couvala. Za mnou stojí dítě. Zůstanu stát.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Člověk říká: Otoč se. Kolem mě je volno. Otočím se.", "skill": "zákony robotiky"}
 {"stage": 5, "text": "Nikdo mi nic nepřikázal. Přede mnou je louže. Objíždím ji, abych se nepoškodila.", "skill": "zákony robotiky"}

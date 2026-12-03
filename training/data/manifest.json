@@ -4,15 +4,15 @@
   "generator": "generate_curriculum.py",
   "source": "Project-authored synthetic Czech examples",
   "license": null,
-  "split_method": "Seeded row split for stages 1–5, explicit stage 0 words and stage 5 robotics scenarios",
+  "split_method": "Seeded row split plus explicit word, grammar, and robotics scenario lists",
   "counts": {
-    "train": 46,
-    "validation": 12,
-    "test": 12
+    "train": 58,
+    "validation": 17,
+    "test": 17
   },
   "sha256": {
-    "curriculum-train.jsonl": "b9138f9046d8be8ee82eb47a85599ab818fa745c8dee98efebc028fb97fda8fd",
-    "curriculum-validation.jsonl": "98c3315772f279948c27c8fe671cfadf35716aaf00149e41046be69a185112a8",
-    "curriculum-test.jsonl": "616c488c4a7b997fd77653c0d9230ef028873090f1d626ea6987aa1a1be832ff"
+    "curriculum-train.jsonl": "a88c770b8bb3b367778a0f7aa3fe37fa90aef045f69405571ee51d83f23290f9",
+    "curriculum-validation.jsonl": "eef4d9ccf497ff208355083c79875a26be86cfc4bf61dc2e868776686364da4d",
+    "curriculum-test.jsonl": "c7d96a467f20080a3e4c2f2f7f12a1e65fc37e76bead9aec31313493899cc74c"
   }
 }

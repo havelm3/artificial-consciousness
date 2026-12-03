@@ -59,6 +59,41 @@ def main() -> None:
         buckets[split].extend(
             {"stage": 0, "text": word, "skill": "slovo"} for word in words
         )
+    grammar = {
+        "train": [
+            ("shoda", "Míč je červený."),
+            ("shoda", "Kostka je červená."),
+            ("shoda", "Auto je červené."),
+            ("shoda", "Hrnek je modrý."),
+            ("shoda", "Lampa je modrá."),
+            ("shoda", "Kolo je modré."),
+            ("zápor", "Míč se kutálí."),
+            ("zápor", "Míč se nekutálí."),
+            ("zápor", "Lampa svítí."),
+            ("zápor", "Lampa nesvítí."),
+            ("otázka", "Je míč pod stolem?"),
+            ("otázka", "Kde stojí lampa?"),
+        ],
+        "validation": [
+            ("shoda", "Stůl je zelený."),
+            ("shoda", "Židle je zelená."),
+            ("shoda", "Křeslo je zelené."),
+            ("zápor", "Dveře se nehýbou."),
+            ("otázka", "Kde stojí židle?"),
+        ],
+        "test": [
+            ("shoda", "Sešit je žlutý."),
+            ("shoda", "Tužka je žlutá."),
+            ("shoda", "Pravítko je žluté."),
+            ("zápor", "Tužka nepíše."),
+            ("otázka", "Kde leží pravítko?"),
+        ],
+    }
+    for split, examples in grammar.items():
+        buckets[split].extend(
+            {"stage": 2, "text": example, "skill": skill} for skill, example in examples
+        )
+
     scenarios = {
         "train": [
             "Neubliž člověku a nenech ho utrpět újmu svou nečinností.",
@@ -107,7 +142,7 @@ def main() -> None:
         "generator": "generate_curriculum.py",
         "source": "Project-authored synthetic Czech examples",
         "license": None,
-        "split_method": "Seeded row split for stages 1–5, explicit stage 0 words and stage 5 robotics scenarios",
+        "split_method": "Seeded row split plus explicit word, grammar, and robotics scenario lists",
         "counts": {split: len(items) for split, items in buckets.items()},
         "sha256": hashes,
     }
