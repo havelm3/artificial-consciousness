@@ -84,6 +84,8 @@ a `robot_risk`. Vynechaný údaj o riziku znamená neznámý stav. Rozhodnutí
 se vrací v odpovědi, zapisuje do konzole a uchovává jako `simulation_action`
 ve stavu aplikace. Hodnoty scénáře zadává volající.
 Ověřené senzorické údaje a platnost příkazu přibudou v dalších krocích.
+Záznamy simulace ve snapshotu ověří příkaz
+`python -m app.replay_robotics cesta-ke-snapshotu.json`.
 
 1. Zavést strukturovaný návrh akce se zdrojem, časem a platností příkazu.
    Kontrola použije aktuální senzorický stav a dostupnost nezávislého bezpečného

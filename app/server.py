@@ -218,7 +218,7 @@ class Handler(SimpleHTTPRequestHandler):
                     label = f"Zákon {decision.law}. " if decision.law else ""
                     STATE.log("ACTION", f"Simulace {action} → {decision.action}. {label}{decision.reason}",
                               requested=action, decision=decision.action, law=decision.law,
-                              warn=decision.warn, scenario=scenario)
+                              warn=decision.warn, reason=decision.reason, scenario=scenario)
                     STATE.simulation_action = result
                 self.json_response({"ok": True, "action": result})
                 return

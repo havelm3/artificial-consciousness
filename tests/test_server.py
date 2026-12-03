@@ -7,6 +7,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 
 from app.server import Handler
+from app.replay_robotics import replay
 
 
 class ServerTest(unittest.TestCase):
@@ -79,6 +80,10 @@ class ServerTest(unittest.TestCase):
         self.assertIn(action["reason"], event["message"])
         self.assertEqual(event["data"]["scenario"], scenario)
         self.assertEqual(event["data"]["decision"], "STOP")
+        self.assertEqual(replay(state), 1)
+        event["data"]["decision"] = "MOVE"
+        with self.assertRaises(ValueError):
+            replay(state)
 
     def test_simulation_does_not_replace_runtime_action(self) -> None:
         request = urllib.request.Request(
