@@ -60,6 +60,11 @@
 
 ### M4 — hybridní vazba
 
+`python scripts/check-perception.py` spustí vlastní DPSH síť Amy na jednom
+syntetickém pětikanálovém vstupu. Ve výstupu je stav 12 neuronů amygdaly
+po přijetí vstupu a znovu po 10 ms simulačního času. Manifest a trasu
+ukládá do `snapshots/dpsh`. Tento krok ověřuje běh DPSH a šířky portů.
+
 `scripts/check-hybrid-reference.ps1` ověřuje místní Cognia runner na
 instalovaném příkladu 44. Vstupy jsou dva předem zaznamenané podněty.
 Příklad ověřuje typovaný přenos mezi DPSH a Transformerem. Amy potřebuje

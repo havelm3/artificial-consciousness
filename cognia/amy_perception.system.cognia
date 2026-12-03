@@ -1,0 +1,24 @@
+cognia "1.0";
+
+system AmyPerception {
+    engine stimulus using sync config "amy-source-v1" {
+        output out schema "Signal/1" shape [5] dtype float32 clock dpsh;
+    }
+
+    engine brain using dpsh config "amy-brain-v1" {
+        input sensory schema "Signal/1" shape [5] dtype float32 clock dpsh;
+        output salience schema "Signal/1" shape [12] dtype float32 clock dpsh;
+    }
+
+    engine result using sync config "amy-sink-v1" {
+        input in schema "Signal/1" shape [12] dtype float32 clock dpsh;
+    }
+
+    connect perception stimulus.out -> brain.sensory
+        delay 0 ns queue 4 overflow block;
+    connect salience_readout brain.salience -> result.in
+        delay 0 ns queue 4 overflow block;
+
+    scheduling deterministic;
+    failure stop_system;
+}
