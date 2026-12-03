@@ -38,7 +38,9 @@ Prostorový experiment `python scripts/check-spatial.py` přehrává osu R−G
 v nativním DPSH a srovnává červený bod vlevo a vpravo při stejném průměru.
 Volba `--snapshot cesta.json` přehraje z webového snapshotu všechny čtyři
 kanály, každý v samostatném běhu DPSH.
-Výstupem je 64 membránových hodnot po 10 ms a trasa zpráv v `snapshots/dpsh`.
+Výstup po 10 ms obsahuje 64 membránových hodnot a prostorovou agregaci
+do čtyř kvadrantů. Test ověřuje správnou polohu i kvadrant. Trasa zpráv
+se ukládá do `snapshots/dpsh`.
 Experiment běží samostatně. Hlavní síť center používá souhrnné kanály.
 
 - [x] nahradit jednoduchý RGB frontend opponentními kanály R−G, B−Y,

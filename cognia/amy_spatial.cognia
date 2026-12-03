@@ -19,9 +19,15 @@ module Grid {
     neurons { cells: FieldCell[64]; }
 }
 
+module Quadrants {
+    neurons { cells: FieldCell[4]; }
+}
+
 network AmySpatial {
     use module Grid as Retina;
     use module Grid as Field;
+    use module Quadrants as Summary;
     connect Retina.cells -> Field.cells { pattern: one_to_one; weight: 0.2; synapse: Feed; }
     connect Field.cells -> Field.cells { pattern: local; weight: 0.03; synapse: Neighbor; }
+    connect Field.cells -> Summary.cells { pattern: spatial_pool; weight: 0.025; synapse: Feed; }
 }

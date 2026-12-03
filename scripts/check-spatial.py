@@ -10,7 +10,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
-GRAPH_HASH = 15394403234040173241
+GRAPH_HASH = 5641622804036864733
 PLANES = ("red-green", "blue-yellow", "luminance", "motion")
 
 
@@ -49,7 +49,10 @@ def main():
         "schema": "cognia-dpsh-engine-v1", "network": "AmySpatial",
         "backend": "cpu", "seed": 42, "horizon_ns": HORIZON,
         "inputs": {"pixels": {"population": "Retina.cells", "delay_ns": 1, "gain": 1.0}},
-        "outputs": {"field": {"population": "Field.cells", "readout": "membrane"}},
+        "outputs": {
+            "field": {"population": "Field.cells", "readout": "membrane"},
+            "quadrants": {"population": "Summary.cells", "readout": "membrane"},
+        },
     })
     for mode in ("source", "sink"):
         write(f"{mode}.json", {"schema": "cognia-artifact-io-engine-v1", "mode": mode})
@@ -59,6 +62,8 @@ def main():
         if name == "vision":
             components.append(component("vision.cognia", "declaration"))
         engines.append({"id": name, "config_hash": f"spatial-{name}-v1", "components": components})
+    engines.append({"id": "summary", "config_hash": "spatial-summary-v1",
+                    "components": [component("sink.json", "configuration")]})
     write("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": "AmySpatialReplay",
                             "system_graph_hash": GRAPH_HASH, "engines": engines})
 
@@ -70,7 +75,10 @@ def main():
             "--sample-at", f"vision@{SAMPLE_TIME}", "--until", str(HORIZON), "--output-dir", name,
         ], cwd=run, check=True, stdout=subprocess.DEVNULL)
         records = [json.loads(line) for line in (run / name / "output.jsonl").read_text().splitlines()]
-        return next(row["values"] for row in records if row["time"] == SAMPLE_TIME)
+        sampled = {row["engine"]: row["values"] for row in records if row["time"] == SAMPLE_TIME}
+        if len(sampled.get("sink", [])) != 64 or len(sampled.get("summary", [])) != 4:
+            raise RuntimeError(f"{name}: expected 64 field values and four quadrant values.")
+        return sampled["sink"], sampled["summary"]
 
     if grid is not None:
         write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
@@ -79,14 +87,16 @@ def main():
             if len(output) != 64:
                 raise RuntimeError(f"{name}: expected 64 membrane values.")
     else:
-        for name, x in (("left", 1), ("right", 6)):
+        for quadrant, (name, x) in enumerate((("left", 1), ("right", 6))):
             position = 3 * 8 + x
             plane = [0.0] * 64
             plane[position] = 1.0
-            output = replay(name, plane)
-            if len(output) != 64 or output[position] <= max(output[:position] + output[position + 1:]):
+            output, summary = replay(name, plane)
+            if output[position] <= max(output[:position] + output[position + 1:]):
                 raise RuntimeError(f"{name}: position {position} was not the strongest response: {output}")
-            print(f"{name}: strongest response at cell {position}")
+            if summary[quadrant] <= max(summary[:quadrant] + summary[quadrant + 1:]):
+                raise RuntimeError(f"{name}: quadrant {quadrant} was not the strongest response: {summary}")
+            print(f"{name}: strongest response at cell {position}, quadrant {quadrant}")
     print(run)
 
 
