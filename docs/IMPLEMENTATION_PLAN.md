@@ -118,6 +118,10 @@ Pokračování z tohoto textového checkpointu přidalo 256 kroků při rychlost
 0,003, stejném okně 48 a nezměněném tokenizéru. Validační ztráta klesla
 z 3,966 na 3,619. Přesná první odpověď zůstala na 0/24 ve známých scénách
 a 0/4 na validaci. Ve výstupech se opakovaly části otázky, například „Kde je“.
+Dalších 192 kroků při rychlosti 0,0015 a stejných datech, tokenizéru i okně
+zvýšilo validační ztrátu z 3,619 na 3,781. Cognia kandidáta neschválila ani
+neuložila, takže zůstává předchozí checkpoint a sonda odpovědí se na
+kandidátovi nespustila.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
