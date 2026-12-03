@@ -65,6 +65,11 @@ def main():
                    or not (-1 if index % 4 < 2 else 0) <= value <= 1
                    for index, value in enumerate(grid)):
                 raise ValueError("Vision grid values must match the declared channel ranges.")
+            if args.position_adapter:
+                age = snapshot.get("sensor_age_ms", {}).get("vision", {}).get("grid")
+                ttl = snapshot.get("sensor_ttl_ms")
+                if type(age) is not int or type(ttl) is not int or not 0 <= age <= ttl:
+                    raise ValueError("Position report requires a grid that was current when the snapshot was saved.")
         except (OSError, ValueError, TypeError, KeyError) as error:
             parser.error(str(error))
     runner = (args.bin_dir / "cognia_system_run.exe").resolve(strict=True)

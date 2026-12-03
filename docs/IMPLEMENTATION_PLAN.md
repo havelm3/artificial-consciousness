@@ -34,7 +34,7 @@
 
 Webový vstup ukládá do snapshotu mřížku 8 × 8 v řádkovém pořadí.
 Každá oblast má čtyři hodnoty v pořadí R−G, B−Y, jas a pohyb.
-Snapshot zaznamenává stáří přijatých skalárních senzorických hodnot
+Snapshot zaznamenává stáří obrazové mřížky a přijatých skalárních senzorických hodnot
 v milisekundách. Toto stáří měří server od přijetí hodnoty.
 U společného zvukového snímku snapshot ukládá vzorkovací frekvenci
 a délku každého FFT okna v milisekundách. Délka okna neudává latenci transportu.
@@ -131,6 +131,8 @@ adaptér se zdrží i při větší vzdálenosti, než zaznamenal u správných
 validačních odhadů. Test zaznamená počet přijatých odhadů a abstencí.
 Se snímkem a odpovídajícím adaptérem stačí přidat `--position-adapter report.json`
 k `check-spatial.py`. Výsledná věta pro červený kanál je v `position-report.txt`.
+Report vyžaduje údaje o stáří mřížky při uložení snapshotu. Staré snapshoty
+je stále možné přehrát pro výzkum.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři

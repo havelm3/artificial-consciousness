@@ -142,6 +142,8 @@ class BrainState:
                 bands = {"low", "mid", "high"}
                 self.audio_timing = timing if bands <= values.keys() else None
             received = time.monotonic()
+            if grid is not None:
+                self.sensor_times["vision", "grid"] = received
             for channel in values:
                 self.sensor_times[kind, channel] = received
             if kind == "vision":
