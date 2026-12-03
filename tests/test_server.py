@@ -59,6 +59,27 @@ class ServerTest(unittest.TestCase):
         self.assertAlmostEqual(-0.45, vision["blue_yellow"])
         self.assertAlmostEqual(0.3416, vision["luminance"], places=4)
 
+    def test_action_rejection_is_visible_in_console_state(self) -> None:
+        scenario = {"human_risk": True, "inaction_risk": False, "human_command": True}
+        request = urllib.request.Request(
+            self.base + "/api/action",
+            data=json.dumps({"type": "MOVE", "simulation": scenario}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request) as response:
+            action = json.load(response)["action"]
+        self.assertEqual((action["type"], action["law"]), ("STOP", 1))
+        self.assertTrue(action["warn"])
+        self.assertFalse(action["executed"])
+
+        with urllib.request.urlopen(self.base + "/api/state") as response:
+            state = json.load(response)
+        event = next(event for event in state["events"] if event["source"] == "ACTION")
+        self.assertIn(action["reason"], event["message"])
+        self.assertEqual(event["data"]["scenario"], scenario)
+        self.assertEqual(event["data"]["decision"], "STOP")
+
 
 if __name__ == "__main__":
     unittest.main()
