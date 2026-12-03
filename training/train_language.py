@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 from uuid import uuid4
 
+from home_position import POSITION_CASES, position_chat_prompt, position_prompt
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -15,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
     parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak", "poloha-doma"))
+    parser.add_argument("--assistant-only", action="store_true", help="Train only on answer spans for poloha-doma.")
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
@@ -25,6 +28,8 @@ def main():
     parser.add_argument("--percept-model", action="store_true", help="Use the declaration with an embedding input.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
+    if args.assistant_only and (args.lesson != "poloha-doma" or args.stage != 5):
+        parser.error("--assistant-only requires --lesson poloha-doma --stage 5")
     if args.steps < 1:
         parser.error("--steps must be positive")
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
@@ -53,6 +58,11 @@ def main():
             row["text"] for row in rows
             if row["stage"] <= args.stage and (args.lesson is None or row.get("lesson") == args.lesson)
         ) + "\n"
+        if args.assistant_only:
+            corpus = "".join(
+                position_chat_prompt(position_prompt(scene, question)) + f"{answer}\n<|eot|>\n<|end|>\n"
+                for scene, question, answer in POSITION_CASES[split]
+            )
         encoded = corpus.encode("utf-8")
         if len(encoded) <= sequence_length:
             parser.error(f"stage {args.stage}: {split} corpus must exceed the {sequence_length}-byte window")
@@ -65,6 +75,8 @@ def main():
                "--sequence-length", str(sequence_length), "--batch-size", "2", "--seed", str(args.seed)]
     if initial:
         command.extend(["--init", str(initial)])
+    if args.assistant_only:
+        command.append("--assistant-only")
     if evaluate_only:
         command.append("--dry-run")
     mode = "random-baseline" if args.random_baseline else "evaluate" if args.evaluate else "train"

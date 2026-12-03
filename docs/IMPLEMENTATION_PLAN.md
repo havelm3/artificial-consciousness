@@ -70,6 +70,10 @@ pozorování. Scény jsou zatím popsané textem. Při 100 krocích, rychlosti
 0,001 a okně 48 klesla validační ztráta z 5,556 na 3,927. Sonda
 `probe_home_dialogue.py cesta.ctm --suite position` našla 0/6 přesných prvních
 odpovědí před cíleným tréninkem i po něm.
+Varianta `--assistant-only` počítá tréninkovou ztrátu v úsecích odpovědí
+a sonda `--suite position --chat-format` používá stejné vymezení dialogu.
+Při 40 krocích, rychlosti 0,001 a okně 112 klesla validační ztráta
+z 5,550 na 4,762. Na šesti testovacích scénách zůstal výsledek 0/6.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

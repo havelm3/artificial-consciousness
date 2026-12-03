@@ -8,7 +8,7 @@ import re
 import subprocess
 from uuid import uuid4
 
-from home_position import POSITION_CASES, position_prompt
+from home_position import POSITION_CASES, position_chat_prompt, position_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
@@ -28,6 +28,7 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
+    parser.add_argument("--chat-format", action="store_true")
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
@@ -39,7 +40,8 @@ def main():
     ]
     for theme, question, target in cases:
         result = subprocess.run([
-            str(runner), question + " ", "32", "--model", str(model),
+            str(runner), position_chat_prompt(question) if args.chat_format else question + " ",
+            "32", "--model", str(model),
             "--network", "AmyLanguage", "--artifact", str(checkpoint),
         ], check=True, stdout=subprocess.PIPE)
         lines = result.stdout.decode("utf-8", errors="replace").splitlines()
@@ -59,6 +61,7 @@ def main():
     report = {
         "schema": "amy-home-dialogue-probe-v1",
         "suite": args.suite,
+        "chat_format": args.chat_format,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,
     }

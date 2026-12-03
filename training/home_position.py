@@ -35,3 +35,7 @@ POSITION_CASES = {
 
 def position_prompt(scene, question):
     return f"{scene} {question}"
+
+
+def position_chat_prompt(text):
+    return f"<|user|>\n{text}\n<|eot|>\n<|assistant|>\n"
