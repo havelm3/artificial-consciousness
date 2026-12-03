@@ -182,6 +182,9 @@ Kompaktní formát `--assistant-only --compact-chat` snižuje počet oddělovač
 v dialogu a odpověď hodnotí samostatně. Po 32 krocích s rychlostí 0,001
 a oknem 64 dosáhl checkpoint 1/3 na validaci hrnku a 1/2 na parafrázích.
 Model všech pět odpovědí začal „Na stole.“, i když poloha chyběla.
+Navazujících 40 kroků při stejném formátu, datech a rychlosti snížilo
+validační ztrátu z 1,824 na 1,225. Přesnost zůstala 1/3 na validaci hrnku
+a 1/2 na parafrázích. Při chybějícím údaji model stále uvedl stůl.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
