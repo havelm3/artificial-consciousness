@@ -81,6 +81,12 @@ Při stejných 40 krocích na lekci a seedu 42 dosáhla výchozí rychlost 0,000
 perplexity 249,689 a stejného výsledku 2/4 v sondě. Vyšší rychlost tedy
 v tomto srovnání pomohla predikci tokenů. Výsledek sondy shody se nezměnil.
 
+Na checkpoint s rychlostí 0,001 navázalo dalších 160 kroků na lekci 2
+a potom 80 kroků na lekci 3 s polohou. Rychlost učení byla 0,001, seed 42
+a každý běh převzal váhy přes `--init`. Perplexita na testu lekce 2 klesla
+z 52,787 na 32,437 po prvním běhu a na 25,632 po druhém. Na kumulativním
+testu lekce 3 dosáhla 24,338. Sonda rodové shody zůstala na 2/4.
+
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
 `train_language.py --stage 2 --steps 32 --seed <seed>`, následovaný
