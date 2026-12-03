@@ -133,6 +133,8 @@ Tento záměrný test zapamatování se nepočítá jako validace domény.
 U šířky 32 jsem zkusil také delší okno 48. Po 96 krocích zůstala přesnost
 na stejných známých scénách 0/3. Tento běh měl méně kroků než zkouška
 s oknem 24, takže neizoluje samotný vliv délky okna.
+Shodný běh s 256 kroky a oknem 48 snížil ztrátu na známých úsecích
+šířky 32 z 0,709 na 0,286 oproti oknu 24. Přesná první odpověď zůstala 0/3.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
