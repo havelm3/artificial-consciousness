@@ -22,6 +22,11 @@ PLANES = (
     ("motion", 3, 1),
 )
 QUADRANTS_CS = ("vlevo nahoře", "vpravo nahoře", "vlevo dole", "vpravo dole")
+FEATURES_CS = {
+    "red": "červená složka", "green": "zelená složka",
+    "blue": "modrá složka", "yellow": "žlutá složka",
+    "luminance": "jasová složka", "motion": "pohybová složka",
+}
 
 
 def main():
@@ -31,8 +36,6 @@ def main():
     parser.add_argument("--reference-transformer", action="store_true")
     parser.add_argument("--czech-checkpoint", type=Path, help="Compare with a text prompt built from DPSH.")
     args = parser.parse_args()
-    if args.snapshot and args.czech_checkpoint:
-        parser.error("--czech-checkpoint currently supports the matched synthetic position pair.")
     if args.czech_checkpoint:
         args.czech_checkpoint = args.czech_checkpoint.resolve(strict=True)
     grid = None
@@ -122,10 +125,29 @@ def main():
                 raise RuntimeError(f"{name}: expected 258 finite Transformer token scores.")
         return sampled
 
+    def generate_report(name, summary, prompt):
+        write(f"{name}-prompt.json", {"quadrants": summary, "prompt": prompt})
+        command = [
+            str(runner.with_name("cognia_transformer_run.exe")), prompt, "8",
+            "--model", str(ROOT / "cognia/amy_language.cognia"),
+            "--network", "AmyLanguage", "--artifact", str(args.czech_checkpoint),
+        ]
+        with (run / f"{name}-text.log").open("wb") as log:
+            subprocess.run(command, cwd=run, check=True, stdout=log, stderr=subprocess.STDOUT)
+
     if grid is not None:
         write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
         for name, offset, sign in PLANES:
-            replay(name, [max(0.0, sign * value) for value in grid[offset::4]])
+            plane = [max(0.0, sign * value) for value in grid[offset::4]]
+            sampled = replay(name, plane)
+            if args.czech_checkpoint:
+                summary = sampled["summary"]
+                strongest = max(summary)
+                prompt = "Poloha podnětu je nejistá."
+                if max(plane) > 0 and strongest > 0 and summary.count(strongest) == 1:
+                    position = QUADRANTS_CS[summary.index(strongest)]
+                    prompt = f"Nejvyšší odezva pro kanál {FEATURES_CS[name]} je {position}."
+                generate_report(name, summary, prompt)
     else:
         token_scores = []
         for quadrant, (name, x) in enumerate((("left", 1), ("right", 6))):
@@ -144,14 +166,7 @@ def main():
             if args.czech_checkpoint:
                 strongest = max(range(len(summary)), key=summary.__getitem__)
                 prompt = f"Červený bod je {QUADRANTS_CS[strongest]}."
-                write(f"{name}-prompt.json", {"quadrants": summary, "prompt": prompt})
-                command = [
-                    str(runner.with_name("cognia_transformer_run.exe")), prompt, "8",
-                    "--model", str(ROOT / "cognia/amy_language.cognia"),
-                    "--network", "AmyLanguage", "--artifact", str(args.czech_checkpoint),
-                ]
-                with (run / f"{name}-text.log").open("wb") as log:
-                    subprocess.run(command, cwd=run, check=True, stdout=log, stderr=subprocess.STDOUT)
+                generate_report(name, summary, prompt)
         if args.reference_transformer:
             print(f"Transformer token scores differ: {token_scores[0] != token_scores[1]}")
     print(run)

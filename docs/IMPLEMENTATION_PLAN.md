@@ -105,6 +105,8 @@ Volba `--czech-checkpoint cesta.ctm` ověří srovnávací textovou cestu.
 Z nejsilnějšího kvadrantu vytvoří krátkou českou větu a předá ji
 samostatnému Transformeru Amy. Vstupní věta a výstup se uloží vedle
 trasy DPSH. Tato cesta slouží jako základ pro srovnání s naučenou projekcí.
+V kombinaci s `--snapshot cesta.json` vzniká věta pro každý prostorový
+kanál. Bez podnětu nebo při shodě nejsilnějších kvadrantů věta vyjadřuje nejistotu.
 
 `python scripts/check-perception.py` spustí vlastní DPSH síť Amy na jednom
 syntetickém sedmikanálovém vstupu. Ve výstupu je stav 12 neuronů amygdaly
