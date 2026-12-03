@@ -6,12 +6,12 @@
   "license": null,
   "split_method": "Seeded legacy rows plus explicit word, grammar, robotics, child and home-lesson splits",
   "counts": {
-    "train": 157,
+    "train": 163,
     "validation": 61,
     "test": 62
   },
   "sha256": {
-    "curriculum-train.jsonl": "18700ace8e77254a37110040355a73ca31fcdccaa8ebb05f514aa2f74f8e011b",
+    "curriculum-train.jsonl": "fd57b1493b3e5cfc635f55dc033d179350fdd6f046616610a8897fe26bb19c13",
     "curriculum-validation.jsonl": "429d8c709ae1426e74c31a8228dfc0a8fb4e015f54c1ecdd70a648fbd85839d5",
     "curriculum-test.jsonl": "d81dce78a2cf3de7301011b6dcf7baea53a1e7d224a77bf73d49c72aea50c9a1"
   }

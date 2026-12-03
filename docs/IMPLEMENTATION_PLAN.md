@@ -60,11 +60,11 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 
 ### M2 — samostatný Transformer
 
-Aktuální revize má 280 příkladů. Věty a dialogy v dětských a domácích
+Aktuální revize má 286 příkladů. Věty a dialogy v dětských a domácích
 lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
 
-Lekce `poloha-doma` má 32 tréninkových, 7 validačních a 6 testovacích scén.
+Lekce `poloha-doma` má 38 tréninkových, 7 validačních a 6 testovacích scén.
 Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
 pozorování. Scény jsou zatím popsané textem. Při 100 krocích, rychlosti
 0,001 a okně 48 klesla validační ztráta z 5,556 na 3,927. Sonda
@@ -170,6 +170,10 @@ s hrnkem a tři oddělené validační. Po dalších 96 krocích s rychlostí 0,
 na deseti scénách s hrnkem checkpoint odpověděl správně v obou původních
 parafrázích. Na dalších třech validačních scénách včetně „Nevím“ měl 0/3.
 Výsledek tedy přenáší některé formulace, zatím bez spolehlivého zobecnění.
+Dalších šest ručně napsaných scén s hrnkem zahrnulo tři případy bez známé
+polohy. Po 48 krocích (rychlost 0,0015, okno 32) byla přesnost 1/3 na
+validaci hrnku a 0/2 na původních parafrázích. Model odpovídal převážně
+„V dřezu“ i při chybějícím údaji. K porovnání zůstává předchozí checkpoint.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

@@ -45,6 +45,15 @@ bez známé polohy, nezvládl. Výsledek `2/2` a `0/3` patří dvěma různým
 sadám. Trénink proto zůstává u stejné domény.
 Komity `2894f42` a `36c23a7`.
 
+## 4. prosince 2026 Model si začal plést nejistotu s polohou
+
+Přidali jsme šest scén s hrnkem. Ve třech hrnek nebyl v popisu vidět,
+i když se v něm mluvilo o stole nebo dřezu. Po dalším tréninku Amy jednou
+správně odpověděla „Ve dřezu“ v trojici validačních scén. Stejnou polohu
+ale tvrdila i tam, kde ji nešlo určit, a obě dříve zvládnuté obměny znovu
+minula. Předchozí checkpoint proto zůstává pro srovnání. V dalším běhu
+budeme sledovat zvlášť správnou polohu i „Nevím“.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
