@@ -81,7 +81,8 @@ DPSH a Transformer. Každý návrh z webu, API i modelu projde stejnou kontrolou
 První simulace je dostupná přes `POST /api/action`. Objekt `simulation`
 přijímá booleovské hodnoty `human_risk`, `inaction_risk`, `human_command`
 a `robot_risk`. Vynechaný údaj o riziku znamená neznámý stav. Rozhodnutí
-se vrací v odpovědi a zapisuje do konzole. Hodnoty scénáře zadává volající.
+se vrací v odpovědi, zapisuje do konzole a uchovává jako `simulation_action`
+ve stavu aplikace. Hodnoty scénáře zadává volající.
 Ověřené senzorické údaje a platnost příkazu přibudou v dalších krocích.
 
 1. Zavést strukturovaný návrh akce se zdrojem, časem a platností příkazu.

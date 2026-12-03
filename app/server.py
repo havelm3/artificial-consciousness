@@ -41,6 +41,7 @@ class BrainState:
         self.sensor_times: dict[tuple[str, str], float] = {}
         self.events: deque[dict] = deque(maxlen=300)
         self.action = {"type": "STOP", "confidence": 1.0, "executed": False}
+        self.simulation_action: dict | None = None
         self.last_tick = time.monotonic()
         self.log("SYSTEM", "Amy laboratoř spuštěna; hardwarový výstup je vypnutý.")
 
@@ -94,6 +95,7 @@ class BrainState:
                 "centers": self.centers.copy(),
                 "sensors": {name: values.copy() for name, values in self.sensors.items()},
                 "action": self.action.copy(),
+                "simulation_action": self.simulation_action.copy() if self.simulation_action else None,
                 "events": list(self.events),
                 "hardware_output_enabled": False,
             }
@@ -208,7 +210,7 @@ class Handler(SimpleHTTPRequestHandler):
                     robot_risk=scenario.get("robot_risk"),
                 )
                 with STATE.lock:
-                    STATE.action = {
+                    result = {
                         "type": decision.action, "confidence": 0.0, "executed": False,
                         "requested": action, "law": decision.law, "reason": decision.reason,
                         "warn": decision.warn, "simulation": True,
@@ -217,7 +219,7 @@ class Handler(SimpleHTTPRequestHandler):
                     STATE.log("ACTION", f"Simulace {action} → {decision.action}. {label}{decision.reason}",
                               requested=action, decision=decision.action, law=decision.law,
                               warn=decision.warn, scenario=scenario)
-                    result = STATE.action.copy()
+                    STATE.simulation_action = result
                 self.json_response({"ok": True, "action": result})
                 return
             elif path == "/api/snapshot":

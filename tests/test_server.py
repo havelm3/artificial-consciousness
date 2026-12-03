@@ -80,6 +80,24 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(event["data"]["scenario"], scenario)
         self.assertEqual(event["data"]["decision"], "STOP")
 
+    def test_simulation_does_not_replace_runtime_action(self) -> None:
+        request = urllib.request.Request(
+            self.base + "/api/action",
+            data=json.dumps({
+                "type": "MOVE",
+                "simulation": {"human_risk": False, "inaction_risk": False, "human_command": True},
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request) as response:
+            simulated = json.load(response)["action"]
+        with urllib.request.urlopen(self.base + "/api/state") as response:
+            state = json.load(response)
+        self.assertEqual(simulated["type"], "MOVE")
+        self.assertEqual(state["simulation_action"], simulated)
+        self.assertEqual(state["action"]["type"], "STOP")
+
 
 if __name__ == "__main__":
     unittest.main()
