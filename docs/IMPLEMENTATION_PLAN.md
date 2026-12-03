@@ -95,6 +95,9 @@ výběr z nabídky. Pro postup platí samostatné generování podle brány vý�
 Na validaci checkpoint bez korekce vybíral „Nevím“ ve všech čtyřech scénách.
 Volba `--subtract-question-only` odečte od každého skóre ztrátu stejné
 odpovědi při otázce bez popisu scény. Po této korekci zůstalo skóre 1/4.
+Dalších 64 kroků se stejnými 24 tréninkovými scénami, oknem 112 a rychlostí
+0,002 snížilo validační ztrátu odpovědí z 4,946 na 3,143. Na validaci
+zůstalo samostatné generování na 0/4 a výběr z nabídky na 1/4.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
