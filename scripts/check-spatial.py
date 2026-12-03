@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
 GRAPH_HASH = 5641622804036864733
-HYBRID_GRAPH_HASH = 16930492000930451767
+HYBRID_GRAPH_HASH = 10097700708095869229
 PLANES = ("red-green", "blue-yellow", "luminance", "motion")
 
 
@@ -76,7 +77,12 @@ def main():
         for suffix, role in (("cognia", "declaration"), ("ctm", "checkpoint"),
                              ("ctok", "tokenizer"), ("json", "configuration")):
             name = f"language.{suffix}"
-            (run / name).write_bytes((reference / name).read_bytes())
+            if role == "configuration":
+                config = json.loads((reference / name).read_bytes())
+                config["outputs"] = {"scores": "logits"}
+                write(name, config)
+            else:
+                (run / name).write_bytes((reference / name).read_bytes())
             components.append(component(name, role))
         engines.extend([
             {"id": "language", "config_hash": "bounded-language-v1", "components": components},
@@ -97,9 +103,11 @@ def main():
         sampled = {row["engine"]: row["values"] for row in records if row["time"] == SAMPLE_TIME}
         if len(sampled.get("sink", [])) != 64 or len(sampled.get("summary", [])) != 4:
             raise RuntimeError(f"{name}: expected 64 field values and four quadrant values.")
-        if args.reference_transformer and len(sampled.get("transformed", [])) != 4:
-            raise RuntimeError(f"{name}: expected four Transformer output values.")
-        return sampled["sink"], sampled["summary"]
+        if args.reference_transformer:
+            scores = sampled.get("transformed", [])
+            if len(scores) != 258 or not all(math.isfinite(score) for score in scores):
+                raise RuntimeError(f"{name}: expected 258 finite Transformer token scores.")
+        return sampled
 
     if grid is not None:
         write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
@@ -108,16 +116,22 @@ def main():
             if len(output) != 64:
                 raise RuntimeError(f"{name}: expected 64 membrane values.")
     else:
+        token_scores = []
         for quadrant, (name, x) in enumerate((("left", 1), ("right", 6))):
             position = 3 * 8 + x
             plane = [0.0] * 64
             plane[position] = 1.0
-            output, summary = replay(name, plane)
+            sampled = replay(name, plane)
+            output, summary = sampled["sink"], sampled["summary"]
+            if args.reference_transformer:
+                token_scores.append(sampled["transformed"])
             if output[position] <= max(output[:position] + output[position + 1:]):
                 raise RuntimeError(f"{name}: position {position} was not the strongest response: {output}")
             if summary[quadrant] <= max(summary[:quadrant] + summary[quadrant + 1:]):
                 raise RuntimeError(f"{name}: quadrant {quadrant} was not the strongest response: {summary}")
             print(f"{name}: strongest response at cell {position}, quadrant {quadrant}")
+        if args.reference_transformer:
+            print(f"Transformer token scores differ: {token_scores[0] != token_scores[1]}")
     print(run)
 
 

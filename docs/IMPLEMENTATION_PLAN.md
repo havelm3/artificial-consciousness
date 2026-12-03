@@ -73,8 +73,9 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
-kvadranty přes typovaný port a kontrola ověří čtyři hodnoty na výstupu
-Transformeru. Test ověřuje přenos aktivací. Český checkpoint a naučená
+kvadranty přes typovaný port a kontrola ověří 258 skóre tokenů na výstupu.
+Referenční checkpoint v tomto pokusu vrací stejná skóre pro obě polohy,
+i když se hodnoty kvadrantů liší. Český checkpoint a naučená
 projekce se připojí v dalším kroku.
 
 `python scripts/check-perception.py` spustí vlastní DPSH síť Amy na jednom
