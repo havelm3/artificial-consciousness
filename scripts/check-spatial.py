@@ -11,13 +11,28 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
 GRAPH_HASH = 15394403234040173241
+PLANES = ("red-green", "blue-yellow", "luminance", "motion")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
-    parser.add_argument("--snapshot", type=Path, help="Replay the red–green plane of a web snapshot.")
+    parser.add_argument("--snapshot", type=Path, help="Replay all four planes from a web snapshot.")
     args = parser.parse_args()
+    grid = None
+    if args.snapshot:
+        try:
+            data = args.snapshot.read_bytes()
+            snapshot = json.loads(data)
+            grid = snapshot["sensors"]["vision"]["grid"]
+            if snapshot["schema"] != "amy-runtime-state-v1" or not isinstance(grid, list) or len(grid) != 256:
+                raise ValueError("Expected an Amy snapshot with a 256-value vision grid.")
+            if any(type(value) not in (int, float)
+                   or not (-1 if index % 4 < 2 else 0) <= value <= 1
+                   for index, value in enumerate(grid)):
+                raise ValueError("Vision grid values must match the declared channel ranges.")
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.error(str(error))
     runner = (args.bin_dir / "cognia_system_run.exe").resolve(strict=True)
     run = ROOT / "snapshots/dpsh" / f"amy-spatial-{uuid4().hex}"
     run.mkdir(parents=True)
@@ -57,15 +72,12 @@ def main():
         records = [json.loads(line) for line in (run / name / "output.jsonl").read_text().splitlines()]
         return next(row["values"] for row in records if row["time"] == SAMPLE_TIME)
 
-    if args.snapshot:
-        snapshot = json.loads(args.snapshot.read_bytes())
-        grid = snapshot["sensors"]["vision"]["grid"]
-        if snapshot["schema"] != "amy-runtime-state-v1" or len(grid) != 256:
-            parser.error("Expected an Amy snapshot with a 256-value vision grid.")
-        plane = grid[::4]
-        if any(type(value) not in (int, float) or not -1 <= value <= 1 for value in plane):
-            parser.error("Red–green plane values must be finite numbers in [-1, 1].")
-        replay("snapshot", plane)
+    if grid is not None:
+        write("input-source.json", {"sha256": hashlib.sha256(data).hexdigest(), "planes": PLANES})
+        for offset, name in enumerate(PLANES):
+            output = replay(name, grid[offset::4])
+            if len(output) != 64:
+                raise RuntimeError(f"{name}: expected 64 membrane values.")
     else:
         for name, x in (("left", 1), ("right", 6)):
             position = 3 * 8 + x

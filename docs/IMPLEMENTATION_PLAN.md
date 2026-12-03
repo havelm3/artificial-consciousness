@@ -36,7 +36,8 @@ Webový vstup ukládá do snapshotu mřížku 8 × 8 v řádkovém pořadí.
 Každá oblast má čtyři hodnoty v pořadí R−G, B−Y, jas a pohyb.
 Prostorový experiment `python scripts/check-spatial.py` přehrává osu R−G
 v nativním DPSH a srovnává červený bod vlevo a vpravo při stejném průměru.
-Volba `--snapshot cesta.json` použije mřížku webového snapshotu.
+Volba `--snapshot cesta.json` přehraje z webového snapshotu všechny čtyři
+kanály, každý v samostatném běhu DPSH.
 Výstupem je 64 membránových hodnot po 10 ms a trasa zpráv v `snapshots/dpsh`.
 Experiment běží samostatně. Hlavní síť center používá souhrnné kanály.
 
