@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     parser.add_argument("--capacity-probe", action="store_true", help="Fit three known examples and score those same examples.")
+    parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--position-phase", choices=("all", "stated"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
@@ -40,6 +41,8 @@ def main():
     if args.capacity_probe and (not args.position_tokenizer or args.assistant_only or args.init
                                 or args.evaluate or args.random_baseline):
         parser.error("--capacity-probe requires a reused tokenizer and a fresh plain-text model")
+    if args.known_count != 3 and not args.capacity_probe:
+        parser.error("--known-count requires --capacity-probe")
     if bpe and (args.lesson != "poloha-doma" or args.stage != 5 or args.percept_model):
         parser.error("The position tokenizer requires --lesson poloha-doma --stage 5 and a text model.")
     if args.position_bpe and (args.init or args.position_tokenizer or args.evaluate or args.random_baseline):
@@ -75,7 +78,7 @@ def main():
         if args.capacity_probe:
             rows = [
                 {"text": f"{position_prompt(scene, question)} {answer}", "stage": 5, "lesson": "poloha-doma"}
-                for scene, question, answer in CAPACITY_CASES
+                for scene, question, answer in CAPACITY_CASES[:args.known_count]
             ]
         else:
             source = ROOT / f"training/data/curriculum-{split}.jsonl"

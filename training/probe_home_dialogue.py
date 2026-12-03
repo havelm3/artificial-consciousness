@@ -32,7 +32,10 @@ def main():
     parser.add_argument("--split", choices=("train", "validation", "test", "known"), default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     args = parser.parse_args()
+    if args.known_count != 3 and args.split != "known":
+        parser.error("--known-count requires --split known")
     if args.suite == "home" and args.split != "test":
         parser.error("--split train or validation requires --suite position")
     checkpoint = args.checkpoint.resolve(strict=True)
@@ -48,7 +51,9 @@ def main():
     rows = []
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question), answer)
-        for scene, question, answer in (CAPACITY_CASES if args.split == "known" else POSITION_CASES[args.split])
+        for scene, question, answer in (
+            CAPACITY_CASES[:args.known_count] if args.split == "known" else POSITION_CASES[args.split]
+        )
     ]
     for theme, question, target in cases:
         command = [

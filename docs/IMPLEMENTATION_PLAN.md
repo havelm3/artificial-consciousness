@@ -135,6 +135,11 @@ na stejných známých scénách 0/3. Tento běh měl méně kroků než zkoušk
 s oknem 24, takže neizoluje samotný vliv délky okna.
 Shodný běh s 256 kroky a oknem 48 snížil ztrátu na známých úsecích
 šířky 32 z 0,709 na 0,286 oproti oknu 24. Přesná první odpověď zůstala 0/3.
+Volba `--known-count 1` zúží kontrolu na jedinou scénu s hrnkem. Korpus
+má 33 tokenů. Po 160 krocích s oknem 32 byla ztráta 0,152, ale výstup
+začínal „stostole.“ místo „Na stole.“ Při okně 24 byla ztráta 0,275
+a generování rovněž nesplnilo přesnou kontrolu. Obě měření používají
+výhradně známou scénu.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
