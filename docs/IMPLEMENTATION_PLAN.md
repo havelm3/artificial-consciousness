@@ -87,6 +87,12 @@ a každý běh převzal váhy přes `--init`. Perplexita na testu lekce 2 klesla
 z 52,787 na 32,437 po prvním běhu a na 25,632 po druhém. Na kumulativním
 testu lekce 3 dosáhla 24,338. Sonda rodové shody zůstala na 2/4.
 
+Dalších 80 kroků na lekci 4 (čas a příčina) a 80 kroků na lekci 5
+(krátké dialogy) při rychlosti 0,001 a seedu 42 prošlo validací Cognia.
+Konečný checkpoint dosáhl testovací perplexity 16,456 na lekci 2,
+16,018 na kumulativní sadě lekce 3 a 16,553 na kumulativní sadě lekce 5
+(1 287 bajtových tokenů). Sonda rodové shody zůstala na 2/4.
+
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
 `train_language.py --stage 2 --steps 32 --seed <seed>`, následovaný
