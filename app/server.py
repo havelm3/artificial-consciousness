@@ -39,6 +39,7 @@ class BrainState:
             "audio": {"rms": 0, "onset": 0, "low": 0, "mid": 0, "high": 0},
         }
         self.sensor_times: dict[tuple[str, str], float] = {}
+        self.audio_timing: dict[str, int | float] | None = None
         self.events: deque[dict] = deque(maxlen=300)
         self.action = {"type": "STOP", "confidence": 1.0, "executed": False}
         self.simulation_action: dict | None = None
@@ -99,6 +100,7 @@ class BrainState:
                 "centers": self.centers.copy(),
                 "sensors": {name: values.copy() for name, values in self.sensors.items()},
                 "sensor_age_ms": sensor_age_ms,
+                "audio_timing": self.audio_timing.copy() if self.audio_timing else None,
                 "action": self.action.copy(),
                 "simulation_action": self.simulation_action.copy() if self.simulation_action else None,
                 "events": list(self.events),
@@ -118,6 +120,9 @@ class BrainState:
         with self.lock:
             if kind not in self.sensors:
                 raise ValueError("Neznámý senzor")
+            timing = None
+            if kind == "audio" and "timing" in data:
+                timing = self.parse_audio_timing(data["timing"])
             grid = data.get("grid") if kind == "vision" else None
             if grid is not None:
                 if not isinstance(grid, list) or len(grid) != 256 or any(
@@ -132,6 +137,9 @@ class BrainState:
                 if key != "grid" and key in self.sensors[kind] and type(value) in (int, float) and math.isfinite(value):
                     values[key] = self.clamp(float(value))
             self.sensors[kind].update(values)
+            if kind == "audio" and values.keys() & {"low", "mid", "high"}:
+                bands = {"low", "mid", "high"}
+                self.audio_timing = timing if bands <= values.keys() else None
             received = time.monotonic()
             for channel in values:
                 self.sensor_times[kind, channel] = received
@@ -141,6 +149,22 @@ class BrainState:
                 self.sensors[kind]["red_green"] = max(-1.0, min(1.0, r - g))
                 self.sensors[kind]["blue_yellow"] = max(-1.0, min(1.0, b - yellow))
                 self.sensors[kind]["luminance"] = self.clamp(0.2126 * r + 0.7152 * g + 0.0722 * b)
+
+    @staticmethod
+    def parse_audio_timing(timing: object) -> dict[str, int | float]:
+        if not isinstance(timing, dict):
+            raise ValueError("Časování zvuku musí být objekt.")
+        rate = timing.get("sample_rate_hz")
+        windows = timing.get("window_samples")
+        if type(rate) not in (int, float) or not 8000 <= rate <= 384000 or not isinstance(windows, dict):
+            raise ValueError("Neplatná vzorkovací frekvence nebo zvuková okna.")
+        result = {"sample_rate_hz": rate}
+        for band in ("low", "mid", "high"):
+            size = windows.get(band)
+            if type(size) is not int or not 32 <= size <= 32768 or size & (size - 1):
+                raise ValueError(f"Neplatná délka zvukového okna: {band}.")
+            result[f"{band}_window_ms"] = size * 1000 / rate
+        return result
 
     def snapshot(self) -> Path:
         directory = ROOT / "snapshots" / "runtime"

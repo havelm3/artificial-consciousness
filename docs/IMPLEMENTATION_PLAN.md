@@ -36,6 +36,8 @@ Webový vstup ukládá do snapshotu mřížku 8 × 8 v řádkovém pořadí.
 Každá oblast má čtyři hodnoty v pořadí R−G, B−Y, jas a pohyb.
 Snapshot zaznamenává stáří přijatých skalárních senzorických hodnot
 v milisekundách. Toto stáří měří server od přijetí hodnoty.
+U společného zvukového snímku snapshot ukládá vzorkovací frekvenci
+a délku každého FFT okna v milisekundách. Délka okna neudává latenci transportu.
 Prostorový experiment `python scripts/check-spatial.py` přehrává osu R−G
 v nativním DPSH a srovnává červený bod vlevo a vpravo při stejném průměru.
 Volba `--snapshot cesta.json` přehraje z webového snapshotu všechny čtyři

@@ -81,7 +81,13 @@ async function startMic() {
       fast.getFloatTimeDomainData(wave);
       const energy = wave.reduce((sum, value) => sum + value * value, 0);
       const rms = Math.min(1, Math.sqrt(energy / wave.length) * 4);
-      const payload = { rms, onset: Math.min(1, Math.max(0, rms - previousRms) * 5) };
+      const payload = {
+        rms, onset: Math.min(1, Math.max(0, rms - previousRms) * 5),
+        timing: {
+          sample_rate_hz: audioContext.sampleRate,
+          window_samples: Object.fromEntries(bands.map(({ name, size }) => [name, size])),
+        },
+      };
       previousRms = rms;
       for (const { name, from, to, size, analyser, bins } of bands) {
         analyser.getByteFrequencyData(bins);
