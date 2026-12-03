@@ -75,6 +75,17 @@ a sonda `--suite position --chat-format` používá stejné vymezení dialogu.
 Při 40 krocích, rychlosti 0,001 a okně 112 klesla validační ztráta
 z 5,550 na 4,762. Na šesti testovacích scénách zůstal výsledek 0/6.
 
+Aktivní výuková doména je pouze otázka „Kde je…?“ v jednoduchých domácích
+scénách. Nové příklady se píší jednotlivě. Procvičují změnu polohy při stejné
+otázce a odpověď „Nevím“, pokud pozorování polohu neurčuje.
+
+Brána pro přechod k další doméně je alespoň 5/6 přesných odpovědí na oddělené
+sondě. Mezi nimi musí být obě situace s chybějícím pozorováním a alespoň jedna
+úplná dvojice odlišných poloh při stejné otázce. Před přechodem výsledek
+ověřit také na čerstvé sadě ručně napsaných scén s jinými předměty. Pro
+průběžné volby při tréninku používat validační sadu. Samotný pokles ztráty
+bránu nesplňuje.
+
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
 - postupovat po stupních kurikula a ukládat nejlepší i poslední checkpoint;

@@ -29,14 +29,17 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
+    parser.add_argument("--split", choices=("validation", "test"), default="test")
     args = parser.parse_args()
+    if args.suite == "home" and args.split != "test":
+        parser.error("--split validation requires --suite position")
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
     model = ROOT / "cognia/amy_language.cognia"
     rows = []
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question), answer)
-        for scene, question, answer in POSITION_CASES["test"]
+        for scene, question, answer in POSITION_CASES[args.split]
     ]
     for theme, question, target in cases:
         result = subprocess.run([
@@ -61,10 +64,24 @@ def main():
     report = {
         "schema": "amy-home-dialogue-probe-v1",
         "suite": args.suite,
+        "split": args.split,
         "chat_format": args.chat_format,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,
     }
+    if args.suite == "position" and args.split == "test":
+        unknown = []
+        by_question = {}
+        for (_, question, answer), row in zip(POSITION_CASES["test"], rows):
+            if answer == "Nevím.":
+                unknown.append(row["target_present"])
+            else:
+                by_question.setdefault(question, []).append(row["target_present"])
+        passed = matches >= 5 and len(unknown) == 2 and all(unknown) and any(
+            len(pair) == 2 and all(pair) for pair in by_question.values()
+        )
+        report["position_gate_passed"] = passed
+        print(f"Position test gate passed: {passed}")
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     metric = "Exact first answer" if args.suite == "position" else "Expected phrase present"
