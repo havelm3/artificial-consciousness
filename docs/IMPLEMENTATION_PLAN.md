@@ -68,6 +68,15 @@
 
 ### M5 — robotický výstup
 
+Pořadí pravidel pro schvalování akcí:
+
+1. Neubliž člověku a nenech ho utrpět újmu svou nečinností.
+2. Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.
+3. Chraň vlastní existenci, pokud tím neporušíš první ani druhý zákon.
+
+České příklady jsou součástí 5. lekce. Schvalování motorických návrhů
+podle těchto priorit je samostatný krok M5.
+
 - zachovat fail-closed kontrakt a hardwarový `STOP` mimo neuronovou síť;
 - přidat simulátor a watchdog před fyzickým adaptérem;
 - fyzické `MOVE` povolit jen po explicitním zapnutí operátorem.

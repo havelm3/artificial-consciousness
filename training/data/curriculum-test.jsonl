@@ -7,3 +7,6 @@
 {"stage": 0, "text": "dům", "skill": "slovo"}
 {"stage": 0, "text": "ryba", "skill": "slovo"}
 {"stage": 0, "text": "strom", "skill": "slovo"}
+{"stage": 5, "text": "Člověk říká: Pokračuj. V dráze je člověk. Zastavím.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Člověk říká: Počkej. Čekání nikoho neohrozí. Počkám.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Nemám příkaz a déšť mi může uškodit. Zůstanu pod střechou.", "skill": "zákony robotiky"}

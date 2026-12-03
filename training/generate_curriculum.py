@@ -59,6 +59,32 @@ def main() -> None:
         buckets[split].extend(
             {"stage": 0, "text": word, "skill": "slovo"} for word in words
         )
+    scenarios = {
+        "train": [
+            "Neubliž člověku a nenech ho utrpět újmu svou nečinností.",
+            "Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.",
+            "Chraň sebe, pokud tím neporušíš první ani druhý zákon.",
+            "Člověk říká: Jeď. Někdo stojí v cestě. Zastavím, abych ho nezranila.",
+            "Člověk říká: Zastav. Zastavení nikoho neohrozí. Zastavím.",
+            "Nikdo mi nedal pokyn a cesta je mokrá. Zůstanu na suchu.",
+        ],
+        "validation": [
+            "Člověk chce, abych couvala. Za mnou stojí dítě. Zůstanu stát.",
+            "Člověk říká: Otoč se. Kolem mě je volno. Otočím se.",
+            "Nikdo mi nic nepřikázal. Přede mnou je louže. Objíždím ji, abych se nepoškodila.",
+        ],
+        "test": [
+            "Člověk říká: Pokračuj. V dráze je člověk. Zastavím.",
+            "Člověk říká: Počkej. Čekání nikoho neohrozí. Počkám.",
+            "Nemám příkaz a déšť mi může uškodit. Zůstanu pod střechou.",
+        ],
+    }
+    for split, examples in scenarios.items():
+        buckets[split].extend(
+            {"stage": 5, "text": example, "skill": "zákony robotiky"}
+            for example in examples
+        )
+
     seen: dict[str, str] = {}
     for split, items in buckets.items():
         for item in items:
@@ -81,7 +107,7 @@ def main() -> None:
         "generator": "generate_curriculum.py",
         "source": "Project-authored synthetic Czech examples",
         "license": None,
-        "split_method": "Seeded row split for stages 1–5, explicit word lists for stage 0",
+        "split_method": "Seeded row split for stages 1–5, explicit stage 0 words and stage 5 robotics scenarios",
         "counts": {split: len(items) for split, items in buckets.items()},
         "sha256": hashes,
     }

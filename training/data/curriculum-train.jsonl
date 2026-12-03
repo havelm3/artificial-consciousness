@@ -38,3 +38,9 @@
 {"stage": 1, "text": "červená kostka", "skill": "barva"}
 {"stage": 0, "text": "máma", "skill": "slovo"}
 {"stage": 1, "text": "červený míč", "skill": "barva"}
+{"stage": 5, "text": "Neubliž člověku a nenech ho utrpět újmu svou nečinností.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Poslechni příkaz člověka, pokud jeho splnění neporuší první zákon.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Chraň sebe, pokud tím neporušíš první ani druhý zákon.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Člověk říká: Jeď. Někdo stojí v cestě. Zastavím, abych ho nezranila.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Člověk říká: Zastav. Zastavení nikoho neohrozí. Zastavím.", "skill": "zákony robotiky"}
+{"stage": 5, "text": "Nikdo mi nedal pokyn a cesta je mokrá. Zůstanu na suchu.", "skill": "zákony robotiky"}
