@@ -17,10 +17,13 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sequence-length", type=int, choices=range(2, 129), metavar="2..128")
     parser.add_argument("--init", type=Path)
+    parser.add_argument("--evaluate", action="store_true", help="Score --init against the test split without training.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
+    if args.evaluate and args.init is None:
+        parser.error("--evaluate requires --init")
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model = ROOT / "cognia/amy_language.cognia"
@@ -31,7 +34,8 @@ def main():
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
-    for split in ("train", "validation"):
+    evaluation_split = "test" if args.evaluate else "validation"
+    for split in ("train", evaluation_split):
         source = ROOT / f"training/data/curriculum-{split}.jsonl"
         rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
         corpus = "\n".join(row["text"] for row in rows if row["stage"] <= args.stage) + "\n"
@@ -41,15 +45,18 @@ def main():
         (run / f"{split}.txt").write_bytes(encoded)
 
     command = [str(trainer), "--model", str(model), "--network", "AmyLanguage",
-               "--corpus", "train.txt", "--validation", "validation.txt",
+               "--corpus", "train.txt", "--validation", f"{evaluation_split}.txt",
                "--output", "language.ctm", "--steps", str(args.steps),
                "--sequence-length", str(sequence_length), "--batch-size", "2", "--seed", str(args.seed)]
     if initial:
         command.extend(["--init", str(initial)])
-    manifest = {"stage": args.stage, "command": command, "sha256": {
+    if args.evaluate:
+        command.append("--dry-run")
+    manifest = {"stage": args.stage, "evaluation_split": evaluation_split,
+                "mode": "evaluate" if args.evaluate else "train", "command": command, "sha256": {
         "trainer": digest(trainer), "model": digest(model),
         "launcher": digest(Path(__file__)),
-        "train": digest(run / "train.txt"), "validation": digest(run / "validation.txt"),
+        "train": digest(run / "train.txt"), evaluation_split: digest(run / f"{evaluation_split}.txt"),
         "init": digest(initial) if initial else None,
     }}
     (run / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

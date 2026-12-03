@@ -36,6 +36,10 @@ přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovac�
 Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
 můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
+Checkpoint lze vyhodnotit na oddělené testovací sadě příkazem
+`python training/train_language.py --stage 2 --evaluate --init cesta.ctm`.
+Výsledná ztráta a perplexita jsou v `training.log` příslušného běhu.
+
 Vygenerovaný checkpoint můžete vyzkoušet doplněním textu:
 
 ```powershell
