@@ -107,6 +107,10 @@ scén této domény. Stejný korpus se zkrátil z 2 636 bajtových tokenů na
 1 264 tokenů BPE. Po 40 krocích od nuly zůstalo generování na validaci 0/4.
 Pro validaci tohoto checkpointu předejte soubor `position.ctok` pomocí
 `--position-tokenizer`. Ztráty různých tokenizérů nejsou přímo srovnatelné.
+Po dalších 100 krocích s tímto tokenizérem dosáhl model 0/24 na známých
+tréninkových scénách a 0/4 na validaci. Ve všech čtyřech validačních
+výstupech opakoval značky konce dialogu. Sonda nyní ukládá stav generátoru
+a volba `--split train` umožňuje ověřit, zda se model naučil známé příklady.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

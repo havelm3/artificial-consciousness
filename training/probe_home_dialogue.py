@@ -29,11 +29,11 @@ def main():
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
-    parser.add_argument("--split", choices=("validation", "test"), default="test")
+    parser.add_argument("--split", choices=("train", "validation", "test"), default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     args = parser.parse_args()
     if args.suite == "home" and args.split != "test":
-        parser.error("--split validation requires --suite position")
+        parser.error("--split train or validation requires --suite position")
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
     model = ROOT / "cognia" / ("amy_position_bpe.cognia" if args.position_tokenizer else "amy_language.cognia")
@@ -62,7 +62,7 @@ def main():
         else:
             matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
         rows.append({"lesson": theme, "prompt": question, "target": target,
-                     "completion": completion, "target_present": matched})
+                     "completion": completion, "target_present": matched, "runner_status": lines[-1]})
     run = ROOT / "snapshots/transformer" / f"home-dialogue-{uuid4().hex}"
     run.mkdir(parents=True)
     matches = sum(row["target_present"] for row in rows)
