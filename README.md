@@ -33,6 +33,8 @@ předchozí `language.ctm` přes `--init`. Pro nestandardní instalaci použijte
 `--bin-dir` s cestou ke složce obsahující Cognia CLI. Stupeň 0 obsahuje
 jen jednotlivá slova a má vlastní validační a testovací slova. Stupeň 1
 přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovacího postupu.
+Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
+můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
 Snapshot lze vytvořit tlačítkem ve webu nebo příkazem:
 
