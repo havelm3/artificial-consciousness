@@ -32,8 +32,11 @@
 
 ### M1 — senzorické kontrakty
 
-- nahradit jednoduchý RGB/RMS frontend opponentní barevnou varietou a
-  vícečasovým audio grafem;
+- [x] nahradit jednoduchý RGB frontend opponentními kanály R−G, B−Y,
+  luminancí a pohybem;
+- [x] rozdělit audio frontend na energii, onset a nízké/střední/vysoké pásmo;
+- [ ] nahradit tři široká audio pásma vícečasovým asynchronním grafem s
+  frekvenčně závislými okny a explicitní latencí;
 - přidat datasetové manifesty s licencí, hashem, split metodou a původem;
 - testovat stejný lokální vstup v rozdílném kontextu a center-only baseline.
 

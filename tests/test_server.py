@@ -44,6 +44,21 @@ class ServerTest(unittest.TestCase):
             state = json.load(response)
         self.assertLessEqual(state["chemistry"]["cortisol"], 1.0)
 
+    def test_vision_derives_opponent_channels(self) -> None:
+        request = urllib.request.Request(
+            self.base + "/api/sensor/vision",
+            data=json.dumps({"r": 0.9, "g": 0.2, "b": 0.1, "motion": 0.3}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request):
+            pass
+        with urllib.request.urlopen(self.base + "/api/state") as response:
+            vision = json.load(response)["sensors"]["vision"]
+        self.assertAlmostEqual(0.7, vision["red_green"])
+        self.assertAlmostEqual(-0.45, vision["blue_yellow"])
+        self.assertAlmostEqual(0.3416, vision["luminance"], places=4)
+
 
 if __name__ == "__main__":
     unittest.main()

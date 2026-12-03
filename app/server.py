@@ -24,7 +24,13 @@ class BrainState:
         self.started = time.monotonic()
         self.chemistry = {name: spec["baseline"] for name, spec in CONFIG["chemistry"].items()}
         self.centers = {name: 0.0 for name in ["thalamus", "vision", "auditory", "amygdala", "hippocampus", "prefrontal", "basal_ganglia", "speech", "motor"]}
-        self.sensors = {"vision": {"r": 0, "g": 0, "b": 0, "motion": 0}, "audio": {"rms": 0}}
+        self.sensors = {
+            "vision": {
+                "r": 0, "g": 0, "b": 0, "luminance": 0, "motion": 0,
+                "red_green": 0, "blue_yellow": 0,
+            },
+            "audio": {"rms": 0, "onset": 0, "low": 0, "mid": 0, "high": 0},
+        }
         self.events: deque[dict] = deque(maxlen=300)
         self.action = {"type": "STOP", "confidence": 1.0, "executed": False}
         self.last_tick = time.monotonic()
@@ -45,12 +51,16 @@ class BrainState:
             for name, spec in CONFIG["chemistry"].items():
                 value = self.chemistry[name]
                 self.chemistry[name] = self.clamp(value + (spec["baseline"] - value) * spec["decay"] * dt)
-            motion = float(self.sensors["vision"].get("motion", 0))
-            audio = float(self.sensors["audio"].get("rms", 0))
-            threat = self.clamp(max(0.0, motion - 0.58) * 1.6 + max(0.0, audio - 0.72) * 0.8)
-            self.centers["vision"] = motion
-            self.centers["auditory"] = audio
-            self.centers["thalamus"] = self.clamp((motion + audio) / 2)
+            vision = self.sensors["vision"]
+            hearing = self.sensors["audio"]
+            motion = float(vision.get("motion", 0))
+            audio = float(hearing.get("rms", 0))
+            onset = float(hearing.get("onset", 0))
+            chroma = min(1.0, (abs(float(vision.get("red_green", 0))) + abs(float(vision.get("blue_yellow", 0)))) / 2)
+            threat = self.clamp(max(0.0, motion - 0.58) * 1.6 + max(0.0, audio - 0.72) * 0.6 + max(0.0, onset - 0.62) * 0.7)
+            self.centers["vision"] = self.clamp(motion * 0.65 + chroma * 0.35)
+            self.centers["auditory"] = self.clamp(audio * 0.55 + onset * 0.45)
+            self.centers["thalamus"] = self.clamp((self.centers["vision"] + self.centers["auditory"]) / 2)
             self.centers["amygdala"] += (threat - self.centers["amygdala"]) * min(1, dt * 2)
             self.centers["prefrontal"] = self.clamp(0.25 + self.chemistry["acetylcholine"] * 0.5 - threat * 0.2)
             self.centers["hippocampus"] = self.clamp(0.15 + self.chemistry["acetylcholine"] * 0.35)
@@ -78,7 +88,14 @@ class BrainState:
         with self.lock:
             if kind not in self.sensors:
                 raise ValueError("Neznámý senzor")
-            self.sensors[kind].update({k: self.clamp(float(v)) for k, v in data.items() if isinstance(v, (int, float))})
+            values = {k: self.clamp(float(v)) for k, v in data.items() if isinstance(v, (int, float))}
+            self.sensors[kind].update(values)
+            if kind == "vision":
+                r, g, b = (self.sensors[kind][channel] for channel in ("r", "g", "b"))
+                yellow = (r + g) / 2
+                self.sensors[kind]["red_green"] = max(-1.0, min(1.0, r - g))
+                self.sensors[kind]["blue_yellow"] = max(-1.0, min(1.0, b - yellow))
+                self.sensors[kind]["luminance"] = self.clamp(0.2126 * r + 0.7152 * g + 0.0722 * b)
 
     def snapshot(self) -> Path:
         directory = ROOT / "snapshots" / "runtime"
