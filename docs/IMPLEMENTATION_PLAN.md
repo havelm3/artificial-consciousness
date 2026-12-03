@@ -140,6 +140,10 @@ má 33 tokenů. Po 160 krocích s oknem 32 byla ztráta 0,152, ale výstup
 začínal „stostole.“ místo „Na stole.“ Při okně 24 byla ztráta 0,275
 a generování rovněž nesplnilo přesnou kontrolu. Obě měření používají
 výhradně známou scénu.
+Stejná scéna s bajtovým tokenizérem má 56 tokenů. Po 160 krocích s oknem
+48 byla ztráta 0,253, při okně 55 byla 0,161. Ani jeden běh nedodal
+přesnou odpověď. Výsledek přetrvává i s bajtovým tokenizérem a oknem,
+které zahrnuje celý tréninkový příklad při predikci dalšího tokenu.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;
