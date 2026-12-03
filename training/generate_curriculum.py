@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from child_czech import lessons
+from home_czech import home_lessons
 import json
 import random
 from pathlib import Path
@@ -126,6 +127,10 @@ def main() -> None:
             {"stage": stage, "text": example, "skill": skill}
             for stage, skill, example in lessons(split)
         )
+        buckets[split].extend(
+            {"stage": stage, "text": example, "skill": skill, "lesson": theme}
+            for theme, stage, skill, example in home_lessons(split)
+        )
         buckets[split].sort(key=lambda row: row["stage"])
 
     seen: dict[str, str] = {}
@@ -150,7 +155,7 @@ def main() -> None:
         "generator": "generate_curriculum.py",
         "source": "Project-authored synthetic Czech examples",
         "license": None,
-        "split_method": "Seeded legacy rows plus explicit word, grammar, robotics and child-lesson splits",
+        "split_method": "Seeded legacy rows plus explicit word, grammar, robotics, child and home-lesson splits",
         "counts": {split: len(items) for split, items in buckets.items()},
         "sha256": hashes,
     }

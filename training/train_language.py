@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
+    parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak"))
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
@@ -48,7 +49,10 @@ def main():
     for split in ("train", evaluation_split):
         source = ROOT / f"training/data/curriculum-{split}.jsonl"
         rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
-        corpus = "\n".join(row["text"] for row in rows if row["stage"] <= args.stage) + "\n"
+        corpus = "\n".join(
+            row["text"] for row in rows
+            if row["stage"] <= args.stage and (args.lesson is None or row.get("lesson") == args.lesson)
+        ) + "\n"
         encoded = corpus.encode("utf-8")
         if len(encoded) <= sequence_length:
             parser.error(f"stage {args.stage}: {split} corpus must exceed the {sequence_length}-byte window")
@@ -64,7 +68,7 @@ def main():
     if evaluate_only:
         command.append("--dry-run")
     mode = "random-baseline" if args.random_baseline else "evaluate" if args.evaluate else "train"
-    manifest = {"stage": args.stage, "evaluation_split": evaluation_split,
+    manifest = {"stage": args.stage, "lesson": args.lesson, "evaluation_split": evaluation_split,
                 "mode": mode, "command": command, "sha256": {
         "trainer": digest(trainer), "model": digest(model),
         "launcher": digest(Path(__file__)),

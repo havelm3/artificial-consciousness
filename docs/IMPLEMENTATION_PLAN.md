@@ -93,6 +93,21 @@ Konečný checkpoint dosáhl testovací perplexity 16,456 na lekci 2,
 16,018 na kumulativní sadě lekce 3 a 16,553 na kumulativní sadě lekce 5
 (1 287 bajtových tokenů). Sonda rodové shody zůstala na 2/4.
 
+Navazující domácí kurikulum přidalo 128 příkladů ve čtyřech tématech.
+Z checkpointu lekce 5 proběhlo postupně 20 kroků pro kuchyň, koupelnu,
+pokoj a obývák s rychlostí 0,0005 a oknem 24 bajtových tokenů.
+Perplexita na stejných tematických testech před a po všech čtyřech lekcích:
+
+| Téma | Před | Po |
+|---|---:|---:|
+| Kuchyň | 19,78 | 17,81 |
+| Koupelna | 23,62 | 20,33 |
+| Pokoj | 21,17 | 17,93 |
+| Obývák | 16,22 | 14,95 |
+
+Každý nový tematický test obsahuje osm příkladů. Výsledek hodnotí
+predikci textu. Samostatné odpovídání na otázky zatím nebylo změřeno.
+
 První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
 `train_language.py --stage 2 --steps 32 --seed <seed>`, následovaný

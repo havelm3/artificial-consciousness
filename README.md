@@ -38,6 +38,12 @@ přidává dvouslovná spojení. Mini-kurikulum slouží k ověření trénovac�
 předmětu přechází od slova „hruška“ k popisu „zelená hruška“, větě „Vidím
 zelenou hrušku.“ a otázce s odpovědí „Co vidíš? Vidím hrušku.“ Nové
 validační a testovací lekce používají vlastní seznamy předmětů.
+
+Domácí lekce pokrývají kuchyni, koupelnu, pokoj a obývák. Každá obsahuje
+slova, krátké popisy, běžné činnosti a otázky s odpověďmi. Jedno téma
+vyberete například příkazem
+`python training/train_language.py --lesson kuchyne --stage 5 --sequence-length 24 --steps 20`.
+Pro navázání na existující model přidejte `--init cesta.ctm`.
 Trénovací okno se prodlužuje s obtížností lekce. Pro vlastní experiment ho
 můžete určit pomocí `--sequence-length` v bajtových tokenech.
 
