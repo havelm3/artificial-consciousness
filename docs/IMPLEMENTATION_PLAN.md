@@ -88,6 +88,10 @@ bránu nesplňuje.
 
 Po přidání 12 jednotlivě psaných scén proběhlo 32 kroků s tréninkem
 úseků odpovědí. Na čtyřech validačních scénách zůstala přesnost 0/4.
+Sonda `probe_position_choices.py cesta.ctm` na stejné validaci porovnává
+ztrátu očekávané odpovědi, „Nevím“ a konkurenční polohy, pokud je dostupná.
+Checkpoint dal správnou odpověď na první místo v 1/4 scén. Sonda měří
+výběr z nabídky. Pro postup platí samostatné generování podle brány výše.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

@@ -1,0 +1,71 @@
+"""Diagnose whether a frozen checkpoint prefers the location stated in a scene."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from uuid import uuid4
+
+from home_position import POSITION_CASES, position_chat_prompt, position_prompt
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
+    args = parser.parse_args()
+    checkpoint = args.checkpoint.resolve(strict=True)
+    runner = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
+    model = ROOT / "cognia/amy_language.cognia"
+    run = ROOT / "snapshots/transformer" / f"position-choices-{uuid4().hex}"
+    run.mkdir(parents=True)
+
+    def score(index, text):
+        data = text.encode("utf-8")
+        corpus = run / f"{index}.txt"
+        corpus.write_bytes(data)
+        command = [
+            str(runner), "--model", str(model), "--network", "AmyLanguage",
+            "--init", str(checkpoint), "--corpus", str(corpus), "--validation", str(corpus),
+            "--output", "unused.ctm", "--sequence-length", str(len(data) - 1),
+            "--eval-windows", "1", "--assistant-only", "--dry-run",
+        ]
+        result = subprocess.run(command, cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8")
+        (run / f"{index}.log").write_text(result.stdout, encoding="utf-8")
+        result.check_returncode()
+        loss = re.search(r"\bval_loss_after=([\d.eE+-]+)", result.stdout)
+        if loss is None or not re.search(r"\bsteps=0\b", result.stdout):
+            raise RuntimeError(f"No frozen answer score. See {index}.log.")
+        return float(loss.group(1))
+
+    cases = POSITION_CASES["validation"]
+    rows = []
+    for index, (scene, question, expected) in enumerate(cases):
+        choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
+        prompt = position_chat_prompt(position_prompt(scene, question))
+        losses = {
+            answer: score(f"{index}-{choice}", prompt + f"{answer}\n<|eot|>\n<|end|>\n")
+            for choice, answer in enumerate(choices)
+        }
+        best = min(losses.values())
+        winners = [answer for answer, loss in losses.items() if loss == best]
+        predicted = winners[0] if len(winners) == 1 else None
+        rows.append({"scene": scene, "question": question, "expected": expected,
+                     "predicted": predicted, "answer_losses": losses})
+    correct = sum(row["expected"] == row["predicted"] for row in rows)
+    report = {"schema": "amy-position-choice-probe-v1", "split": "validation",
+              "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+              "correct": correct, "cases": rows}
+    path = run / "report.json"
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Expected answer ranked first: {correct}/{len(rows)}")
+    print(path)
+
+
+if __name__ == "__main__":
+    main()
