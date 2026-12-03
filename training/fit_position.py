@@ -1,4 +1,4 @@
-"""Fit and evaluate a nearest-centroid baseline for native DPSH spatial features."""
+"""Fit and evaluate a nearest-centroid baseline for Amy position representations."""
 import argparse
 import hashlib
 import json
@@ -16,10 +16,11 @@ def main():
     args = parser.parse_args()
     manifest_data = (args.dataset / "position-manifest.json").read_bytes()
     manifest = json.loads(manifest_data)
-    width = 32
+    representation = manifest.get("representation", "dpsh-tiles")
+    width = {"dpsh-tiles": 32, "transformer-logits": 258}.get(representation)
     labels = range(4)
-    if manifest.get("schema") != "amy-spatial-position-v1" or manifest.get("feature_width") != width:
-        parser.error("Expected the 32-value Amy position dataset.")
+    if width is None or manifest.get("schema") != "amy-spatial-position-v1" or manifest.get("feature_width") != width:
+        parser.error("Expected an Amy position dataset with a known representation.")
 
     splits = {}
     seen = set()
@@ -60,7 +61,7 @@ def main():
 
     run = ROOT / "snapshots/adapter" / f"position-{uuid4().hex}"
     run.mkdir(parents=True)
-    report = {"schema": "amy-position-centroids-v1", "feature_width": width,
+    report = {"schema": "amy-position-centroids-v1", "representation": representation, "feature_width": width,
               "dataset_sha256": hashlib.sha256(manifest_data).hexdigest(),
               "centroids": centroids, "metrics": metrics}
     path = run / "report.json"

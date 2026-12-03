@@ -43,8 +43,8 @@ def main():
                         help="Dot intensity on the exported test split.")
     args = parser.parse_args()
     native_transformer = args.reference_transformer or args.percept_checkpoint is not None
-    if args.export_position_data and (args.snapshot or native_transformer or args.czech_checkpoint):
-        parser.error("--export-position-data uses its own synthetic stimuli and DPSH readout.")
+    if args.export_position_data and (args.snapshot or args.reference_transformer or args.czech_checkpoint):
+        parser.error("--export-position-data uses synthetic stimuli, optionally with --percept-checkpoint.")
     if not 0 < args.test_intensity <= 1 or (args.test_intensity != 1 and not args.export_position_data):
         parser.error("--test-intensity must be in (0, 1] and requires --export-position-data.")
     if args.czech_checkpoint:
@@ -180,6 +180,8 @@ def main():
             subprocess.run(command, cwd=run, check=True, stdout=log, stderr=subprocess.STDOUT)
 
     if args.export_position_data:
+        feature_engine = "transformed" if args.percept_checkpoint else "features"
+        representation = "transformer-logits" if args.percept_checkpoint else "dpsh-tiles"
         rows = {"train": [], "validation": [], "test": []}
         offsets = (("train", 1, 1), ("train", 2, 2), ("validation", 2, 1), ("test", 1, 2))
         for quadrant, label in enumerate(QUADRANTS_CS):
@@ -194,7 +196,7 @@ def main():
                 sampled = replay(name, plane)
                 rows[split].append({
                     "id": name, "position": position, "quadrant": quadrant,
-                    "text": f"Červený bod je {label}.", "features": sampled["features"],
+                    "text": f"Červený bod je {label}.", "features": sampled[feature_engine],
                     "intensity": intensity,
                 })
         hashes = {}
@@ -206,7 +208,8 @@ def main():
             hashes[split] = hashlib.sha256(path.read_bytes()).hexdigest()
         write("position-manifest.json", {
             "schema": "amy-spatial-position-v1", "source": "synthetic-red-dot",
-            "feature_width": 32, "sample_time_ns": SAMPLE_TIME, "seed": 42,
+            "feature_width": 258 if args.percept_checkpoint else 32,
+            "representation": representation, "sample_time_ns": SAMPLE_TIME, "seed": 42,
             "test_intensity": args.test_intensity,
             "artifact_manifest_sha256": hashlib.sha256((run / "artifacts.json").read_bytes()).hexdigest(),
             "counts": {split: len(records) for split, records in rows.items()}, "sha256": hashes,

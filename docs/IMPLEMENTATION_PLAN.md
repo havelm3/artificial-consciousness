@@ -118,6 +118,11 @@ příznaků. Naučená vazba na jazyk zůstává samostatný krok.
 Kontrola `--export-position-data --test-intensity 0.6` zeslabí bod pouze
 v testu. Při intenzitě 0,6 klasifikátor stále správně určil čtyři ze čtyř
 testovacích poloh. Tréninkové a validační body měly intenzitu 1.
+Kombinace `--export-position-data --percept-checkpoint cesta.ctm` místo
+příznaků DPSH exportuje 258 skóre tokenů z nativního českého Transformeru.
+Stejný centroidový klasifikátor ze skóre správně dekódoval všechny čtyři
+validační i čtyři testovací kvadranty při kontrolní intenzitě 0,6 v testu.
+Tento výsledek měří, zda se informace o poloze dá vyčíst ze skóre.
 
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
