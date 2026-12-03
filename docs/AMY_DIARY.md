@@ -54,6 +54,12 @@ ale tvrdila i tam, kde ji nešlo určit, a obě dříve zvládnuté obměny znov
 minula. Předchozí checkpoint proto zůstává pro srovnání. V dalším běhu
 budeme sledovat zvlášť správnou polohu i „Nevím“.
 
+Další pokus použil 19 scén s hrnkem, z nichž sedm vyžadovalo „Nevím“.
+Scény záměrně zmiňovaly dřez i tam, kde z popisu nešlo hrnek najít.
+Po 64 krocích Amy na oddělené neúplné scéně znovu uvedla dřez a nedala
+žádnou přesnou odpověď v trojici validačních scén. Předchozí výchozí
+checkpoint zůstává v porovnání nejlepším na obou dosavadních parafrázích.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
