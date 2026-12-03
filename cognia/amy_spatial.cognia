@@ -23,11 +23,19 @@ module Quadrants {
     neurons { cells: FieldCell[4]; }
 }
 
+module Tiles {
+    neurons { cells: FieldCell[16]; }
+}
+
 network AmySpatial {
     use module Grid as Retina;
     use module Grid as Field;
     use module Quadrants as Summary;
+    use module Tiles as InputTiles;
+    use module Tiles as RecurrentTiles;
     connect Retina.cells -> Field.cells { pattern: one_to_one; weight: 0.2; synapse: Feed; }
     connect Field.cells -> Field.cells { pattern: local; weight: 0.03; synapse: Neighbor; }
     connect Field.cells -> Summary.cells { pattern: spatial_pool; weight: 0.025; synapse: Feed; }
+    connect Retina.cells -> InputTiles.cells { pattern: spatial_pool; weight: 0.025; synapse: Feed; }
+    connect Field.cells -> RecurrentTiles.cells { pattern: spatial_pool; weight: 0.025; synapse: Feed; }
 }

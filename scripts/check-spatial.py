@@ -11,7 +11,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_TIME = 10_000_000
 HORIZON = 20_000_000
-GRAPH_HASH = 5641622804036864733
+GRAPH_HASH = 15011981281948376587
 HYBRID_GRAPH_HASH = 10097700708095869229
 PLANES = (
     ("red", 0, 1),
@@ -64,14 +64,19 @@ def main():
         return {"path": name, "role": role, "sha256": hashlib.sha256(content).hexdigest()}
 
     (run / "vision.cognia").write_bytes((ROOT / "cognia/amy_spatial.cognia").read_bytes())
+    outputs = {
+        "field": {"population": "Field.cells", "readout": "membrane"},
+        "quadrants": {"population": "Summary.cells", "readout": "membrane"},
+    }
+    if not args.reference_transformer:
+        outputs["features"] = {
+            "population": ["InputTiles.cells", "RecurrentTiles.cells"], "readout": "membrane",
+        }
     write("vision.json", {
         "schema": "cognia-dpsh-engine-v1", "network": "AmySpatial",
         "backend": "cpu", "seed": 42, "horizon_ns": HORIZON,
         "inputs": {"pixels": {"population": "Retina.cells", "delay_ns": 1, "gain": 1.0}},
-        "outputs": {
-            "field": {"population": "Field.cells", "readout": "membrane"},
-            "quadrants": {"population": "Summary.cells", "readout": "membrane"},
-        },
+        "outputs": outputs,
     })
     for mode in ("source", "sink"):
         write(f"{mode}.json", {"schema": "cognia-artifact-io-engine-v1", "mode": mode})
@@ -105,6 +110,9 @@ def main():
             {"id": "transformed", "config_hash": "spatial-transform-result-v1",
              "components": [component("sink.json", "configuration")]},
         ])
+    else:
+        engines.append({"id": "features", "config_hash": "spatial-features-v1",
+                        "components": [component("sink.json", "configuration")]})
     write("artifacts.json", {"schema": "cognia-system-artifacts-v2", "system": system_name,
                             "system_graph_hash": graph_hash, "engines": engines})
 
@@ -119,6 +127,10 @@ def main():
         sampled = {row["engine"]: row["values"] for row in records if row["time"] == SAMPLE_TIME}
         if len(sampled.get("sink", [])) != 64 or len(sampled.get("summary", [])) != 4:
             raise RuntimeError(f"{name}: expected 64 field values and four quadrant values.")
+        if not args.reference_transformer:
+            features = sampled.get("features", [])
+            if len(features) != 32 or not all(math.isfinite(value) for value in features):
+                raise RuntimeError(f"{name}: expected 32 finite spatial features.")
         if args.reference_transformer:
             scores = sampled.get("transformed", [])
             if len(scores) != 258 or not all(math.isfinite(score) for score in scores):

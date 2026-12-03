@@ -94,6 +94,13 @@ nula správných preferencí ze tří.
 
 ### M4 — hybridní vazba
 
+Prostorový přehrávač má také typovaný výstup o 32 hodnotách. Prvních
+16 je prostorová agregace vstupní populace a dalších 16 agregace rekurentního
+pole. Rozměr odpovídá českému Transformeru. Přidání embeddingového vstupu
+do jeho deklarace mění hash specifikace a stávající textový checkpoint se
+s upravenou deklarací nenačte. Pro nativní vazbu je třeba připravit
+kompatibilní checkpoint a naučit projekci.
+
 `python scripts/check-spatial.py --reference-transformer` propojí Amy DPSH
 a referenční Transformer z instalovaného příkladu 44. Runner přenáší čtyři
 kvadranty přes typovaný port a kontrola ověří 258 skóre tokenů na výstupu.

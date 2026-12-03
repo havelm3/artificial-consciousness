@@ -9,6 +9,7 @@ system AmySpatialReplay {
         input pixels schema "Signal/1" shape [64] dtype float32 clock dpsh;
         output field schema "Signal/1" shape [64] dtype float32 clock dpsh;
         output quadrants schema "Signal/1" shape [4] dtype float32 clock dpsh;
+        output features schema "Signal/1" shape [32] dtype float32 clock dpsh;
     }
 
     engine sink using sync config "spatial-sink-v1" {
@@ -19,9 +20,14 @@ system AmySpatialReplay {
         input in schema "Signal/1" shape [4] dtype float32 clock dpsh;
     }
 
+    engine features using sync config "spatial-features-v1" {
+        input in schema "Signal/1" shape [32] dtype float32 clock dpsh;
+    }
+
     connect sensory source.out -> vision.pixels delay 0 ns queue 4 overflow block;
     connect readout vision.field -> sink.in delay 0 ns queue 4 overflow block;
     connect pooled vision.quadrants -> summary.in delay 0 ns queue 4 overflow block;
+    connect projected vision.features -> features.in delay 0 ns queue 4 overflow block;
     scheduling deterministic;
     failure stop_system;
 }
