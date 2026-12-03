@@ -66,7 +66,13 @@ Experiment běží samostatně. Hlavní síť center používá souhrnné kanál
 - měřit held-out cross-entropy, přesnost další jednotky a gramatické sondy;
 - nikdy nepřimíchat validační/testovací věty do tréninku.
 
-První srovnání na oddělené testovací sadě lekce 2 používá 32 tréninkových
+Po rozšíření kurikula na 332 příkladů proběhl navazující trénink prvních tří
+lekcí s 20 kroky na lekci a seedem 42. Na odděleném testu lekce 2
+(556 bajtových tokenů) klesla perplexita z 258,958 na 254,172.
+V sondě rodové shody checkpoint preferoval správnou větu v jedné ze tří
+dvojic, stejně jako v prvním pokusu.
+
+První srovnání na původní, menší testovací sadě lekce 2 používá 32 tréninkových
 kroků na CPU a okno 32 bajtových tokenů. Pro každou hodnotu seedu běží
 `train_language.py --stage 2 --steps 32 --seed <seed>`, následovaný
 `--random-baseline` a `--evaluate --init <checkpoint>` se stejnou lekcí a seedem.
