@@ -98,6 +98,10 @@ odpovědi při otázce bez popisu scény. Po této korekci zůstalo skóre 1/4.
 Dalších 64 kroků se stejnými 24 tréninkovými scénami, oknem 112 a rychlostí
 0,002 snížilo validační ztrátu odpovědí z 4,946 na 3,143. Na validaci
 zůstalo samostatné generování na 0/4 a výběr z nabídky na 1/4.
+Volba `--position-phase stated` umožňuje průpravu na scénách s uvedenou
+polohou při zachování celé validace včetně „Nevím“. Po 32 dalších krocích
+při rychlosti 0,001 zůstaly výsledky 0/4 a 1/4. Pro plný trénink domény
+se používá výchozí režim `all`.
 
 - vybrat velikost podle dostupné VRAM;
 - natrénovat tokenizer pouze na train splitu;

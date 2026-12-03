@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--stage", type=int, choices=range(6), default=0)
     parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak", "poloha-doma"))
     parser.add_argument("--assistant-only", action="store_true", help="Train only on answer spans for poloha-doma.")
+    parser.add_argument("--position-phase", choices=("all", "stated"), default="all",
+                        help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
@@ -30,6 +32,8 @@ def main():
     args = parser.parse_args()
     if args.assistant_only and (args.lesson != "poloha-doma" or args.stage != 5):
         parser.error("--assistant-only requires --lesson poloha-doma --stage 5")
+    if args.position_phase != "all" and (not args.assistant_only or args.evaluate or args.random_baseline):
+        parser.error("--position-phase stated requires answer-only training.")
     if args.steps < 1:
         parser.error("--steps must be positive")
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
@@ -62,6 +66,7 @@ def main():
             corpus = "".join(
                 position_chat_prompt(position_prompt(scene, question)) + f"{answer}\n<|eot|>\n<|end|>\n"
                 for scene, question, answer in POSITION_CASES[split]
+                if split != "train" or args.position_phase == "all" or answer != "Nevím."
             )
         encoded = corpus.encode("utf-8")
         if len(encoded) <= sequence_length:
@@ -80,7 +85,8 @@ def main():
     if evaluate_only:
         command.append("--dry-run")
     mode = "random-baseline" if args.random_baseline else "evaluate" if args.evaluate else "train"
-    manifest = {"stage": args.stage, "lesson": args.lesson, "evaluation_split": evaluation_split,
+    manifest = {"stage": args.stage, "lesson": args.lesson, "position_phase": args.position_phase,
+                "evaluation_split": evaluation_split,
                 "mode": mode, "command": command, "sha256": {
         "trainer": digest(trainer), "model": digest(model),
         "launcher": digest(Path(__file__)),
