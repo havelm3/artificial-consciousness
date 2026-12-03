@@ -14,6 +14,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 from uuid import uuid4
 
+if __package__:
+    from .robotics import evaluate
+else:
+    from robotics import evaluate
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 CONFIG = json.loads((ROOT / "config" / "app.json").read_text(encoding="utf-8"))
@@ -177,9 +182,31 @@ class Handler(SimpleHTTPRequestHandler):
                 action = str(data.get("type", "STOP")).upper()
                 if action not in {"STOP", "MOVE", "TURN", "LOOK", "SPEAK"}:
                     raise ValueError("Neplatná akce")
+                scenario = data.get("simulation", {})
+                if not isinstance(scenario, dict):
+                    raise ValueError("Simulace musí být objekt.")
+                for key in ("human_risk", "inaction_risk", "robot_risk", "human_command"):
+                    if key in scenario and type(scenario[key]) is not bool:
+                        raise ValueError(f"{key} musí být true nebo false.")
+                decision = evaluate(
+                    action, human_risk=scenario.get("human_risk"),
+                    inaction_risk=scenario.get("inaction_risk"),
+                    human_command=scenario.get("human_command", False),
+                    robot_risk=scenario.get("robot_risk"),
+                )
                 with STATE.lock:
-                    STATE.action = {"type": action, "confidence": float(data.get("confidence", 0.5)), "executed": False}
-                    STATE.log("ACTION", f"Navrženo {action}; hardware zůstal odpojen.")
+                    STATE.action = {
+                        "type": decision.action, "confidence": 0.0, "executed": False,
+                        "requested": action, "law": decision.law, "reason": decision.reason,
+                        "warn": decision.warn, "simulation": True,
+                    }
+                    label = f"Zákon {decision.law}. " if decision.law else ""
+                    STATE.log("ACTION", f"Simulace {action} → {decision.action}. {label}{decision.reason}",
+                              requested=action, decision=decision.action, law=decision.law,
+                              warn=decision.warn, scenario=scenario)
+                    result = STATE.action.copy()
+                self.json_response({"ok": True, "action": result})
+                return
             elif path == "/api/snapshot":
                 result = STATE.snapshot()
                 self.json_response({"ok": True, "path": str(result.relative_to(ROOT))})
