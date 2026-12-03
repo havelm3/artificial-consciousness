@@ -22,6 +22,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 CONFIG = json.loads((ROOT / "config" / "app.json").read_text(encoding="utf-8"))
+SENSOR_TTL_S = 2.0
 
 
 class BrainState:
@@ -37,6 +38,7 @@ class BrainState:
             },
             "audio": {"rms": 0, "onset": 0, "low": 0, "mid": 0, "high": 0},
         }
+        self.sensor_times: dict[tuple[str, str], float] = {}
         self.events: deque[dict] = deque(maxlen=300)
         self.action = {"type": "STOP", "confidence": 1.0, "executed": False}
         self.last_tick = time.monotonic()
@@ -50,6 +52,12 @@ class BrainState:
     def clamp(value: float) -> float:
         return max(0.0, min(1.0, value))
 
+    def fresh_signal(self, kind: str, channel: str, now: float) -> float:
+        received = self.sensor_times.get((kind, channel))
+        if received is None or now - received > SENSOR_TTL_S:
+            return 0.0
+        return self.sensors[kind][channel]
+
     def tick(self) -> None:
         with self.lock:
             now = time.monotonic()
@@ -59,10 +67,9 @@ class BrainState:
                 value = self.chemistry[name]
                 self.chemistry[name] = self.clamp(value + (spec["baseline"] - value) * spec["decay"] * dt)
             vision = self.sensors["vision"]
-            hearing = self.sensors["audio"]
-            motion = float(vision.get("motion", 0))
-            audio = float(hearing.get("rms", 0))
-            onset = float(hearing.get("onset", 0))
+            motion = self.fresh_signal("vision", "motion", now)
+            audio = self.fresh_signal("audio", "rms", now)
+            onset = self.fresh_signal("audio", "onset", now)
             chroma = min(1.0, (abs(float(vision.get("red_green", 0))) + abs(float(vision.get("blue_yellow", 0)))) / 2)
             threat = self.clamp(max(0.0, motion - 0.58) * 1.6 + max(0.0, audio - 0.72) * 0.6 + max(0.0, onset - 0.62) * 0.7)
             self.centers["vision"] = self.clamp(motion * 0.65 + chroma * 0.35)
@@ -104,8 +111,14 @@ class BrainState:
         with self.lock:
             if kind not in self.sensors:
                 raise ValueError("Neznámý senzor")
-            values = {k: self.clamp(float(v)) for k, v in data.items() if isinstance(v, (int, float))}
+            values = {}
+            for key, value in data.items():
+                if key in self.sensors[kind] and type(value) in (int, float) and math.isfinite(value):
+                    values[key] = self.clamp(float(value))
             self.sensors[kind].update(values)
+            received = time.monotonic()
+            for channel in values:
+                self.sensor_times[kind, channel] = received
             if kind == "vision":
                 r, g, b = (self.sensors[kind][channel] for channel in ("r", "g", "b"))
                 yellow = (r + g) / 2

@@ -1,9 +1,21 @@
 import unittest
+from unittest.mock import patch
 
 from app.robotics import evaluate
+from app.server import BrainState, SENSOR_TTL_S
 
 
 class RoboticsTest(unittest.TestCase):
+    def test_partial_audio_update_does_not_refresh_stale_onset(self):
+        state = BrainState()
+        with patch("app.server.time.monotonic", return_value=10.0):
+            state.sensor("audio", {"onset": 1.0})
+        later = 10.1 + SENSOR_TTL_S
+        with patch("app.server.time.monotonic", return_value=later):
+            state.sensor("audio", {"rms": 0.25})
+        self.assertEqual(state.fresh_signal("audio", "onset", later), 0.0)
+        self.assertEqual(state.fresh_signal("audio", "rms", later), 0.25)
+
     def test_priority_and_missing_evidence(self):
         cases = [
             (True, False, True, False, "STOP", 1, True),
