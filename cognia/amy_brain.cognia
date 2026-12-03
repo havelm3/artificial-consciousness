@@ -30,8 +30,8 @@ synapse Fast { delay: 1 ms; min_delay: 1 ms; polarity: excitatory; }
 synapse Slow { delay: 12 ms; min_delay: 1 ms; polarity: excitatory; }
 synapse Inhibitory { delay: 1 ms; min_delay: 1 ms; polarity: inhibitory; }
 
-modality colour_red_green { delay: 1 ms; gain: 4.0; target: Brain.visual_colour; }
-modality colour_blue_yellow { delay: 1 ms; gain: 4.0; target: Brain.visual_colour; }
+modality colour_red_green { delay: 1 ms; gain: 4.0; target: Brain.visual_red_green; }
+modality colour_blue_yellow { delay: 1 ms; gain: 4.0; target: Brain.visual_blue_yellow; }
 modality luminance_motion { delay: 1 ms; gain: 4.0; target: Brain.visual_motion; }
 modality audio_onset { delay: 1 ms; gain: 3.0; target: Brain.auditory; }
 modality audio_low { delay: 2 ms; gain: 3.0; target: Brain.auditory_low; }
@@ -48,7 +48,8 @@ recorder center_state {
 module AmyBrain {
     neurons {
         thalamus: CenterCell[12];
-        visual_colour: CenterCell[24];
+        visual_red_green: CenterCell[12];
+        visual_blue_yellow: CenterCell[12];
         visual_motion: CenterCell[16];
         auditory: CenterCell[24];
         auditory_low: CenterCell[8];
@@ -64,7 +65,8 @@ module AmyBrain {
         motor: CenterCell[8];
     }
 
-    connect visual_colour -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
+    connect visual_red_green -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
+    connect visual_blue_yellow -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
     connect visual_motion -> thalamus { pattern: full; weight: 0.04; synapse: Fast; }
     connect auditory -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }
     connect auditory_low -> thalamus { pattern: full; weight: 0.03; synapse: Fast; }

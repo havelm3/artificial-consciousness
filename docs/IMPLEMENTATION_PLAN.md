@@ -66,6 +66,7 @@ po přijetí vstupu a znovu po 10 ms simulačního času. Manifest a trasu
 ukládá do `snapshots/dpsh`. Tento krok ověřuje běh DPSH a šířky portů.
 Volba `--snapshot cesta.json` přehraje uložený webový snímek senzorů.
 Sedm kanálů přenáší R−G, B−Y, pohyb, nástup zvuku a tři frekvenční pásma.
+Obě osy barvy vstupují do samostatných populací po 12 neuronech.
 Každé pásmo vstupuje do vlastní populace DPSH. Kanály se zatím přehrávají
 ze společného snímku.
 Výstup `audio_result` ukládá počty výbojů po osmi neuronech pro každé
