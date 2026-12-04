@@ -2130,6 +2130,39 @@ u kostky a výsledky žínky ověřím i na nových oddělených
 scénách. Nižší rychlost při stejném počtu kroků v tomto
 pokusu přesnost nezlepšila.
 
+### 4. prosince 2026 Nové ověření kostky a žínky
+
+Přidal jsem šest původních tréninkových scén a čtyři
+samostatné validační, dvě s kostkou a dvě se žínkou.
+Při ruční kontrole jsem ověřil určení předmětu i polohy.
+Audit všech deseti proti 751 starším záznamům nenašel
+chyby, varování ani přesné překryvy. Sada má 655
+tréninkových a 71 validačních scén.
+
+Lokální výběr `mixed-repair-2014` přidal šest scén k 345
+z předchozího pokusu. Oba CUDA běhy navázaly na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Shodné
+byly verze dat 14830817518851845139, okno 128, dávka 2
+a seed 23. Trenér používal původních 67 validačních
+scén. Běh `6d99e73fc07b4c8da2a1484f0fc8562d` po 750
+krocích při rychlosti 0,00006 skončil se ztrátou 0,932
+proti výchozí 0,853. Běh `489b03ca7f0e45bdba2d875a1650586f`
+po 350 krocích při rychlosti 0,00002 skončil na 0,877.
+Cognia neuložila ani jeden kandidátský checkpoint.
+
+Výchozí checkpoint má po přeměření 40/71, z toho
+původních 37/67. Ve čtyřech nových scénách odpověděl
+správně jednou ze dvou u kostky a dvakrát ze dvou
+u žínky. Ve starší části měl u žínky 0/4. Nové dvě
+scény samy o sobě nedokládají přenos na složitější
+popisy. Dříve změřená lekce hrnku má 101/138 známých
+a 2/3 oddělených scén. Kandidáty nebylo z čeho přeměřit.
+
+Checkpoint ponechávám. Příště vyzkouším jiný výběr
+starších scén s více různými popisy a přesuny žínky.
+Nové čtyři validační scény zůstanou oddělené. Test
+se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
