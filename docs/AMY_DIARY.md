@@ -1284,6 +1284,41 @@ Další příklady mají připomenout kostku na stole vedle přesunů
 pod nábytek a rozšířit sadu běžných situací s pouzdrem. Test
 se nepoužil.
 
+### 4. prosince 2026 Připomenutí kostky na stole a brýlí v pouzdře
+
+Zkoušel jsem, zda doplnění scén s kostkou na stole umožní
+zachovat tuto odpověď vedle nové polohy pod židlí nebo stolem.
+Přidal jsem 12 původních scén, po čtyřech s kostkou a brýlemi
+a po dvou s ručníkem a hrnkem. Audit nenašel chyby, varování
+ani překryv. Všechny slovní tvary jsou z dosavadního slovníku.
+Celá sada má 415 tréninkových scén.
+
+Lokální výběr `mixed-retention-1814` rozšířil 116 předchozích scén
+o všech 12 nových. Obsahuje 40 scén s hrnkem, 36 s ručníkem,
+31 s brýlemi a 21 s kostkou. Oba CUDA běhy vycházejí z checkpointu
+`mixed-case-cube-1804/export-0.00019/language.ctm`. Použily
+600 kroků, okno 128, dávku 2 a rychlost 0,00015. Lišily se seedem.
+
+Verze dat je 14562235213242808272. Výchozí ztráta 0,493 stoupla
+na 0,559 při seedu 23 v běhu `f539f88bc9334bf2b815c8d64d5b652e`
+a na 0,530 při seedu 41 v běhu `def96a1092a8455c9d0f0515dfc2b142`.
+Trenér kandidáty při prvním pokusu neuložil. Proto jsem zopakoval
+trénink s vyhodnocením na tréninkovém textu pouze kvůli exportu.
+Přesné odpovědi jsem změřil na původní oddělené validaci.
+
+Výchozí checkpoint měl 73/106 na známých scénách, 2/3 na oddělené
+validaci hrnku a 15/34 v široké validaci. Seed 23 měl 72/106,
+1/3 a 14/34. Seed 41 měl 69/106, 1/3 a 13/34. V široké validaci
+měl seed 23 hrnek 3/12, ručník 7/12, kostku 3/7 a brýle 1/3.
+Seed 41 měl 4/12, 6/12, 2/7 a 1/3. Výchozí skóre po tématech bylo
+6/12, 6/12, 2/7 a 1/3. Seed 23 určil kostku pod stolem a udržel
+obě správné odpovědi „Na stole“, ale ztratil část výkonu u hrnku.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-case-cube-1804/export-0.00019/language.ctm`.
+Při dalším rozšiřování přidáme blízké situace s klíči a zachováme
+procvičování hrnku, ručníku, kostky a brýlí. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
