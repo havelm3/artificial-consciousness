@@ -6,6 +6,12 @@ odpověď v jinak popsané scéně. V pracovní doméně „Kde je…?“ má st
 otázka vést ke dvěma různým odpovědím podle pozorování. Když údaj chybí,
 má Amy říct „Nevím.“
 
+Deník zároveň dokumentuje vznik českého datasetu pro budoucí zveřejnění
+na Hugging Face. Jsme na začátku. Zaznamenáváme, jak se odpovědi Amy
+mění od nekonzistentních reakcí k odpovědím opřeným o pozorování a zda
+se dovednost přenáší na nové situace. Tato etapa má vytvořit základ pro
+pozdější trénink souvislého uvažování na složitějších úlohách.
+
 ## 3. prosince 2026 První funkční části
 
 Webový prototyp zpřístupnil kameru, zvuk, virtuální chemii a stav center.

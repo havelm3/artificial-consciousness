@@ -36,6 +36,24 @@ checkpointu. Pro srovnání použij stejný tokenizer, formát a validační son
    srovnání obou modelů. Testové scény ponech mimo trénink a použij je
    k ověření podmínky pro postup podle implementačního plánu.
 
-Do deníku zapiš chybu, zvolenou změnu, skóre po jednotlivých sadách a
-checkpoint pro pokračování. Uveď i případnou regresi na dříve zvládnutých
-scénách.
+## Trenérský deník a dataset pro Hugging Face
+
+Průběžně aktualizuj `docs/AMY_DIARY.md` při změně dat, strategie nebo
+měření a po každém pokusu, který ovlivní další postup. Zapiš očekávání,
+chybu, změnu, počty scén a přesné skóre po jednotlivých sadách. Připoj
+verzi dat, identifikátor checkpointu a rozhodnutí pro další běh. Zachyť
+i neúspěšné pokusy a zhoršení na dříve zvládnutých scénách. Rutinní
+opakování se stejným výsledkem ponech v technickém logu.
+
+Druhým cílem tréninku je připravovat český dataset pro budoucí zveřejnění
+na Hugging Face. Při rozšiřování piš pestré původní scény v aktuální
+doméně. Zachovej původ příkladů, dohledatelné verze dat, jasné podmínky
+pro licenci a oddělené sady pro trénink, validaci a test. Pro budoucí
+kartu datasetu zaznamenej, co každá fáze učí, jak se měří výsledky a
+kde Amy zatím selhává.
+
+Jsme v počáteční fázi. Dokumentuj přechod od nekonzistentních odpovědí
+k odpovědím opřeným o pozorování i v nových scénách. Tento přenos je
+první ověřitelný krok k souvislému uvažování a základ pro pozdější
+trénink složitějších schopností. Pokrok dokládej výsledky na oddělených
+scénách a uváděj rozsah toho, co daná zkouška měří.
