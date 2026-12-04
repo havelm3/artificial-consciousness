@@ -640,6 +640,23 @@ Výchozí i nový kandidát dosáhli 12/40 na tréninkových scénách,
 Všech 11 správných odpovědí v širší validaci je „Nevím“.
 Referenční checkpoint 55ea6159f225432f8660f6d8724d1e1f ponechávám.
 
+### 4. prosince 2026 Krátká výuka pouze známých poloh
+
+Zkoušel jsem, zda krátký blok bez „Nevím“ pomůže doplnit konkrétní
+odpovědi. Přidal jsem tři scény, po jedné pro každou odpověď.
+Audit nenašel chyby ani přesný překryv. Lekce má 43 scén a 91
+slovních tvarů. Přibyl tvar „mám“, známý z širšího datasetu.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 12 kroků
+s oknem 48, rychlostí 0,001 a seedem 23 na 30 scénách s uvedenou
+polohou. Manifest je v adresáři `starter-stated-only-1555`, verze
+dat je 2869007362831906103. Pro uložení se použila ztráta na
+tréninkovém bloku. Posouzení odpovědí proběhlo až na oddělené validaci.
+Přesnost klesla z 13/43 na 0/43 na známých scénách, z 1/3 na 0/3
+na validaci lekce a z 6/34 na 0/34 v širší validaci. Referenční
+checkpoint ponechávám. Další pokus by měl ponechat všechny tři
+odpovědi v tréninku a změnit délku navazující výuky.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
