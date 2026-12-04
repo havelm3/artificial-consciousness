@@ -9,6 +9,13 @@ V repozitáři Amy si přečti poslední pokus v `docs/AMY_DIARY.md` a podmínku
 pro postup v `docs/IMPLEMENTATION_PLAN.md`. Začni od posledního ověřeného
 checkpointu. Pro srovnání použij stejný tokenizer, formát a validační sondu.
 
+V nové řadě Amy začni s lekcí `starter_cup` a navazuj jen na její
+nové checkpointy. Přidávej v každé iteraci malé ověřené várky vlastních
+scén. Při doloženém přenosu a opakované stagnaci zkus další podobnou
+doménu. Před změnou i po ní přeměř předchozí domény na stejných
+validačních scénách. Dosavadní šestici z původní řady zachovej pro
+historické srovnání. Přehled experimentu je v `docs/DATASET.md`.
+
 1. Z reportu `training/probe_home_dialogue.py` vyber jednu opakující se chybu.
    Přečti pozorování, otázku, očekávanou odpověď i první odpověď modelu.
    Pokud je chybné nebo nejednoznačné zadání, oprav scénu či cílovou odpověď.
@@ -69,12 +76,12 @@ Po změně scén obnov JSONL a manifest podle `docs/DATASET.md`.
 Pro cílený běh lze vybrat obtížnost a dovednost z JSONL. Porovnávej
 výsledky na celé validaci a zaznamenej výběr tréninkových příkladů.
 
-V současné etapě procvičuj stávající slovní zásobu českého tréninkového
-splitu `home-location`. Nové situace skládej z dostupných slovních tvarů,
-bez přidávání názvů, jmen nebo sloves. Před zařazením nových scén porovnej
-jejich slovní tvary s tréninkovým splitem před úpravou. Pro kontrolní běhy
-zachovej stejný tokenizer. Při měření přenosu rozliš scény složené ze
-známých tvarů od případů, které obsahují tvary mimo trénink.
+Pro první lekci nové řady procvičuj stávající slovní tvary. Další lekce
+rozšiřuj postupně o malou skupinu užitečných nových slov a procvič je
+ve více různých situacích. Před zařazením scén porovnej jejich tvary
+s předchozí verzí tréninkového splitu. Pro kontrolní běhy zachovej
+stejný tokenizer. Při měření přenosu rozliš známé tvary od případů,
+které obsahují tvary mimo trénink.
 
 Při pokusu s Chroma coby startovací sadou trénuj nejprve pouze na
 vybraných výpovědích Chroma. Pak předej checkpoint jako inicializaci

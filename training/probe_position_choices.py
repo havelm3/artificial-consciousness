@@ -8,7 +8,7 @@ import re
 import subprocess
 from uuid import uuid4
 
-from home_position import CUP_QUESTION, POSITION_CASES, position_chat_record, position_prompt
+from home_position import CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, position_chat_record, position_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,15 +22,15 @@ def main():
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-tokenizer", type=Path)
-    parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--position-width", type=int, choices=POSITION_BPE_MODELS, default=32)
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     runner = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     tokenizer = args.position_tokenizer.resolve(strict=True) if args.position_tokenizer else None
-    if args.position_width == 64 and not tokenizer:
-        parser.error("--position-width 64 requires --position-tokenizer")
+    if args.position_width != 32 and not tokenizer:
+        parser.error("--position-width above 32 requires --position-tokenizer")
     if tokenizer:
-        model_name = "amy_position_bpe_wide.cognia" if args.position_width == 64 else "amy_position_bpe.cognia"
+        model_name = POSITION_BPE_MODELS[args.position_width]
     else:
         model_name = "amy_language.cognia"
     model = ROOT / "cognia" / model_name

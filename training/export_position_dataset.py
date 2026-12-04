@@ -6,7 +6,8 @@ from pathlib import Path
 
 from czech_words import word_forms
 from home_position import (
-    POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES, position_prompt,
+    CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
+    position_prompt,
 )
 
 
@@ -42,6 +43,8 @@ def export():
                     raise ValueError(f"New word forms in contrast case {split}:{index}: {sorted(new_forms)}")
                 difficulty = "context"
                 skills.append("contrast_locations")
+                if question == CUP_QUESTION:
+                    skills.append("starter_cup")
             if split == "train" and 174 <= index < 184:
                 skills.append("instruction_vs_outcome")
             if difficulty == "multi-object":

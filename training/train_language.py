@@ -8,7 +8,9 @@ from pathlib import Path
 import subprocess
 from uuid import uuid4
 
-from home_position import CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, position_chat_record, position_prompt
+from home_position import (
+    CAPACITY_CASES, CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, position_chat_record, position_prompt,
+)
 from position_dataset import load_position_split
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,12 +25,12 @@ def main():
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-bpe", action="store_true", help="Train a 320-token BPE tokenizer from this run's training corpus.")
     parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
-    parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--position-width", type=int, choices=POSITION_BPE_MODELS, default=32)
     parser.add_argument("--position-data", type=Path, help="Read the exported JSONL curriculum.")
     parser.add_argument("--position-difficulty", choices=("intro", "context", "multi-object"))
     parser.add_argument("--position-skill", choices=("locate_from_context", "answer_unknown",
                                                      "instruction_vs_outcome", "track_multiple_objects",
-                                                     "contrast_locations"))
+                                                     "contrast_locations", "starter_cup"))
     parser.add_argument("--capacity-probe", action="store_true", help="Fit known examples and score those same examples.")
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",
@@ -45,7 +47,7 @@ def main():
     args = parser.parse_args()
     bpe = args.position_bpe or args.position_tokenizer is not None
     if args.position_width != 32 and not bpe:
-        parser.error("--position-width 64 requires a position tokenizer")
+        parser.error("--position-width above 32 requires a position tokenizer")
     if args.capacity_probe and (args.lesson != "poloha-doma" or args.stage != 5
                                 or args.position_bpe or args.percept_model or args.assistant_only or args.init
                                 or args.evaluate or args.random_baseline):
@@ -98,7 +100,7 @@ def main():
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
     if bpe:
-        model_name = "amy_position_bpe_wide.cognia" if args.position_width == 64 else "amy_position_bpe.cognia"
+        model_name = POSITION_BPE_MODELS[args.position_width]
     model = ROOT / "cognia" / model_name
     initial = args.init.resolve(strict=True) if args.init else None
     run = ROOT / "snapshots/transformer" / uuid4().hex

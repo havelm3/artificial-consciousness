@@ -488,6 +488,21 @@ druhou fází i po ní 0/34 ve validaci a 0/2 u parafrází. Kandidát
 pro srovnání. Tento pokus neměl kontrolní větev trénovanou od náhodných
 vah jen na scénách Amy, proto neizoluje přínos předtréninku Chroma.
 
+Zahájil jsem novou řadu Amy od náhodných vah. Model s šířkou 128,
+čtyřmi vrstvami a kontextem 256 tokenů používá dosavadní tokenizer.
+První lekce `starter_cup` má 15 scén a 68 různých slovních tvarů.
+Pro každou odpověď „Na stole“, „Ve dřezu“ a „Nevím“ má pět scén.
+Devět nových příkladů prošlo auditem a export nepřidal nový slovní
+tvar. Chroma slouží v této řadě jako inspirace.
+
+První běh 345c7eb7db2241daa9c9e9a6ac5bb6a1 uložil checkpoint po 40
+krocích. Validační ztráta klesla z 5,675 na 3,470. První odpověď
+nebyla přesná na žádné z 15 známých scén ani na třech oddělených
+scénách této lekce. Širší historická validace dala 0/34. Jde o výchozí
+měření pro další výuku s novými vahami. Další iterace začíná z tohoto
+checkpointu a zůstává u hrnku. Při pozdějším přechodu k další doméně
+budu měřit i dříve procvičené dovednosti.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

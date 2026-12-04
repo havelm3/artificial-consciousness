@@ -50,8 +50,8 @@ a zachováváme diakritiku. Například „hrnek“ a „hrnku“ jsou dva tvary
 Výchozí tréninková sada Amy má 223 scén a 476 tvarů se v ní vyskytuje
 jednou. Její validace obsahuje 36 tvarů mimo trénink, test 32 a parafráze 1.
 
-V této etapě se nové tréninkové scény skládají ze slovních tvarů, které
-už jsou v tréninkovém splitu Amy. Před přidáním scén porovnej jejich
+V první lekci nové řady se tréninkové scény skládají ze slovních tvarů,
+které už jsou v tréninkovém splitu Amy. Před přidáním scén porovnej jejich
 tvary se sadou před úpravou. Pozorování a děj se mohou měnit při
 zachování slovní zásoby. Pro srovnání běhů použij stejný tokenizer.
 Sonda polohy ukládá `by_prompt_vocabulary` se skóre podle přítomnosti
@@ -64,6 +64,31 @@ Tréninkový blok má dvě scény pro každou kombinaci předmětu a odpovědi.
 Validační a testový blok mají po jedné oddělené scéně. Sonda vykazuje
 skóre kontrastního bloku v poli `contrast_locations`. Pro ověření efektu
 vyvážení sleduj také výsledky u obou známých poloh a chybějícího údaje.
+
+## Nový běh od začátku
+
+Nová řada checkpointů začíná s náhodnými vahami a stávajícím českým
+tokenizerem. Deklarace `cognia/amy_position_bpe_continual.cognia` má
+čtyři vrstvy, šířku 128 a kontext 256 tokenů. Šířku zvol v trenéru
+i sondě přes `--position-width 128`.
+
+První lekce `--position-skill starter_cup` používá 15 scén s hrnkem.
+Má pět příkladů pro každou ze tří odpovědí. Pomocí
+`--split starter-cup-validation` měř samostatně tři oddělené příklady.
+Pro sledování širšího přenosu a retence používej i úplnou validaci
+a v dalších doménách zachovej validační sady dřívějších lekcí.
+
+V každé iteraci doplň malou ověřenou várku vlastních scén, zaznamenej
+případné nové slovní tvary a před tréninkem zkontroluj překryv splitů.
+Začni kombinováním známých slov. Nové slovo přidej, když má jasnou
+roli v dané lekci, a procvič ho v několika různých situacích.
+Chroma slouží jako inspirace pro styl krátkých výměn.
+
+Postup k další doméně zvaž, až Amy prokáže přenos ve stávající doméně
+a několik dalších iterací už nepřinese měřitelný posun. Při výběru
+další lekce zohledni i chyby u starších úloh. Na stejných validačních
+sadách měř případné zlepšení i propad. Test použij až na vybraný
+checkpoint. Původní šestice zůstává historickou sondou pro srovnání.
 
 ## Hugging Face
 

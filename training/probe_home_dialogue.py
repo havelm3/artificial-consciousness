@@ -16,7 +16,8 @@ from uuid import uuid4
 from czech_words import word_forms
 
 from home_position import (
-    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
+    CAPACITY_CASES, CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, POSITION_CONTRAST_RANGES,
+    POSITION_GATE_CASES, POSITION_PARAPHRASES,
     position_chat_prompt, position_prompt,
 )
 from position_dataset import load_position_split
@@ -102,10 +103,11 @@ def main():
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase",
-                                            "cup-train", "cup-validation", "multi-object-train"),
+                                            "cup-train", "cup-validation", "multi-object-train",
+                                            "starter-cup-train", "starter-cup-validation"),
                         default="test")
     parser.add_argument("--position-tokenizer", type=Path)
-    parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--position-width", type=int, choices=POSITION_BPE_MODELS, default=32)
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--transport", choices=("http", "cli"), default="http")
     args = parser.parse_args()
@@ -122,7 +124,7 @@ def main():
     if args.position_width != 32 and not args.position_tokenizer:
         parser.error("--position-width 64 requires a position tokenizer")
     if args.position_tokenizer:
-        name = "amy_position_bpe_wide.cognia" if args.position_width == 64 else "amy_position_bpe.cognia"
+        name = POSITION_BPE_MODELS[args.position_width]
     else:
         name = "amy_language.cognia"
     model = ROOT / "cognia" / name
@@ -134,6 +136,9 @@ def main():
                        "cup-validation": [case for case in POSITION_CASES["validation"] if case[1] == CUP_QUESTION]}
     if args.split == "multi-object-train":
         position_splits[args.split] = load_position_split(ROOT / "datasets/amy-czech", "train", "multi-object")
+    if args.split.startswith("starter-cup-"):
+        split = args.split.removeprefix("starter-cup-")
+        position_splits[args.split] = load_position_split(ROOT / "datasets/amy-czech", split, skill="starter_cup")
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question, args.question_first), answer)
         for scene, question, answer in position_splits[args.split]

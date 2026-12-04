@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 241),
+    "train": range(223, 250),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -256,6 +256,15 @@ POSITION_CASES = {
         ("Vedle umyvadla mám jen kartáček. Ručník jsem dal na pračku.", "Kde je ručník?", "Na pračce."),
         ("Pračku jsem otevřela. U umyvadla leží kartáček.", "Kde je ručník?", "Nevím."),
         ("Ručník už na pračce není. K umyvadlu z chodby nevidím.", "Kde je ručník?", "Nevím."),
+        ("Hrnek jsem nechal na stole. Lžíci jsem odnesl do dřezu.", "Kde je hrnek?", "Na stole."),
+        ("Před snídaní jsem postavila hrnek vedle másla na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Utírám stůl. Hrnek jsem na chvíli položila na pračku a pak ho vrátila na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Hrnek po čaji jsem odložila do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Do dřezu jsem položil hrnek. Miska zůstala na stole.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stůl jsem dal čistý talíř. Hrnek jsem nechal na dně dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stole leží papír. V dřezu je jen miska.", "Kde je hrnek?", "Nevím."),
+        ("Hrnek mi někdo vzal ze stolu a neviděla jsem, kam ho dal.", "Kde je hrnek?", "Nevím."),
+        ("V kuchyni je na stole jen chleba. Do dřezu jsem se ještě nedívala.", "Kde je hrnek?", "Nevím."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -341,6 +350,11 @@ def position_prompt(scene, question, question_first=False):
 CAPACITY_CASES = tuple(POSITION_CASES["train"][index] for index in (0, 1, 8))
 POSITION_GATE_CASES = tuple(POSITION_CASES["test"][:6])
 CUP_QUESTION = "Kde je hrnek?"
+POSITION_BPE_MODELS = {
+    32: "amy_position_bpe.cognia",
+    64: "amy_position_bpe_wide.cognia",
+    128: "amy_position_bpe_continual.cognia",
+}
 
 # Held-out wording for the same two locations and the same question.
 POSITION_PARAPHRASES = (
