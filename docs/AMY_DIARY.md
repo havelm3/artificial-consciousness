@@ -111,6 +111,14 @@ ve dřezu stále selhává. Kandidát 289e01e106e540ab9d7d8b9d92b280a0
 zůstává uložený pro srovnání. Pro pokračování ponechávám checkpoint
 384f6830d6ce46c0901ddf257e721f17.
 
+Z kandidáta 289e01e106e540ab9d7d8b9d92b280a0 jsem pokračoval 32 kroky
+jen na scénách s hrnkem, s rychlostí učení 0,0003. Cílem bylo obnovit
+přesnost na známých scénách a udržet obě správné parafráze. Kandidát
+e2ae791647024a1598ce77da5fc967cc dosáhl 22/23 na tréninkových scénách
+(předtím 18/23) a udržel 2/2 u parafrází. Validace zůstala 3/7 se
+stejnými chybami. Uložil jsem ho jako výchozí bod pro další pokusy
+s hrnkem. Podmínka pro přechod k další doméně zůstává nesplněná.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
