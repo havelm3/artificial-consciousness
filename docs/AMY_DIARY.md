@@ -3170,6 +3170,31 @@ Výchozí checkpoint ponechávám. Příště zařadím i
 příklady s jedním předmětem a ověřím, jak často
 Amy používá samotné spojení „Na židli.“ Test se nepoužil.
 
+### Jeden předmět na židli nebo pod ní
+
+Přidal jsem šest tréninkových a čtyři samostatné
+validační scény s jediným předmětem. Audit proti
+1041 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 861 tréninkových a 155
+validačních scén, všechny nové tvary jsou známé.
+
+CUDA běh `d04d2583fc144ddda5adebea0fa435f4` použil
+celý výběr `mixed-chair-single-2245` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+s minulým během byly 450 kroků, okno 128, dávka 2,
+rychlost 0,000008, seed 23 a 78 oken z 95 scén.
+Verze dat byla 16679025846909937245. Ztráta klesla
+z 0,440076 na 0,305313.
+
+Reference dosáhla 78/155 a kandidát 77/155. Oba
+měli 0/4 u nových jednoduchých a 1/4 u složitějších
+scén se židlí. Ani v jedné z těchto osmi scén
+nebyla první odpověď „Na židli.“ Miska a kelímek
+stouply z 2/12 na 3/12 a zásuvka z 1/4 na 2/4.
+Krabice zůstala na 7/16, časové scény na 4/8
+a lekce hrnku na 120/160 známých a 2/3 oddělených
+scén. Výchozí checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

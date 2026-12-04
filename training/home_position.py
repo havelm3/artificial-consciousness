@@ -912,6 +912,12 @@ POSITION_CASES = {
         ("Ručník sklouzl ze židle pod ni. Čepice zůstala na židli.", "Kde je ručník?", "Pod židlí."),
         ("Brýle jsem položil na židli vedle papíru. Klíče leží pod židlí.", "Kde jsou brýle?", "Na židli."),
         ("Na židli jsem našla čepici. Klíče leží pod židlí a čepici jsem nechala na židli.", "Kde jsou klíče?", "Pod židlí."),
+        ("Kostka leží na židli v pokoji.", "Kde je kostka?", "Na židli."),
+        ("Kostku jsem našla pod židlí u stolu.", "Kde je kostka?", "Pod židlí."),
+        ("Ručník jsem složila a položila na židli.", "Kde je ručník?", "Na židli."),
+        ("Ručník spadl pod židli a zůstal tam.", "Kde je ručník?", "Pod židlí."),
+        ("Brýle jsem na chvíli položil na židli.", "Kde jsou brýle?", "Na židli."),
+        ("Klíče jsem ráno našel pod židlí v kuchyni.", "Kde jsou klíče?", "Pod židlí."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1065,6 +1071,10 @@ POSITION_CASES = {
         ("Na židli je papír. Kostku jsem našel pod židlí a nechal jsem ji tam.", "Kde je kostka?", "Pod židlí."),
         ("Ručník jsem sundala ze židle. Pak mi spadl pod židli a ještě tam leží.", "Kde je ručník?", "Pod židlí."),
         ("Pod židlí je miska. Z pračky jsem přinesl ručník a položil ho na židli.", "Kde je ručník?", "Na židli."),
+        ("Po sprše jsem nechala ručník na židli.", "Kde je ručník?", "Na židli."),
+        ("Pod židlí v předsíni jsem našla ručník.", "Kde je ručník?", "Pod židlí."),
+        ("Kostku jsem po hře nechal na židli u okna.", "Kde je kostka?", "Na židli."),
+        ("Při úklidu jsem zahlédla kostku pod židlí.", "Kde je kostka?", "Pod židlí."),
     ],
     "test": [
         # The first six cases form the original progression gate.
