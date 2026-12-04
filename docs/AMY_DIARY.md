@@ -3011,6 +3011,30 @@ obsah měl 0/2 a otázky na polohu po vyjmutí 1/2.
 Na dosavadních 135 scénách zůstává na 71/135 a ve
 starší samostatné lekci hrnku na 2/3. Test se nepoužil.
 
+### Ukládání a vyjmutí ze zásuvky
+
+Přidal jsem šest tréninkových a čtyři validační scény
+s nůžkami, klíči a brýlemi. Obsahují otázky na obsah,
+uložení i vyjmutí. Audit proti 993 záznamům nenašel
+chyby, varování ani přesné překryvy. Sada má 825
+tréninkových a 143 validačních scén.
+
+Výběr `mixed-drawer-2215` přidal šest nových a osm
+starších zásuvkových scén k 230. CUDA běh
+`fe5b683341aa48948ed306fcb3e3172d` vycházel z
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Použil
+verzi dat 7852467068607722556, 300 kroků, okno 128,
+dávku 2, rychlost 0,000015, seed 23 a 78 oken z
+95 původních scén. Ztráta klesla z 0,440076 na 0,439994.
+
+Reference dosáhla 73/143, kandidát 62/143. Novou
+zásuvkovou skupinu oba zvládli na 1/4, správně našli
+klíče po vyjmutí v zámku. Krabice zůstala na 7/16,
+miska a kelímek dohromady na 2/12. Časové scény klesly
+ze 4/8 na 3/8, oddělená lekce hrnku ze 2/3 na 1/3.
+Kandidát měl 116/160 na známých scénách hrnku.
+Výchozí checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
