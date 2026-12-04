@@ -2360,6 +2360,42 @@ scén s časovými signály a srovnám je s chronologickými
 popisy stejných typů událostí. Nová validace zůstane
 oddělená. Test se nepoužil.
 
+### 4. prosince 2026 Chronologický popis a návrat k minulosti
+
+Přidal jsem osm původních tréninkových scén s hrnkem
+a ručníkem, po čtyřech v chronologickém a obráceném
+pořadí. Čtyři nové validační scény tvoří dvojice
+s totožným správným místem v obou podáních. Použité
+tvary už byly ve slovníku. Kontrola všech dvanácti
+scén a audit proti 813 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Sada má 699 tréninkových
+a 91 validačních scén.
+
+`mixed-time-signals-2049` přidal osm scén k 379.
+Běh `0eac0be11e7542cdb2c48ad494dd5a19` použil verzi dat
+3589698684060195809, 150 kroků a rychlost 0,000012.
+Výběr `mixed-time-focus-2049` obsahoval 52 časových
+scén z téhož výběru a 120 ostatních vybraných se
+seedem 23. Běh `597aa8db2fa146028cde832cff31b9bd` použil
+verzi 11617045058375911864, 100 kroků a rychlost 0,000025.
+Oba CUDA běhy vycházely z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`, používaly
+okno 128, dávku 2, seed 23 a 67 původních validačních
+scén. Z výchozí ztráty 0,853 skončily na 0,864 a 0,872,
+takže Cognia kandidáty neuložila. Současně se lišil
+výběr dat, počet kroků i rychlost učení.
+
+Výchozí checkpoint má po přeměření 51/91. Na nových
+scénách správně určil polohu hrnku v obou pořadích
+a u ručníku v obou zvolil pračku místo umyvadla.
+Na předchozí čtveřici s obráceným pořadím zůstal
+na 0/4. Oddělená lekce hrnku měla při posledním měření
+2/3 a známých 138 scén 101/138.
+
+Checkpoint ponechávám. Další pokus má zkusit výslovné
+otázky na současný i dřívější okamžik, aby volbu
+polohy určoval také čas v otázce. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

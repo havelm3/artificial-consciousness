@@ -31,9 +31,9 @@ Současná doména je `home-location`.
 | Úroveň | Trénink | Validace | Test | Parafráze |
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
-| `context` | 596 | 21 | 21 | 0 |
-| `multi-object` | 39 | 59 | 6 | 0 |
-| **Celkem** | **691** | **87** | **33** | **2** |
+| `context` | 604 | 21 | 21 | 0 |
+| `multi-object` | 39 | 63 | 6 | 0 |
+| **Celkem** | **699** | **91** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
@@ -70,8 +70,7 @@ má odpověď uvést konkrétní místo předmětu.
 `track_return_to_previous_location` označuje návrat předmětu na dřívější
 místo po mezikroku na jiném místě.
 `track_order_of_moves` označuje určení současné polohy podle časové
-posloupnosti. V novějších příkladech je současná poloha popsána dřív
-než starší.
+posloupnosti. Příklady uvádějí děj chronologicky i s návratem k minulosti.
 Odpovědi na známé tréninkové příklady měří vybavení naučené odpovědi.
 Přenos měříme na oddělených situacích nebo formulacích. Samotná shoda
 odpovědi nedokládá interní postup modelu.

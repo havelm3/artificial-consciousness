@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 691),
+    "train": range(223, 699),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -21,8 +21,8 @@ POSITION_RETURN_RANGES = {
     "validation": range(75, 79),
 }
 POSITION_MOVE_ORDER_RANGES = {
-    "train": range(679, 691),
-    "validation": range(79, 87),
+    "train": range(679, 699),
+    "validation": range(79, 91),
 }
 
 POSITION_CASES = {
@@ -724,6 +724,14 @@ POSITION_CASES = {
         ("Na stole teď stojí hrnek s čajem. Ráno byl ještě ve dřezu.", "Kde je hrnek?", "Na stole."),
         ("Kostku jsem nechala pod stolem. Předtím byla nahoře vedle papíru.", "Kde je kostka?", "Pod stolem."),
         ("Kostka teď leží na stole. Ráno byla pod stolem, kde byly i pastelky.", "Kde je kostka?", "Na stole."),
+        ("Teď je hrnek ve dřezu vedle talíře. Na stole stál ještě při snídani.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek je na stole vedle misky. Ve dřezu byl, než ho táta přinesl.", "Kde je hrnek?", "Na stole."),
+        ("Po sprše leží ručník na pračce a vedle něj jsou ponožky. Ráno byl u umyvadla.", "Kde je ručník?", "Na pračce."),
+        ("Ručník teď visí u umyvadla. Na pračce byl předtím tam, kde stojí kelímek.", "Kde je ručník?", "U umyvadla."),
+        ("Hrnek byl ve dřezu vedle misky. Přinesla jsem ho na stůl, když táta nalil čaj.", "Kde je hrnek?", "Na stole."),
+        ("Na stole zůstal hrnek po snídani. Táta ho pak odnesl do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Před snídaní byl ručník na pračce. Po sprše jsem ho pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Ráno byl ručník u umyvadla. Máma ho pak položila na pračku a vedle něj postavila kelímek.", "Kde je ručník?", "Na pračce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -813,6 +821,10 @@ POSITION_CASES = {
         ("Po sprše jsem ručník pověsil u umyvadla. Ráno ležel na pračce vedle kartáčku.", "Kde je ručník?", "U umyvadla."),
         ("Hrnek jsem po čaji nechal na stole. Ráno jsem ho vzal z dřezu, kde byla i miska.", "Kde je hrnek?", "Na stole."),
         ("Hrnek jsem dala po snídani do dřezu. Na stole byl při snídani vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Před snídaní byl hrnek ve dřezu. Pak jsem ho vzal a postavil na stůl vedle talíře.", "Kde je hrnek?", "Na stole."),
+        ("Hrnek stojí na stole vedle misky. Ve dřezu byl ještě ráno, než táta přinesl čaj.", "Kde je hrnek?", "Na stole."),
+        ("Ručník byl ráno na pračce. Po sprše jsem ho pověsila tam, kde u umyvadla visí žínka.", "Kde je ručník?", "U umyvadla."),
+        ("U umyvadla teď visí ručník. Na pračce byl, když jsem tam ráno položila kelímek.", "Kde je ručník?", "U umyvadla."),
     ],
     "test": [
         # The first six cases form the original progression gate.
