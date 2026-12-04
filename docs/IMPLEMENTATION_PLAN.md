@@ -193,6 +193,9 @@ Rozpad známých hrnkových scén v sondě `--split cup-train` ukázal posun
 ze 6/19 na 8/19 při shodném formátu s otázkou první. Odpověď „Na stole“
 se zlepšila z 5/6 na 6/6, „Ve dřezu“ zůstala 1/6 a „Nevím“ stoupla
 z 0/7 na 1/7. Jde o známé tréninkové scény.
+Dalších 40 kroků ve stejném formátu zvýšilo známé odpovědi na 13/19.
+„Na stole“ zůstalo 6/6, „Ve dřezu“ 1/6 a „Nevím“ stouplo na 6/7.
+Na oddělené validaci zůstalo 1/3 a na parafrázích 1/2.
 Diagnostika `probe_position_choices.py --cup --compact-chat` s odpovídajícím
 tokenizérem a šířkou 64 dala 1/3 při přímém pořadí odpovědí a 2/3 po odečtení
 skóre otázky bez scény. Korekce vrátila „Nevím“ u chybějícího údaje.

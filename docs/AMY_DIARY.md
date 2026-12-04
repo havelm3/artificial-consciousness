@@ -69,6 +69,11 @@ formátu neuspěla v žádné. Souhrnná validace se nepohnula. Další pokusy
 budou sledovat každou odpověď zvlášť, protože souhrn může růst i tím,
 že si Amy zapamatuje jedinou oblíbenou polohu.
 
+Po dalších 40 krocích Amy řekla „Nevím“ v šesti ze sedmi známých scén,
+kde údaj chyběl. Na nové scéně bez údaje stále minula správnou odpověď.
+Potvrdilo se, že v tomto formátu si dokáže nejistotu zapamatovat. Zbývá
+ověřit její použití při jiném znění a zlepšit odpovědi pro dřez.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
