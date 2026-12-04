@@ -28,7 +28,8 @@ def export():
                 difficulty = "multi-object" if index >= 184 else "context" if index >= 56 else "intro"
             else:
                 original_count = {"validation": 7, "test": len(POSITION_GATE_CASES), "paraphrase": 2}[split]
-                difficulty = "intro" if index < original_count else "context"
+                difficulty = ("intro" if index < original_count else
+                              "context" if index < original_count + 12 else "multi-object")
             skills = ["answer_unknown" if answer == "Nevím." else "locate_from_context"]
             if split == "train" and 174 <= index < 184:
                 skills.append("instruction_vs_outcome")

@@ -29,9 +29,17 @@
       "rows": 7,
       "sha256": "35a22d491f5087fc6b9fdbdaee26a82dcbab0b5d43320b31943298e9b6904957"
     },
+    "data/home-location/multi-object/test.jsonl": {
+      "rows": 6,
+      "sha256": "8bcc86506cb1796dcb42a3654728bdeaeef9d5dddc1db40d9786e331c4591b2f"
+    },
     "data/home-location/multi-object/train.jsonl": {
       "rows": 39,
       "sha256": "107b901b6d362348be284e725f654507a4201ca71f212d09f1c83ea06e5fc5fa"
+    },
+    "data/home-location/multi-object/validation.jsonl": {
+      "rows": 6,
+      "sha256": "d18aea858e9563e97f58b7b0e5276531597eb3061c949042ebb2955ef8dd31a1"
     }
   }
 }

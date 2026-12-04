@@ -252,6 +252,12 @@ POSITION_CASES = {
         ("Vedle komody je věšák. Brýle jsem nechal složené na komodě, zatímco kabát visí na věšáku.", "Kde jsou brýle?", "Na komodě."),
         ("Brýle jsem sundala z komody, zasunula do pouzdra a zapnula zip.", "Kde jsou brýle?", "V pouzdře."),
         ("Na komodě zůstalo pouzdro, ale je prázdné. Kdo brýle odnesl, jsem neviděl.", "Kde jsou brýle?", "Nevím."),
+        ("Hrnek i ručník byly ve dřezu. Ručník jsem pověsila k oknu. Hrnek jsem nechala na dně.", "Kde je hrnek?", "Ve dřezu."),
+        ("Lžíci jsem dala do dřezu. Hrnek jsem přenesla na stůl k džbánu.", "Kde je hrnek?", "Na stole."),
+        ("Ručník jsem dala na stůl. Hrnek odnesl děda za dveře a dál jsem neviděla.", "Kde je hrnek?", "Nevím."),
+        ("Ponožky zůstaly na pračce. Ručník jsem sundala a pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Žínka visela u umyvadla. Ručník jsem položil na pračku, protože háček už byl obsazený.", "Kde je ručník?", "Na pračce."),
+        ("Na pračku jsem dala svetr. Sestru s ručníkem jsem potkala na chodbě. Nevím, kam ho nesla.", "Kde je ručník?", "Nevím."),
     ],
     "test": [
         # The first six cases form the original progression gate.
@@ -273,6 +279,12 @@ POSITION_CASES = {
         ("Do botníku jsem dal boty, ale bačkoru jsem nechal na rohožce.", "Kde jsou boty?", "V botníku."),
         ("Boty jsem vyndala z botníku a postavila je na rohožku vedle deštníku.", "Kde jsou boty?", "Na rohožce."),
         ("Na rohožce leží tkanička a botník je zavřený. Nevím, kam boty po příchodu uklidili.", "Kde jsou boty?", "Nevím."),
+        ("Kostka i víčko ležely pod stolem. Sebrala jsem jen víčko.", "Kde je kostka?", "Pod stolem."),
+        ("Zpod židle jsem vytáhl kostku i pastelku. Kostku jsem položil na stůl a pastelku do krabice.", "Kde je kostka?", "Na stole."),
+        ("Kostku si někdo vzal. Vidím už jen pastelku na koberci.", "Kde je kostka?", "Nevím."),
+        ("Pouzdro a brýle byly na komodě. Pouzdro jsem přenesl na lavici, brýle zůstaly na komodě.", "Kde jsou brýle?", "Na komodě."),
+        ("Brýle jsem zasunula do pouzdra. Čisticí hadřík jsem nechala na komodě.", "Kde jsou brýle?", "V pouzdře."),
+        ("Na komodě jsem našel čistý hadřík. Brýle si ráno vzala babička a od té doby jsem je neviděl.", "Kde jsou brýle?", "Nevím."),
     ],
 }
 

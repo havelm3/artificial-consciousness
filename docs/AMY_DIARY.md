@@ -362,6 +362,15 @@ Případy nad limitem se v celkovém skóre počítají jako nezodpovězené.
 Výchozí model zůstává referencí, protože kandidát na validaci ztratil
 jednu správnou odpověď při chybějícím údaji.
 
+Přidal jsem šest validačních a šest testovacích scén se dvěma předměty.
+Cílem je odlišit naučení tréninkových příkladů od přenosu na novou
+situaci. Audit nenašel chyby ani přesný překryv. Na nové šestici
+referenční model i kandidát 15e6faf3a68041cf82783500a341316c získali 1/6.
+Kandidát nově určil polohu hrnku na stole, ale ztratil jednu správnou
+odpověď „Nevím“. Na celé validaci získal 7/25 oproti referenčním 6/25.
+Dál ponechávám referenční checkpoint. Novou testovou šestici jsem
+ponechal pro pozdější ověření vybrané varianty.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

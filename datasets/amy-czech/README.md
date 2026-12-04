@@ -32,8 +32,8 @@ Současná doména je `home-location`.
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
 | `context` | 128 | 12 | 12 | 0 |
-| `multi-object` | 39 | 0 | 0 | 0 |
-| **Celkem** | **223** | **19** | **18** | **2** |
+| `multi-object` | 39 | 6 | 6 | 0 |
+| **Celkem** | **223** | **25** | **24** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
@@ -62,7 +62,8 @@ odpovědi nedokládá interní postup modelu.
 
 Pro průběžnou volbu checkpointu použij `validation`. `test` slouží
 k ověření vybrané varianty a `paraphrase` ke kontrole formulací.
-Úroveň `multi-object` zatím nemá vlastní oddělený soubor.
+Úroveň `multi-object` má oddělené validační a testové příklady se dvěma
+známými polohami a jedním chybějícím údajem pro každý hledaný předmět.
 `manifest.json` obsahuje verzi schématu, počty řádků a kontrolní součty.
 
 Tento adresář je kořen balíčku pro Hugging Face Dataset Hub. Karta mapuje
