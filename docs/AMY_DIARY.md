@@ -448,6 +448,27 @@ zatím nestačí k výběru zdroje dat. Oba kandidáty ponechávám pro
 srovnání. Test zůstal mimo výběr. Manifesty jsou v lokálních adresářích
 `chroma-comparison/chroma-seed41` a `chroma-comparison/control-seed41`.
 
+V třetím ručním srovnání jsem ponechal stejných osm příkladů v každé
+větvi, výchozí checkpoint, tokenizer a 24 kroků. Změnil jsem pouze
+seed ze 41 na 59. Oba konečné stavy se uložily podle ztráty na
+tréninkovém vzorku a odpovědi jsem změřil na stejné oddělené validaci.
+
+| Měření | Chroma, seed 59 | Vlastní scény, seed 59 |
+|---|---:|---:|
+| Celá validace | 6/34 | 9/34 |
+| Vyvážené kontrasty | 1/9 | 1/9 |
+| Vstupy jen se známými tvary | 2/14 | 3/14 |
+| Známá poloha | 4/23 | 2/23 |
+| Chybějící údaj | 2/11 | 7/11 |
+| Parafráze | 2/2 | 2/2 |
+
+Ve třech bězích měly vlastní scény celkem 30/102 a Chroma 25/102
+odpovědí na opakovaně použité validaci. Na stejných 34 scénách se
+pořadí jednou obrátilo. Tento malý pokus zatím neodůvodňuje změnu
+hlavního tréninkového zdroje. Test jsem nepoužil. Manifesty jsou
+v lokálních adresářích `chroma-comparison/chroma-seed59` a
+`chroma-comparison/control-seed59`.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
