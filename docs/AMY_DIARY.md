@@ -796,6 +796,28 @@ nepoužil. Referenční checkpoint ponechávám. Další pokus má zkusit
 opakovaný trénink na malé vyvážené skupině známých scén a ověřit,
 zda se Amy vůbec dokáže naučit generovat obě konkrétní odpovědi.
 
+### 4. prosince 2026 Opakovaný trénink na šesti scénách
+
+Zkoušel jsem, zda Amy zvládne obě konkrétní odpovědi alespoň na
+scénách opakovaných při tréninku. Přidal jsem tři původní scény,
+audit nenašel chyby, varování ani překryv. Lekce má 64 scén a stále
+104 slovních tvarů. Celý tréninkový split má 299 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+f15f113ac5744ef5bbb980bad8d6c114 s 14 kroky, oknem 80, dávkou 2,
+rychlostí 0,001 a seedem 23. Verze dat je 14302883398281810208.
+Lokální JSONL výběr `starter-small-balanced-1637` použil indexy
+293 až 298, po dvou scénách pro každou odpověď. Validace byla celá.
+
+Přesnost na šestici použitých scén zůstala 2/6 a obě správné odpovědi
+byly „Nevím“. Přesnost celé lekce stoupla z 18/64 na 20/64, oddělená
+validace lekce zůstala 1/3 a širší validace stoupla z 6/34 na 11/34.
+Všechny správné odpovědi kandidáta byly „Nevím“. Validační ztráta
+klesla z 2,580 na 2,019. Test se nepoužil. Výsledek stále neověřuje
+schopnost generovat uvedenou polohu. Referenční checkpoint ponechávám.
+Další kapacitní pokus má sledovat přímo ztrátu a výstup na téže
+šestici při delším tréninku, s oddělenou sondou přenosu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
