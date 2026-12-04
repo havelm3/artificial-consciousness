@@ -76,6 +76,12 @@ jejich slovní tvary s tréninkovým splitem před úpravou. Pro kontrolní běh
 zachovej stejný tokenizer. Při měření přenosu rozliš scény složené ze
 známých tvarů od případů, které obsahují tvary mimo trénink.
 
+Při pokusu s Chroma coby startovací sadou trénuj nejprve pouze na
+vybraných výpovědích Chroma. Pak předej checkpoint jako inicializaci
+pro samostatný běh na scénách Amy. Do druhé fáze nezařazuj výpovědi
+Chroma ani je nepoužívej v replay. Před vyhodnocením ověř původ korpusu
+obou fází a změř stejnou oddělenou validaci před druhou fází i po ní.
+
 Jsme v počáteční fázi. Dokumentuj přechod od nekonzistentních odpovědí
 k odpovědím opřeným o pozorování i v nových scénách. Tento přenos je
 první ověřitelný krok k souvislému uvažování a základ pro pozdější

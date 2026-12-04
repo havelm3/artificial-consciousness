@@ -469,6 +469,25 @@ hlavního tréninkového zdroje. Test jsem nepoužil. Manifesty jsou
 v lokálních adresářích `chroma-comparison/chroma-seed59` a
 `chroma-comparison/control-seed59`.
 
+Spustil jsem samostatný dvoufázový pokus s Chroma jako startovací
+sadou. Ze 103 přepisů jsem vybral 212 jedinečných výpovědí pro trénink
+a 37 pro validaci z jiných přepisů. Vyřadil jsem řádky s anotacemi,
+tvary mimo současný tréninkový slovník a přesné shody s větami
+z oddělených sad Amy. Textový model začal s náhodnými vahami a zachoval
+stávající tokenizer. Po 192 krocích klesla ztráta na oddělených
+výpovědích Chroma z 5,774 na 2,989. Checkpoint, manifest a odkazy
+na zdrojové řádky jsou lokálně v `chroma-starter-01`.
+
+Z tohoto checkpointu jsem spustil 96 kroků na 241 původních JSONL
+scénách Amy. Korpus běhu 2e56d64f8f4d4e4391b19194c64a4318 jsem
+zkontroloval bajt po bajtu proti exportu. Obsahuje pouze scény Amy.
+Chroma se do druhé fáze přenesla jen vahami. Ztráta na odpovědích ve
+validaci klesla z 6,666 na 3,331. Přesná první odpověď byla před
+druhou fází i po ní 0/34 ve validaci a 0/2 u parafrází. Kandidát
+často opakoval fragmenty značek dialogu. Oba checkpointy ponechávám
+pro srovnání. Tento pokus neměl kontrolní větev trénovanou od náhodných
+vah jen na scénách Amy, proto neizoluje přínos předtréninku Chroma.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
