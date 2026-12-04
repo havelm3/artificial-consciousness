@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 777),
+    "train": range(223, 783),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -41,8 +41,8 @@ POSITION_SHARED_LOCATION_RANGES = {
     "validation": range(103, 111),
 }
 POSITION_CONTAINER_RANGES = {
-    "train": range(743, 777),
-    "validation": range(111, 123),
+    "train": range(743, 783),
+    "validation": range(111, 127),
 }
 
 POSITION_CASES = {
@@ -830,6 +830,12 @@ POSITION_CASES = {
         ("Brýle byly uvnitř krabice, ale táta je položil vedle čepice na lavici a krabici nechal na komodě.", "Kde jsou brýle?", "Na lavici."),
         ("Po sprše jsem vzal ručník z krabice. Pověsil jsem ho k umyvadlu a krabici dal na pračku.", "Kde je ručník?", "U umyvadla."),
         ("Klíče byly v krabici, kterou jsem položil na komodu. Pak jsem je z krabice vzal a nechal v zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Kostka byla uvnitř krabice. Krabici jsem zvedl ze stolu a dal ji pod stůl. Kostku jsem nechal uvnitř.", "Kde je kostka?", "V krabici."),
+        ("Brýle jsem dal do krabice na lavici. Máma krabici odnesla na komodu, brýle jsou pořád uvnitř.", "Kde jsou brýle?", "V krabici."),
+        ("V krabici byl ručník. Táta odnesl krabici z koupelny do pokoje a položil ji na stůl.", "Kde je ručník?", "V krabici."),
+        ("Klíče ležely v krabici na komodě. Odnesla jsem krabici na lavici a pak jsem klíče dala do zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Přenesla jsem krabici na stůl. Ručník jsem z ní vzala a nechala na stole, krabici jsem odnesla na pračku.", "Kde je ručník?", "Na stole."),
+        ("V krabici byla kostka a papír. Vzal jsem jen papír a položil ho na lavici. Krabici jsem dal na komodu.", "Kde je kostka?", "V krabici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -955,6 +961,10 @@ POSITION_CASES = {
         ("Na stole leží papír a pod stolem je krabice. Kostka je v krabici.", "Kde je kostka?", "V krabici."),
         ("V krabici na pračce jsem našla ručník. Vzala jsem ho a pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
         ("V krabici je čepice. Našel jsem tam i klíče a dal jsem je na lavici.", "Kde jsou klíče?", "Na lavici."),
+        ("Klíče byly v krabici na stole. Táta vzal krabici do předsíně a nechal ji na lavici. Klíče jsou pořád uvnitř.", "Kde jsou klíče?", "V krabici."),
+        ("Krabici jsem postavila na komodu a dala do ní kostku. Máma ji odnesla pod stůl a kostku nechala uvnitř.", "Kde je kostka?", "V krabici."),
+        ("Brýle byly v krabici na lavici. Krabici jsem přinesl na komodu, brýle jsem vyndal a položil vedle čepice na lavici.", "Kde jsou brýle?", "Na lavici."),
+        ("Z pračky jsem odnesla krabici do předsíně. Pak jsem ručník z krabice vzala a pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
     ],
     "test": [
         # The first six cases form the original progression gate.

@@ -2793,6 +2793,47 @@ Příště rozšířím popisy přenosu obsahu při pohybu
 nádoby a budu zvlášť měřit přesnou odpověď o vnitřku.
 Test se nepoužil.
 
+### 4. prosince 2026 Přenesení obsahu a rozsah měření ztráty
+
+Přidal jsem šest původních tréninkových a čtyři
+validační scény. Situace rozlišují přesun celé
+krabice a vyjmutí jejího obsahu. Použité tvary jsou
+známé. Kontrola deseti scén a audit proti 935
+starším záznamům nenašly chyby, varování ani
+přesné překryvy. Sada má 783 tréninkových a 127
+validačních scén.
+
+Lokální výběr `mixed-box-carry-2149` přidal šest
+scén k 463. Všechny CUDA běhy vycházely z
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly verze dat 14360571316328706933, okno 128, dávka 2,
+seed 23 a 95 starších scén v korpusu pro měření ztráty.
+Běh `374d55db6ea44b4b8516e84e20cee190` po 500
+krocích při rychlosti 0,00004 skončil na 0,125472.
+Běh `109d8d23c3a54434b5cacc66b42d9723` se 100
+kroky při 0,000006 skončil na 0,050382. Výchozí
+ztráta byla 0,049966 při výchozích osmi oknech.
+
+Oba běhy jsem zopakoval se stejnou inicializací
+a nastavením, s výjimkou `--eval-windows 78`.
+Výchozí ztráta byla 0,440076, běh
+`mixed-box-carry-long-eval78-2149` skončil na
+0,478617 a `mixed-box-carry-eval78-2149` na 0,443442.
+Rozdíl mezi výchozími ztrátami ukazuje vliv počtu
+vyhodnocených oken. Cognia neuložila žádného kandidáta.
+
+Výchozí checkpoint dosáhl 70/127, z toho 68/123
+v dosavadním výběru a 2/4 v nových scénách. Při
+vyjmutí správně našel brýle na lavici a ručník
+u umyvadla. Obě nové odpovědi „V krabici.“ minul.
+Dříve změřená lekce hrnku má 2/3 oddělených
+a 118/158 známých scén. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Další pokus použije
+pevný širší rozsah měření ztráty a přesné odpovědi
+na celé oddělené validaci. U krabice dál sleduji
+samostatně přesun obsahu a vyjmutí předmětu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
