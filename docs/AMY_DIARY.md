@@ -593,6 +593,21 @@ na validaci lekce z 1/3 na 0/3 a na širší validaci z 6/34 na 0/34.
 Výchozí checkpoint ponechávám. Zkusím zjednodušit formát krátkých
 odpovědí na oddělené experimentální větvi.
 
+### 4. prosince 2026 Plný formát dialogu
+
+Zkoušel jsem, zda běžný formát s oddělenými řádky pro role pomůže
+modelu začít odpovědí místo útržků značek. Přidal jsem tři krátké
+scény. Audit nenašel chyby ani přesný překryv. Lekce má 34 scén
+a 90 tvarů. Přibyly „ním“ a „pod“, které už jsou v širším datasetu.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 12 kroků
+s oknem 48, rychlostí 0,0007 a seedem 23. Verze dat je
+1812525819801482399 a manifest je v běhu 94757af6a47f45858d22dacad987f823.
+V plném formátu získal výchozí model i kandidát 0/34 na známých
+scénách lekce, 0/3 na oddělené validaci lekce a 0/34 na širší
+validaci. Pro další výuku ponechávám kompaktní formát s původním
+checkpointem a výsledek plného formátu uchovávám pro srovnání.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
