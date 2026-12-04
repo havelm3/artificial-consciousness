@@ -2533,6 +2533,40 @@ Výchozí checkpoint ponechávám. Další pokus má zkusit
 určení polohy předmětu podle polohy jiného předmětu,
 na který situace výslovně odkazuje. Test se nepoužil.
 
+### 4. prosince 2026 Poloha podle druhého předmětu
+
+Přidal jsem šest původních tréninkových a čtyři
+validační scény. Poloha předmětu plyne z odkazu na
+jiný předmět ve stejné situaci. Všechny slovní tvary
+jsou známé. Kontrola deseti scén a audit proti 867
+starším záznamům nenašly chyby, varování ani přesné
+překryvy. Sada má 735 tréninkových a 107 validačních
+scén.
+
+Lokální výběr `mixed-shared-location-2114` přidal šest
+scén k 417. Běhy CUDA navázaly na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Shodné
+byly verze dat 14499102065856547286, okno 128, dávka 2,
+rychlost 0,00002, seed 23 a 95 starších scén trenéru.
+Po 300 krocích (`1ea10837648e4299987b0c582ccb6feb`)
+byla validační ztráta 0,182494 proti výchozí 0,170305.
+Po 100 krocích (`08d3f68ac55c4457959fcc6698b58e80`)
+byla 0,172605. Pokus `mixed-shared-periodic-2114`
+zopakoval 300 kroků s vyhodnocením po 50 a vypnutým
+předčasným ukončením. Pro průběžná uložení vyžadoval
+absolutní cestu výstupu. Nejlepší mezivýsledek byl
+0,171590 v kroku 50. Žádný běh checkpoint neuložil.
+
+Výchozí checkpoint dosáhl 58/107, na nových odkazech
+1/4. Správně našel ručník na pračce, u hrnku, klíčů
+a brýlí minul místo. Ve starší části zůstává dříve
+změřených 57/103. Oddělená lekce hrnku měla 2/3.
+Kandidáty nebylo z čeho přeměřit.
+
+Checkpoint ponechávám. Příště rozliším popisy, které
+výslovně jmenují druhý předmět, a popisy, které na
+něj odkazují zájmenem. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 729),
+    "train": range(223, 735),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -35,6 +35,10 @@ POSITION_ENTRYWAY_RANGES = {
 POSITION_OBJECT_QUESTION_RANGES = {
     "train": range(721, 729),
     "validation": range(99, 103),
+}
+POSITION_SHARED_LOCATION_RANGES = {
+    "train": range(729, 735),
+    "validation": range(103, 107),
 }
 
 POSITION_CASES = {
@@ -774,6 +778,12 @@ POSITION_CASES = {
         ("Po sprše jsem pověsila ručník u umyvadla a hrnek jsem přenesla do kuchyně na stůl.", "Kde je hrnek?", "Na stole."),
         ("Ze stolu jsem vzala hrnek a dala ho do dřezu. Ručník jsem pak položila na pračku.", "Kde je hrnek?", "Ve dřezu."),
         ("Ze stolu jsem vzala hrnek a dala ho do dřezu. Ručník jsem pak položila na pračku.", "Kde je ručník?", "Na pračce."),
+        ("Na stole stojí miska. Hrnek jsem postavila tam, kde stojí miska. Ve dřezu leží talíř.", "Kde je hrnek?", "Na stole."),
+        ("Talíř jsem dala do dřezu. Hrnek jsem pak přidala vedle talíře. Miska zůstala na stole.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kelímek stojí na pračce a žínka visí u umyvadla. Ručník jsem složila a položila vedle kelímku.", "Kde je ručník?", "Na pračce."),
+        ("Žínka visí u umyvadla a kartáček je na pračce. Ručník jsem pověsil tam, kde visí žínka.", "Kde je ručník?", "U umyvadla."),
+        ("Čepice leží na lavici. Brýle jsem položila tam, kde leží čepice. Klíče mám na komodě.", "Kde jsou brýle?", "Na lavici."),
+        ("Na komodě leží brýle. Klíče jsem odložil vedle nich. Čepici jsem dal na lavici.", "Kde jsou klíče?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -879,6 +889,10 @@ POSITION_CASES = {
         ("Brýle jsem nechal na komodě. Klíče jsem před snídaní vzal z komody a položil na lavici.", "Kde jsou klíče?", "Na lavici."),
         ("Táta odnesl hrnek do dřezu a ručník nechal na pračce. U umyvadla visí žínka.", "Kde je hrnek?", "Ve dřezu."),
         ("Táta odnesl hrnek do dřezu a ručník nechal na pračce. U umyvadla visí žínka.", "Kde je ručník?", "Na pračce."),
+        ("Talíř je ve dřezu a miska stojí na stole. Hrnek jsem postavila tam, kde je talíř.", "Kde je hrnek?", "Ve dřezu."),
+        ("U umyvadla visí žínka. Ručník jsem položil tam, kde na pračce stojí kartáček.", "Kde je ručník?", "Na pračce."),
+        ("Čepici jsem nechala na lavici. Klíče jsem položila tam, kde na komodě leží brýle.", "Kde jsou klíče?", "Na komodě."),
+        ("Brýle jsem položila vedle čepice. Čepice leží na lavici a klíče mám na komodě.", "Kde jsou brýle?", "Na lavici."),
     ],
     "test": [
         # The first six cases form the original progression gate.

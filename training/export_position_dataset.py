@@ -9,7 +9,7 @@ from home_position import (
     CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
     POSITION_BATHROOM_TRAIN_RANGE, POSITION_INFERENCE_TRAIN_RANGE, POSITION_TIME_RANGES, position_prompt,
     POSITION_ROOM_MOVE_RANGES, POSITION_RETURN_RANGES, POSITION_MOVE_ORDER_RANGES, POSITION_TIME_QUESTION_RANGES,
-    POSITION_ENTRYWAY_RANGES, POSITION_OBJECT_QUESTION_RANGES,
+    POSITION_ENTRYWAY_RANGES, POSITION_OBJECT_QUESTION_RANGES, POSITION_SHARED_LOCATION_RANGES,
 )
 
 
@@ -69,6 +69,8 @@ def export():
                 skills.append("entryway_objects")
             if index in POSITION_OBJECT_QUESTION_RANGES.get(split, ()):
                 skills.append("locate_requested_object")
+            if index in POSITION_SHARED_LOCATION_RANGES.get(split, ()):
+                skills.append("infer_shared_location")
             if difficulty == "multi-object":
                 skills.append("track_multiple_objects")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
