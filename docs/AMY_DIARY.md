@@ -521,6 +521,23 @@ polohy zůstávají na 0/6 v tréninku a 0/1 na každé validační scéně.
 Pro další iteraci použiji checkpoint 55ea6159f225432f8660f6d8724d1e1f
 a zaměřím se na odlišení známé polohy od chybějícího údaje.
 
+### 4. prosince 2026 Tři další kontrasty s hrnkem
+
+Přidal jsem tři scény, v nichž se poloha hrnku odlišuje od polohy
+misky, talíře nebo lžíce. Cílem bylo zlepšit konkrétní odpovědi při
+zachování „Nevím“. Audit nenašel chyby ani přesný překryv. Lekce má
+21 scén se sedmi příklady na odpověď. Přibyly dva tvary už známé
+z širšího datasetu, „lžíce“ a „misky“. Lekce má 72 tvarů.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 16 kroků
+s oknem 48, rychlostí 0,001 a seedem 23. Verze dat je
+14240901263617033243 a manifest je v běhu c40dc449b2a9499d8d6571aba976d814.
+Na 21 známých scénách kandidát klesl ze 7/21 na 3/21, na validaci
+lekce z 1/3 na 0/3 a na širší validaci z 6/34 na 2/34. Všechny
+tři správné tréninkové odpovědi byly „Nevím“. Ztráta klesla,
+ale původní checkpoint ponechávám jako výchozí. V dalším běhu
+vyzkouším mírnější změnu vah.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
