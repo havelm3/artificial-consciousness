@@ -2959,6 +2959,33 @@ Výchozí checkpoint ponechávám. Příští výběr má
 procvičit kratší příklady se dvěma předměty a zahrnout
 větší část starších témat. Test se nepoužil.
 
+### Krátké odkazy na dva předměty
+
+Přidal jsem šest původních tréninkových scén, které
+v kratším popisu rozlišují předmět uvnitř a vyjmutý
+předmět. Všechny slovní tvary jsou známé. Audit proti
+977 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 813 tréninkových a 135
+validačních záznamů.
+
+Lokální výběr `mixed-container-short-2205` přidal
+18 záznamů o nádobách k širšímu výběru 481 scén.
+Oba CUDA běhy vycházely z
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly verze dat 2844987138622594398, okno 128, dávka 2,
+seed 23 a 78 oken z 95 validačních scén trenéru.
+Výchozí ztráta 0,440076 stoupla na 0,453788 po 450
+krocích při rychlosti 0,00002
+(`2f9328330fac483ea225c284a787bc7d`) a na 0,443736
+po 100 krocích při rychlosti 0,000006
+(`7f5c4b76bfe740e6a24ff446cdcab29f`). Cognia kandidáty
+neuložila. Poslední ověřený checkpoint má 71/135,
+v cílové čtveřici 1/4 a ve starší lekci hrnku 2/3.
+
+Příště oddělím měření jednoduchého určení obsahu
+od sledování toho, co se změnilo po vyjmutí. Test
+se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
