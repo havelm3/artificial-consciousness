@@ -287,6 +287,20 @@ tím dorovnal výchozí checkpoint včetně obou správných „Nevím“.
 Všechny čtyři původní chyby přetrvaly. Kandidáta ponechávám pro
 srovnání, výchozí ověřený checkpoint zůstává referencí.
 
+Přidal jsem deset scén s pokynem k přesunu ručníku. V některých se
+přesun uskuteční, jinde je poloha stále neznámá nebo ručník skončí na
+jiném místě. Audit nenašel duplicity ani překryv se stávajícími sadami.
+Cílem bylo ověřit, zda procvičení pokynu a následného stavu pomůže
+určit skutečnou polohu i v oddělených scénách.
+
+Po 48 krocích z referenčního checkpointu na všech 184 scénách měl
+kandidát 7e14af6036c54c77aff819cfef8d8975 na tréninkových scénách 81/184
+oproti 65/184 před během a na deseti nových scénách 4/10 oproti 3/10.
+Správně zvládl všechny tři provedené přesuny na stůl a jeden případ
+bez známé polohy. Přesuny na jiné místo zatím minul. Oddělená validace
+zůstala 3/7 a parafráze 2/2. Nové příklady ponechávám, kandidáta ukládám
+pro srovnání. Samostatnou odbočku a návrat k hrnku tento běh neměřil.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
