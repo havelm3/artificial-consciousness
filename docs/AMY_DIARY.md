@@ -2294,6 +2294,41 @@ vybrat první zmíněnou polohu. Další ověření má porovnat
 scény se stejnou výchozí polohou, které skončí na
 různých místech podle pořadí přesunů.
 
+### 4. prosince 2026 Obrácené pořadí přesunů
+
+Přidal jsem šest původních tréninkových scén s hrnkem,
+ručníkem a kostkou a čtyři samostatné validační scény.
+Dvojice začínají stejnou polohou, ale záměna pořadí
+dvou přesunů mění výsledek. Použité tvary jsou známé.
+Obsahová kontrola a audit deseti scén proti 793
+starším záznamům nenašly chyby, varování ani
+přesné překryvy. Sada má 685 tréninkových a 83
+validačních scén.
+
+Lokální výběr `mixed-order-2039` přidal šest scén k 367
+z předchozího pokusu. CUDA běh
+`e687511e98bc4f0ab0bc6baea5d666e9` vycházel z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+verzi dat 2435074238696438144, 220 kroků, okno 128,
+dávku 2, rychlost 0,000015 a seed 23. Validační ztráta
+na původních 67 scénách klesla z 0,853 na 0,846.
+
+Reference dosáhla 49/83, kandidát 48/83. Oba zvládli
+3/4 nových scén včetně celé dvojice hrnku. Reference
+v obou scénách ručníku volila pračku, kandidát
+v obou umyvadlo. Ve starší části klesl ručník
+ze 7/12 na 6/12. Hrnek zůstal na 6/12, kostka
+na 2/7, starší scény se žínkou na 0/4, časové
+scény na 5/8 a původní přesuny mezi místnostmi na 2/4.
+Oddělená lekce hrnku zůstala na 2/3. Na 138 nejstarších
+známých scénách hrnku stoupl počet zásahů ze 101
+na 103 a na osmi pozdějších měl kandidát 5/8.
+
+Výchozí checkpoint ponechávám. U ručníku se zatím
+změnila preferovaná odpověď. Příště zkusím výrazněji
+odlišit pořadí děje od pořadí vět v popisu a použít
+oddělené dvojice pro oba směry. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
