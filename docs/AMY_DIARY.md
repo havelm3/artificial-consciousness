@@ -1108,6 +1108,41 @@ hrnku na oddělených scénách. Starší checkpoint zůstává srovnávací.
 Příští výběr má zvýšit zastoupení ručníku a zachovat hrnek a kostku.
 Test se nepoužil ani při výběru checkpointu.
 
+### 4. prosince 2026 Více ručníků při opakování hrnku a kostky
+
+Zkoušel jsem, zda Amy rozšíří znalosti na koupelnu a udrží obě
+polohy hrnku. Přidal jsem deset původních scén, osm s otázkou na
+ručník a po jedné s otázkou na hrnek a kostku. Audit nenašel chyby,
+varování ani překryv. Všechny slovní tvary jsou z dosavadního
+tréninkového slovníku. Celý tréninkový split má 355 scén.
+
+Lokální výběr `mixed-towel-1749` obsahuje 62 kontrastních scén,
+z toho 23 s ručníkem, 32 s hrnkem a 7 s kostkou. Pro hrnek zahrnuje
+15 nejnovějších scén pro každou přímou odpověď a obě scény s poslední
+známou polohou. Pro ručník a kostku používá všechny kontrastní scény
+s použitelnou stopou. Podíl ručníku vzrostl z 15/92 na 23/62.
+Oba CUDA běhy vycházejí z checkpointu
+`593b8c7fcb1c4089af0ff16ce26a9b0f`, mají 320 kroků, okno 112,
+dávku 2, seed 23 a verzi dat 7184061371014363496.
+
+Při rychlosti 0,0001 měl běh `09124a2487344939ab66430217931ee5`
+validační ztrátu 0,530, skóre 65/98 na známé lekci a 2/3 na oddělené
+validaci hrnku. Při rychlosti 0,00025 měl běh
+`decb4b69246e48c08324296d804e7b53` ztrátu 0,431 a skóre 62/98
+a 1/3. Výchozí ztráta byla 0,707 a výchozí skóre 63/98 a 2/3.
+Oba kandidáti dosáhli 11/34 v širší validaci oproti výchozím 7/34.
+Pomalejší měl hrnek 6/12, ručník 3/12, kostku 2/7 a brýle 0/3.
+Rychlejší měl hrnek 3/12, ručník 6/12, kostku 2/7 a brýle 0/3.
+Výchozí skóre po tématech bylo 5/12, 0/12, 2/7 a 0/3.
+
+Pro další výuku volím `09124a2487344939ab66430217931ee5` při
+rychlosti 0,0001. Hrnku zůstaly obě konkrétní odpovědi na oddělené
+validaci a u ručníku se objevily tři správné odpovědi „Na pračce“.
+Rychlejší kandidát slouží pro srovnání, protože už odpovídal i
+„U umyvadla“, ale ztratil část výkonu u hrnku. Test se nepoužil.
+Další výběr má procvičit také ručník u umyvadla a pokračovat
+v kombinaci nových scén se staršími tématy.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
