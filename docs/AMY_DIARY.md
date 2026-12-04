@@ -119,6 +119,16 @@ e2ae791647024a1598ce77da5fc967cc dosáhl 22/23 na tréninkových scénách
 stejnými chybami. Uložil jsem ho jako výchozí bod pro další pokusy
 s hrnkem. Podmínka pro přechod k další doméně zůstává nesplněná.
 
+V prvním cíleném běhu jsem ve stávající sadě dvakrát zopakoval tři
+tréninkové scény. Zahrnul jsem chybnou odpověď u modrého hrnku ve dřezu
+a po jedné scéně pro „Na stole“ a „Nevím“. Cílem bylo doučit konkrétní
+chybu a udržet rozlišení odpovědí. Po 32 krocích v běhu
+focused-cup-0909 Amy modrý hrnek stále minula a přibyla další chyba
+u dřezu. Tréninkové skóre kleslo z 22/23 na 21/23, validace zůstala
+3/7 a parafráze 2/2. Ponechávám checkpoint e2ae791647024a1598ce77da5fc967cc
+a v dalším pokusu dám přednost novým situacím před dalším opakováním
+těchto tří scén.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
