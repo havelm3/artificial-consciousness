@@ -700,6 +700,41 @@ lekce opakoval fragment odpovědi. Test se nepoužil. Referenční
 checkpoint ponechávám. Další pokus má prověřit, zda model dovede
 vybrat správnou celou odpověď z trojice, i když se při generování zacyklí.
 
+### 4. prosince 2026 Výběr ze tří hotových odpovědí
+
+Prověřil jsem, zda Amy pozná správnou odpověď, i když ji při volném
+generování nedokončí. Na 12 oddělených scénách s hrnkem jsem porovnal
+checkpoint 55ea6159f225432f8660f6d8724d1e1f a jeho kandidáta
+3344a87a7ce54b688334db7f84b44ac7 z předchozího běhu. Sonda měřila
+ztrátu pro každou z trojice odpovědí při zmrazených vahách, se stejným
+tokenizerem a formátem. Reporty jsou v adresářích
+`position-choices-b4442356ad5444eb8fdfb0f934de2707` a
+`position-choices-d1816bb34e334226ac0d14db9ebced82`.
+
+Oba checkpointy řadily „Nevím“ první ve všech 12 případech. Po odečtení
+ztráty odpovědi na samotnou otázku vybraly oba vždy „Na stole“.
+Obě metody tedy daly 4/12 a žádná u těchto checkpointů neprokázala,
+že volba odpovědi reaguje na popsanou scénu. Přesné první odpovědi
+na známých a širších scénách z předchozího běhu jsou uvedeny výše.
+
+### 4. prosince 2026 Kratší navázání při nízké rychlosti učení
+
+Zkoušel jsem, zda zkrácení na deset kroků zachová přesné odpovědi.
+Přidal jsem tři původní scény s rozdílem mezi polohou hrnku a polohou
+nádobí. Audit tří scén nenašel chyby, varování ani překryv. Lekce má
+52 scén a 102 slovních tvarů, nově v ní jsou „odnesla“ a „viděla“,
+známé z širších dat. Celý tréninkový split má 287 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+ac47bb7472cc464ab7c3e0685f370621 s oknem 48, dávkou 2, rychlostí
+0,0001 a seedem 41. Verze dat v logu je 432800411189075608. Validační
+ztráta klesla z 2,971 na 2,955. Přesné první odpovědi klesly z 15/52
+na 6/52 na známých scénách, z 1/3 na 0/3 na validaci lekce a z 6/34
+na 3/34 v širší validaci. Ve všech třech případech na validaci lekce
+se opakoval fragment „Ve d“. Test jsem nepoužil. Referenční checkpoint
+ponechávám. Další pokus má ověřit, zda trénink s delším oknem lépe
+zachytí souvislost mezi celým pozorováním a odpovědí.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
