@@ -1888,6 +1888,42 @@ ponechávám jako srovnání pro poslední známou polohu. Další výběr
 má zvýšit počet takových příkladů a procvičit kelímek a ručník.
 Test se nepoužil.
 
+### 4. prosince 2026 Poslední známá poloha u dalších předmětů
+
+Zkoušel jsem, zda Amy pozná, kdy popis dokládá přesun a kdy
+jen starší pozorování. Přidal jsem 12 původních tréninkových
+scén. Čtyři mají doloženou současnou polohu, čtyři pouze
+poslední známou polohu a čtyři opakují kelímek a ručník.
+Čtyři další oddělené scény testují stejný rozdíl u klíčů a čepice.
+Audit 16 nových příkladů nenašel chyby, varování ani překryv.
+Tréninkové tvary jsou z dosavadního slovníku. Sada má 607
+tréninkových a 67 validačních scén.
+
+Lokální výběr `mixed-time-1934` přidal všech 12 nových scén
+k předchozím 305. Oba CUDA běhy vycházejí z checkpointu
+`mixed-time-1929/export-0.00018/language.ctm`. Použily
+850 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 13101452406266293583. Výchozí ztráta byla 0,948
+a skóre 94/131 na známém hrnku, 2/3 na oddělené lekci hrnku
+a 35/67 v celé validaci. Běh `6cb7a55e9a1547cb9393da2d256ce4bf`
+při rychlosti 0,00009 měl ztrátu 0,882 a skóre 95/131, 1/3 a 33/67.
+Běh `fd45b924e77d4d3483c57c11518f34c8` při rychlosti 0,00016
+měl ztrátu 0,847 a skóre 93/131, 1/3 a 28/67.
+
+V osmi časových scénách měla reference i pomalejší kandidát 4/8
+a rychlejší 3/8. Všechny správné odpovědi určovaly současnou polohu.
+Poslední známou polohu neurčil přesně ani jeden. Na původních
+59 scénách měla reference 31 správných odpovědí, pomalejší
+29 a rychlejší 25. Pomalejší zlepšil ručník z 6/12 na 7/12
+a kelímek z 1/4 na 2/4, ztratil však po jedné odpovědi o hrnku,
+kapesníku, kartáčku a kostce.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-time-1929/export-0.00018/language.ctm`.
+Další pokus má použít pestřejší dvojice se stejnou otázkou a stejným
+místem, ale odlišnou časovou informací. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

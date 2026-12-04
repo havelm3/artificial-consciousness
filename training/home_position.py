@@ -2,15 +2,15 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 595),
+    "train": range(223, 607),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
 POSITION_INFERENCE_TRAIN_RANGE = range(317, 327)
 POSITION_BATHROOM_TRAIN_RANGE = range(327, 335)
 POSITION_TIME_RANGES = {
-    "train": range(583, 595),
-    "validation": range(59, 63),
+    "train": range(583, 603),
+    "validation": range(59, 67),
 }
 
 POSITION_CASES = {
@@ -616,6 +616,18 @@ POSITION_CASES = {
         ("Před snídaní byl kartáček v kelímku. Pak jsem šla do kuchyně a už ho neviděla.", "Kde je kartáček?", "Naposledy byl v kelímku."),
         ("Čepice byla na věšáku. Sundala jsem ji a dala na lavici.", "Kde je čepice?", "Na lavici."),
         ("Když jsem šla z předsíně do pokoje, čepice byla na věšáku. Pak jsem ji už neviděla.", "Kde je čepice?", "Naposledy byla na věšáku."),
+        ("Když jsem ráno dala talíř na stůl, hrnek byl ve dřezu. Pak jsem šla do pokoje a hrnek jsem už neviděla.", "Kde je hrnek?", "Naposledy byl ve dřezu."),
+        ("Hrnek jsem ráno viděla u talíře na stole. Po snídani jsem už viděla jen zavřené dveře do kuchyně.", "Kde je hrnek?", "Naposledy byl na stole."),
+        ("Ručník jsem před snídaní viděla u umyvadla. Pak jsem byla v kuchyni a z koupelny jsem už nic neviděla.", "Kde je ručník?", "Naposledy byl u umyvadla."),
+        ("Čepice byla ráno na lavici. Pak jsem si vzala klíče a čepici jsem už neviděla.", "Kde je čepice?", "Naposledy byla na lavici."),
+        ("Před snídaní jsem viděla ručník u umyvadla. Teď jsem ho složila a položila na pračku.", "Kde je ručník?", "Na pračce."),
+        ("Hrnek jsem před snídaní nechala na stole, ale po snídani jsem ho dala do dřezu vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Klíče byly v zámku. Teď jsem je odložila vedle kapesníku na lavici.", "Kde jsou klíče?", "Na lavici."),
+        ("Čepice byla na lavici. Po příchodu jsem ji pověsila na věšák vedle kabátu.", "Kde je čepice?", "Na věšáku."),
+        ("Žínka se suší u umyvadla. Kelímek jsem vzala z pračky a postavila k ní.", "Kde je kelímek?", "U umyvadla."),
+        ("Kelímek jsem dala na pračku, kde leží tričko. Ručník jsem pověsila u umyvadla.", "Kde je kelímek?", "Na pračce."),
+        ("Kelímek stojí na pračce. Ručník jsem po sprše pověsila tam, kde u umyvadla visí žínka.", "Kde je ručník?", "U umyvadla."),
+        ("Čepici jsem nechala na lavici. Ručník jsem složila a položila na pračku.", "Kde je ručník?", "Na pračce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -681,6 +693,10 @@ POSITION_CASES = {
         ("Když jsem odešla do pokoje, byl hrnek ještě ve dřezu. Od té doby jsem ho neviděla.", "Kde je hrnek?", "Naposledy byl ve dřezu."),
         ("Před sprchou jsem nechala ručník na pračce. Teď visí vedle umyvadla.", "Kde je ručník?", "U umyvadla."),
         ("Ručník jsem ráno viděla u umyvadla. Po snídani jsem už do koupelny nešla.", "Kde je ručník?", "Naposledy byl u umyvadla."),
+        ("Před odchodem byly klíče na stole. Když jsem se vrátil, dal jsem je do zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Když jsem šla do pokoje, klíče byly na stole. Teď jsem ještě v pokoji a klíče nevidím.", "Kde jsou klíče?", "Naposledy byly na stole."),
+        ("Čepice byla na věšáku. Když jsem přišla domů, sundala jsem ji a dala na lavici.", "Kde je čepice?", "Na lavici."),
+        ("Když jsem byla ještě v předsíni, čepice visela na věšáku. Od té doby jsem ji neviděla.", "Kde je čepice?", "Naposledy byla na věšáku."),
     ],
     "test": [
         # The first six cases form the original progression gate.
