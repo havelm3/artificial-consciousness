@@ -1319,6 +1319,42 @@ Referencí pro další výuku zůstává
 Při dalším rozšiřování přidáme blízké situace s klíči a zachováme
 procvičování hrnku, ručníku, kostky a brýlí. Test se nepoužil.
 
+### 4. prosince 2026 Klíče mezi známými domácími předměty
+
+Zkoušel jsem rozšířit učení na klíče na stole, na lavici a v zámku.
+Přidal jsem 12 původních tréninkových scén. Osm se ptá na klíče
+a čtyři vracejí hrnek, ručník, brýle a kostku do společných situací.
+Pět dalších původních scén s klíči patří výhradně do validace.
+Audit 17 nových scén nenašel chyby, varování ani překryv. Všechny
+slovní tvary jsou z dosavadního tréninkového slovníku. Sada má
+427 tréninkových a 39 validačních scén.
+
+Lokální výběr `mixed-keys-1819` přidal k předchozím 128 scénám
+12 nových a čtyři starší s určenou polohou klíčů. Obsahuje 41 scén
+s hrnkem, 37 s ručníkem, 32 s brýlemi, 22 s kostkou a 12 s klíči.
+Oba CUDA běhy vycházejí z checkpointu
+`mixed-case-cube-1804/export-0.00019/language.ctm`. Použily
+480 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 1141438538291921818. Na rozšířené validaci měla
+reference ztrátu 0,673. Běh `d6ced7be362e43429a1f841ca06c97f8`
+při rychlosti 0,00012 ji snížil na 0,586, běh
+`d83bd8a42c694122a56d38c84a7f3ef5` při 0,00025 na 0,568.
+Výchozí checkpoint měl 74/107 na známých scénách, 2/3 na oddělené
+validaci hrnku a 16/39 v širší validaci. Pomalejší měl 68/107,
+2/3 a 16/39. Rychlejší měl 72/107, 0/3 a 11/39.
+
+V širší validaci měla reference hrnek 6/12, ručník 6/12, kostku 2/7,
+brýle 1/3 a klíče 1/5. Pomalejší měl 6/12, 6/12, 1/7, 1/3 a 2/5.
+Obě správné odpovědi o klíčích byly „Na stole“. Rychlejší měl
+2/12, 6/12, 2/7, 1/3 a 0/5. Na původních 34 scénách tak skóre
+kleslo z 15/34 na 14/34 u pomalejšího a 11/34 u rychlejšího běhu.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-case-cube-1804/export-0.00019/language.ctm`.
+Další výběr má zvýšit podíl nových příkladů s klíči na lavici nebo
+v zámku a dál zahrnovat starší témata. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
