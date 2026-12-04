@@ -391,6 +391,44 @@ validační ztráta z 2,452 na 2,601. Cognia kandidáta neuložila, takže
 změnu jeho přesnosti zatím nemáme změřenou. Parametry běhu jsou
 v manifestu c97c8f2db78045ce91aaa8724d02866b. Test zůstal oddělený.
 
+Porovnal jsem osm scén odvozených z českých přepisů Chroma 2023.07
+s osmi našimi scénami se stejným rozložením odpovědí. Adaptace
+neobsahují nové slovní tvary. Odstranil jsem jména a jako provedený
+přesun jsem označil jen případy doložené přepisem nebo jeho komentářem.
+Oba vzorky prošly kontrolou vůči validaci a testu. Zdrojové odkazy na
+jednotlivé řádky a manifesty jsou lokálně v `snapshots/transformer/chroma-comparison`.
+
+Obě větve začaly z checkpointu e2ae791647024a1598ce77da5fc967cc
+a měly 24 kroků, seed 23, okno 96 a rychlost učení 0,0003.
+Vzorky se lišily předměty, délkou i stylem. Obsahovaly 557 a 748
+tokenů v tréninkových korpusech. Větev Chroma snížila validační
+ztrátu z 0,719 na 0,651, ale přesné odpovědi klesly z 8/34 na 7/34.
+Kontrola se ztrátou 0,967 při prvním běhu neuložila. Zopakoval jsem
+stejné tréninkové kroky a uložení podmínil ztrátou na tréninkovém
+vzorku. Zaznamenané průběžné tréninkové ztráty se shodovaly. Přesnost
+obou uložených modelů jsem pak měřil na stejné oddělené validaci.
+
+| Měření | Výchozí model | Chroma | Vlastní scény |
+|---|---:|---:|---:|
+| Celá validace | 8/34 | 7/34 | 12/34 |
+| Vyvážené kontrasty | 2/9 | 1/9 | 4/9 |
+| Vstupy jen se známými tvary | 3/14 | 3/14 | 6/14 |
+| Známá poloha | 2/23 | 4/23 | 3/23 |
+| Chybějící údaj | 6/11 | 3/11 | 9/11 |
+| Parafráze | 2/2 | 2/2 | 1/2 |
+
+Na tomto malém vzorku se vlastní příklady osvědčily lépe ve validaci
+i u odpovědi „Nevím“. Kandidáta ponechávám pro další ověření, protože
+ztratil jednu parafrázi. Pokus sám neodděluje účinek zdroje, stylu a
+délky. Test jsem nepoužil. Přepisy a jejich adaptace jsou uložené
+odděleně od veřejného JSONL balíčku.
+
+Zdroj přepisů je [CoCzeFLA Chroma 2023.07 v LINDAT](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-5183),
+který uvádí CC BY-NC-SA 4.0. Citace korpusu je Chromá, A., Sláma, J.,
+Matiasovitsová, K., a Treichelová, J. (2025), *A morphologically
+annotated longitudinal corpus of spoken Czech child-adult interactions*,
+*Language Resources and Evaluation*, 59, 413–436. [Záznam CHILDES](https://talkbank.org/childes/access/Slavic/Czech/Chroma.html)
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
