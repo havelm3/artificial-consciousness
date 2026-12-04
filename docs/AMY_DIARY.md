@@ -1617,6 +1617,45 @@ Rychlejší kandidát slouží ke srovnání, protože zvládl obě polohy
 Další výběr má připomenout starší úlohy v situacích s čepicí.
 Test se nepoužil.
 
+### 4. prosince 2026 Čepice a opakování klíčů, ručníku a kostky
+
+Zkoušel jsem, zda Amy najde čepici na věšáku a zachová starší
+odpovědi, když čepice vystupuje i ve scénách s jinou otázkou.
+Přidal jsem 12 původních scén, po třech s otázkou na čepici,
+klíče, ručník a kostku. Audit nenašel chyby, varování ani překryv.
+Všechny slovní tvary jsou z dosavadního slovníku. Sada má
+523 tréninkových scén.
+
+Lokální výběr `mixed-retention-1859-all` přidal všech 12 nových
+scén k předchozím 247. Obsahuje 64 scén s hrnkem, 47 s ručníkem,
+39 s klíči, 37 s brýlemi, 27 s kostkou, 25 s čepicí a 20
+s kapesníkem. Výběr `mixed-retention-1859-balanced` ponechal
+nejvýše 18 nejnovějších scén pro každou kombinaci otázky a odpovědi.
+Má 217 scén, po tématech ve stejném pořadí 38, 37, 39, 31, 27,
+25 a 20. Oba CUDA běhy vycházejí z ověřeného checkpointu
+`mixed-review-1839/export-0.00012/language.ctm`. Použily
+720 kroků, okno 128, rychlost 0,0001, dávku 2 a seed 23.
+
+Výchozí ztráta byla 0,715 a skóre 88/118, 2/3 a 25/47.
+Běh na celé směsi `06356b346e73471898b1734149faa29a` měl verzi
+dat 12124336134703031923, ztrátu 0,448 a skóre 87/118 na známých
+scénách, 1/3 na oddělené validaci hrnku a 21/47 v celé validaci.
+Běh na omezené směsi `ef4adf85d77346099b3c034ee313400d` měl verzi
+dat 3689908020192610415, ztrátu 0,407 a skóre 87/118, 2/3 a 24/47.
+
+Celá směs měla v širší validaci hrnek 4/12, ručník 6/12, kostku 2/7,
+brýle 1/3, klíče 4/5, kapesník 2/4 a čepici 2/4. Omezená měla
+6/12, 6/12, 2/7, 1/3, 4/5, 4/4 a 1/4. Reference měla 5/12, 8/12,
+3/7, 1/3, 4/5, 3/4 a 1/4. Omezená směs zvládla všechny
+validační scény s kapesníkem, ale oba kandidáti ztratili
+některé dříve správné odpovědi.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-review-1839/export-0.00012/language.ctm`.
+Při dalším rozšiřování zkusím žínku vedle ručníku a přidám pro ni
+oddělenou validaci. U starších témat ponechám stejnou sadu.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
