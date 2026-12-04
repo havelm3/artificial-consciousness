@@ -12,6 +12,11 @@ mění od nekonzistentních reakcí k odpovědím opřeným o pozorování a zda
 se dovednost přenáší na nové situace. Tato etapa má vytvořit základ pro
 pozdější trénink souvislého uvažování na složitějších úlohách.
 
+Výuku vedeme jako iterativní výzkum. Z konkrétní chyby odvodíme otázku,
+vyzkoušíme změnu a porovnáme odpovědi se stejným výchozím měřením.
+Výsledek určí další pokus. V deníku zachycujeme i pokusy, při kterých
+se Amy nezlepšila nebo ztratila dříve zvládnutou dovednost.
+
 ## 3. prosince 2026 První funkční části
 
 Webový prototyp zpřístupnil kameru, zvuk, virtuální chemii a stav center.

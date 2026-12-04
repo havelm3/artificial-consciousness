@@ -36,6 +36,19 @@ checkpointu. Pro srovnání použij stejný tokenizer, formát a validační son
    srovnání obou modelů. Testové scény ponech mimo trénink a použij je
    k ověření podmínky pro postup podle implementačního plánu.
 
+## Iterativní výzkum
+
+Každý experiment začni otázkou vycházející z konkrétní chyby. Zapiš,
+jakou změnu zkoušíš a podle čeho poznáš, že pomohla. Kde to jde, měň
+jednu podmínku a porovnej výchozí a nový checkpoint stejnou sondou.
+Pokud se podmínek změní víc, zaznamenej je a nepřisuzuj výsledek jen
+jedné z nich.
+
+Podle výsledku rozhodni, jestli pokus zopakovat, změnit postup nebo
+ponechat dosavadní checkpoint. Zlepšení, které má ovlivnit další fázi
+výuky, potvrď na nových oddělených scénách. Ukládej verzi dat, parametry
+běhu a výsledky tak, aby srovnání šlo zopakovat.
+
 ## Trenérský deník a dataset pro Hugging Face
 
 Průběžně aktualizuj `docs/AMY_DIARY.md` při změně dat, strategie nebo
