@@ -886,6 +886,33 @@ Všechny správné odpovědi kandidáta byly „Nevím“. Test se nepoužil.
 Referenční checkpoint ponechávám. Další krok je kontrolované srovnání
 vstupu při generování s tokenem začátku sekvence a bez něj.
 
+### 4. prosince 2026 Generování s tokenem začátku sekvence
+
+Prověřil jsem, zda přidání počátečního tokenu 318 obnoví správné
+odpovědi při volném generování. Přidal jsem tři původní scény.
+Audit nenašel chyby, varování ani překryv. Lekce má 73 scén a 109
+slovních tvarů. Přibylo „našla“, známé z širších dat. Celý tréninkový
+split má 308 scén.
+
+Lokální sonda `starter-bos-1655` používá překladač MSVC a knihovny
+Cognia z lokálního release sestavení. Nad stejným promptem a stejným
+checkpointem generuje při obou variantách nejvýše 32 tokenů metodou
+greedy. Jedinou změnou je přidání počátečního tokenu. Výsledek bez
+počátečního tokenu je kontrola. Test se nepoužil.
+
+Referenční checkpoint 55ea6159f225432f8660f6d8724d1e1f měl bez
+počátečního tokenu 20/73 na známých scénách, 1/3 na oddělené validaci
+lekce a 6/34 v širší validaci. S počátečním tokenem měl 19/73,
+1/3 a 6/34. Všechny správné odpovědi v obou podmínkách byly „Nevím“.
+
+Kandidát aca45c2e45af4144998fca5c12061d05 z dvacetiskrokového
+kapacitního běhu měl v obou variantách 23/73, 1/3 a 11/34. Všechny
+jeho správné odpovědi byly také „Nevím“. Nový trénink v této
+diagnostické iteraci neběžel. Samotné doplnění počátečního tokenu
+žádnou odpověď s uvedenou polohou neopravilo. Referenční checkpoint
+ponechávám. Další pokus má prověřit vliv sedmi textových tokenů
+koncové značky na tréninkový signál pro samotnou odpověď.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
