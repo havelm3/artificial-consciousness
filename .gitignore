@@ -9,6 +9,7 @@ snapshots/dpsh/
 snapshots/adapter/
 datasets/*
 !datasets/.gitkeep
+!datasets/amy-czech/
 
 # Local editor and OS state.
 .idea/

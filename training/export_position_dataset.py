@@ -1,0 +1,68 @@
+"""Export the home position curriculum as a versioned Hugging Face dataset."""
+
+import hashlib
+import json
+from pathlib import Path
+
+from home_position import POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES, position_prompt
+
+
+DATASET = Path(__file__).resolve().parents[1] / "datasets" / "amy-czech"
+DOMAIN = "home-location"
+
+
+def export():
+    files = {}
+    seen = set()
+    splits = {**POSITION_CASES, "paraphrase": POSITION_PARAPHRASES}
+    for split, cases in splits.items():
+        for index, (scene, question, answer) in enumerate(cases):
+            user = position_prompt(scene, question, question_first=True)
+            identity = hashlib.sha256(user.encode("utf-8")).hexdigest()
+            normalized = " ".join(user.casefold().split())
+            if normalized in seen:
+                raise ValueError(f"Repeated prompt in {split}: {user}")
+            seen.add(normalized)
+            # These are curriculum blocks, not empirical difficulty scores.
+            if split == "train":
+                difficulty = "multi-object" if index >= 184 else "context" if index >= 56 else "intro"
+            else:
+                original_count = {"validation": 7, "test": len(POSITION_GATE_CASES), "paraphrase": 2}[split]
+                difficulty = "intro" if index < original_count else "context"
+            skills = ["answer_unknown" if answer == "Nevím." else "locate_from_context"]
+            if split == "train" and 174 <= index < 184:
+                skills.append("instruction_vs_outcome")
+            if difficulty == "multi-object":
+                skills.append("track_multiple_objects")
+            group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
+            row = {
+                "id": f"{DOMAIN}-{identity}",
+                "domain": DOMAIN,
+                "difficulty": difficulty,
+                "skills": skills,
+                "split": split,
+                "evaluation_group": group,
+                "source_index": index,
+                "scene": scene,
+                "question": question,
+                "answer": answer,
+                "messages": [{"role": "user", "content": user}, {"role": "assistant", "content": answer}],
+            }
+            files.setdefault((difficulty, split), []).append(row)
+
+    inventory = {}
+    for (difficulty, split), rows in sorted(files.items()):
+        relative = f"data/{DOMAIN}/{difficulty}/{split}.jsonl"
+        path = DATASET / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                        encoding="utf-8", newline="\n")
+        inventory[relative] = {"rows": len(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    (DATASET / "manifest.json").write_text(
+        json.dumps({"schema_version": 1, "files": inventory}, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    print(f"Exported {len(seen)} scenes in {len(inventory)} files")
+
+
+if __name__ == "__main__":
+    export()

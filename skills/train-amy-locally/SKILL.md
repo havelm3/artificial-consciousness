@@ -65,6 +65,10 @@ pro licenci a oddělené sady pro trénink, validaci a test. Pro budoucí
 kartu datasetu zaznamenej, co každá fáze učí, jak se měří výsledky a
 kde Amy zatím selhává.
 
+Po změně scén obnov JSONL a manifest podle `docs/DATASET.md`.
+Pro cílený běh lze vybrat obtížnost a dovednost z JSONL. Porovnávej
+výsledky na celé validaci a zaznamenej výběr tréninkových příkladů.
+
 Jsme v počáteční fázi. Dokumentuj přechod od nekonzistentních odpovědí
 k odpovědím opřeným o pozorování i v nových scénách. Tento přenos je
 první ověřitelný krok k souvislému uvažování a základ pro pozdější

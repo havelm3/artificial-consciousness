@@ -9,6 +9,7 @@ import subprocess
 from uuid import uuid4
 
 from home_position import CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, position_chat_record, position_prompt
+from position_dataset import load_position_split
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +24,10 @@ def main():
     parser.add_argument("--position-bpe", action="store_true", help="Train a 320-token BPE tokenizer from this run's training corpus.")
     parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
+    parser.add_argument("--position-data", type=Path, help="Read the exported JSONL curriculum.")
+    parser.add_argument("--position-difficulty", choices=("intro", "context", "multi-object"))
+    parser.add_argument("--position-skill", choices=("locate_from_context", "answer_unknown",
+                                                     "instruction_vs_outcome", "track_multiple_objects"))
     parser.add_argument("--capacity-probe", action="store_true", help="Fit known examples and score those same examples.")
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",
@@ -70,6 +75,24 @@ def main():
     if args.evaluate and args.init is None:
         parser.error("--evaluate requires --init")
     evaluate_only = args.evaluate or args.random_baseline
+    if (args.position_difficulty or args.position_skill) and not args.position_data:
+        parser.error("Position filters require --position-data.")
+    if args.position_data and (not args.assistant_only or args.position_phase != "all"):
+        parser.error("--position-data requires --assistant-only and --position-phase all.")
+    if evaluate_only and (args.position_difficulty or args.position_skill):
+        parser.error("Position filters apply only during training.")
+    evaluation_split = "known" if args.capacity_probe else "test" if evaluate_only else "validation"
+    position_cases = POSITION_CASES
+    if args.position_data:
+        try:
+            position_cases = {
+                split: load_position_split(args.position_data, split,
+                                           args.position_difficulty if split == "train" else None,
+                                           args.position_skill if split == "train" else None)
+                for split in ("train", evaluation_split)
+            }
+        except (OSError, ValueError, KeyError) as error:
+            parser.error(str(error))
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
     trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
     model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
@@ -83,7 +106,6 @@ def main():
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
-    evaluation_split = "known" if args.capacity_probe else "test" if evaluate_only else "validation"
     for split in ("train", evaluation_split):
         if args.capacity_probe:
             rows = [
@@ -100,7 +122,7 @@ def main():
         if args.assistant_only:
             corpus = "".join(
                 position_chat_record(position_prompt(scene, question, args.question_first), answer, args.compact_chat)
-                for scene, question, answer in POSITION_CASES[split]
+                for scene, question, answer in position_cases[split]
                 if split != "train" or args.position_phase == "all" or answer != "Nevím."
             )
         if args.position_phase == "cup":
@@ -140,6 +162,8 @@ def main():
     mode = ("capacity-probe" if args.capacity_probe else "random-baseline" if args.random_baseline
             else "evaluate" if args.evaluate else "train")
     manifest = {"stage": args.stage, "lesson": args.lesson, "position_phase": args.position_phase,
+                "position_data": str(args.position_data.resolve()) if args.position_data else None,
+                "position_difficulty": args.position_difficulty, "position_skill": args.position_skill,
                 "compact_chat": args.compact_chat,
                 "question_first": args.question_first,
                 "evaluation_split": evaluation_split,

@@ -338,6 +338,14 @@ a 1/6 na testu. Při známé poloze měl 1/13 na validaci a 0/12 na testu.
 Původní šestice pro postup dala 1/6. Při dalších volbách v tréninku
 používám validaci. Test zůstává oddělený pro ověření výsledku.
 
+Připravil jsem verzovaný JSONL balíček s 223 tréninkovými,
+19 validačními a 18 testovacími scénami a dvěma parafrázemi.
+Výuku lze filtrovat podle obtížnosti a označené dovednosti.
+Kontrolní běh z JSONL vybral 39 scén se sledováním více předmětů,
+načetl všech 19 validačních scén a dokončil jeden krok v Cognia.
+Tím se ověřila práce s daty. Přesnost tohoto kandidáta nebyla měřena.
+Karta datasetu a postup reprodukce jsou v `docs/DATASET.md`.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

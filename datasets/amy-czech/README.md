@@ -1,0 +1,70 @@
+---
+language:
+  - cs
+task_categories:
+  - question-answering
+pretty_name: Amy Czech Home Location
+configs:
+  - config_name: home-location
+    data_files:
+      - split: train
+        path: "data/home-location/*/train.jsonl"
+      - split: validation
+        path: "data/home-location/*/validation.jsonl"
+      - split: test
+        path: "data/home-location/*/test.jsonl"
+      - split: paraphrase
+        path: "data/home-location/*/paraphrase.jsonl"
+---
+
+# Amy Czech Home Location
+
+České příklady pro první etapu iterativního výzkumu Amy. Každý záznam
+obsahuje krátkou domácí scénu, otázku na polohu a očekávanou odpověď.
+Scény jsou jednotlivě napsané fiktivní příklady z projektu Amy.
+
+## Struktura
+
+`data/<doména>/<obtížnost>/<split>.jsonl` umožňuje přidat další domény.
+Současná doména je `home-location`.
+
+| Úroveň | Trénink | Validace | Test | Parafráze |
+|---|---:|---:|---:|---:|
+| `intro` | 56 | 7 | 6 | 2 |
+| `context` | 128 | 12 | 12 | 0 |
+| `multi-object` | 39 | 0 | 0 | 0 |
+| **Celkem** | **223** | **19** | **18** | **2** |
+
+Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
+polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
+sledování více předmětů. Obtížnost položek zatím nebyla empiricky kalibrována.
+
+## Schéma záznamu
+
+| Pole | Význam |
+|---|---|
+| `id` | Doména a SHA-256 textu uživatelského vstupu |
+| `domain`, `difficulty`, `split` | Oddíl odpovídající cestě souboru |
+| `scene`, `question`, `answer` | Samostatné části příkladu |
+| `messages` | Tah uživatele s otázkou a scénou a tah asistenta s krátkou odpovědí |
+| `skills` | Dovednosti procvičované scénou |
+| `evaluation_group` | Split nebo `progression_gate` pro původní testovací šestici |
+| `source_index` | Pořadí od nuly v původním splitu |
+
+`locate_from_context` označuje určení známé polohy, `answer_unknown`
+chybějící údaj, `instruction_vs_outcome` blok pokynů a jejich výsledků
+a `track_multiple_objects` bloky s více předměty. Značky popisují úlohu.
+Odpovědi na známé tréninkové příklady měří vybavení naučené odpovědi.
+Přenos měříme na oddělených situacích nebo formulacích. Samotná shoda
+odpovědi nedokládá interní postup modelu.
+
+## Použití a vydání
+
+Pro průběžnou volbu checkpointu použij `validation`. `test` slouží
+k ověření vybrané varianty a `paraphrase` ke kontrole formulací.
+Úroveň `multi-object` zatím nemá vlastní oddělený soubor.
+`manifest.json` obsahuje verzi schématu, počty řádků a kontrolní součty.
+
+Tento adresář je kořen balíčku pro Hugging Face Dataset Hub. Karta mapuje
+splity pro prohlížeč datasetu. Před veřejným vydáním doplň rozhodnutou
+licenci a vyber cílový datasetový repozitář. Licence zatím nebyla stanovena.

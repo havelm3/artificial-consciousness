@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "files": {
+    "data/home-location/context/test.jsonl": {
+      "rows": 12,
+      "sha256": "da8cdbf84de4fa9553d29e953dd33301d7d8d964045d62c6e9d5d713536cd01c"
+    },
+    "data/home-location/context/train.jsonl": {
+      "rows": 128,
+      "sha256": "ea4387c5b6723bad5149af96b5f4429d3189a4963a22a3ebdba79a1ca99b4c93"
+    },
+    "data/home-location/context/validation.jsonl": {
+      "rows": 12,
+      "sha256": "496d1f2c53b98ff3b6eba0badecfc98f77a533a0d678627c0f241f73c0cfa61c"
+    },
+    "data/home-location/intro/paraphrase.jsonl": {
+      "rows": 2,
+      "sha256": "1cb4556d58b089296bdcc970279306b598686089624bb67f029b2a7b38d44c66"
+    },
+    "data/home-location/intro/test.jsonl": {
+      "rows": 6,
+      "sha256": "abbe4731d2a3ce730504711a4a9d1cdc5d8a2a94162b5b6c4a928d96641a2b08"
+    },
+    "data/home-location/intro/train.jsonl": {
+      "rows": 56,
+      "sha256": "a5e4a7b739b952ffb95a070eddd01ca645d2b27d49b2e7e36dab4536bf061057"
+    },
+    "data/home-location/intro/validation.jsonl": {
+      "rows": 7,
+      "sha256": "35a22d491f5087fc6b9fdbdaee26a82dcbab0b5d43320b31943298e9b6904957"
+    },
+    "data/home-location/multi-object/train.jsonl": {
+      "rows": 39,
+      "sha256": "107b901b6d362348be284e725f654507a4201ca71f212d09f1c83ea06e5fc5fa"
+    }
+  }
+}
