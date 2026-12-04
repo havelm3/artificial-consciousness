@@ -190,6 +190,17 @@ Tréninková sada má 56 scén s hrnkem a 78 scén v celé doméně.
 Validační a testové sady zůstaly oddělené. Tato iterace rozšiřuje data,
 výsledek tréninku na ní zatím nemáme.
 
+Na rozšířené sadě jsem spustil 48 kroků z checkpointu
+289e01e106e540ab9d7d8b9d92b280a0. Zkoušel jsem, zda více různých situací
+pomůže zejména s odpovědí „Ve dřezu“. Kandidát aec2fb6a4bda4c4397c8f80fac24d736
+dosáhl 40/56 oproti 33/56 u dosavadního checkpointu
+e2ae791647024a1598ce77da5fc967cc. Podle odpovědí se „Na stole“ zlepšilo
+z 10/18 na 17/18 a „Nevím“ z 13/19 na 14/19, zatímco „Ve dřezu“ kleslo
+z 10/19 na 9/19. Oba modely měly na stejné validaci 3/7 a u parafrází 2/2.
+Na validační scéně s dřezem chyba přetrvala. Ponechávám dosavadní
+checkpoint jako výchozí. Srovnání ověřuje výsledek celého běhu,
+protože se oproti dosavadnímu modelu lišila data i počet kroků.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
