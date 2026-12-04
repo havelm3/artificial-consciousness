@@ -2091,6 +2091,45 @@ validaci vůči kontrole, ale výkon zůstal pod referencí.
 Další pokus má zkusit menší aktualizaci vah při stejném
 počtu kroků a ověřit, zda zachová dřívější schopnosti.
 
+### 4. prosince 2026 Rychlost učení při stejném výběru
+
+Přidal jsem čtyři původní koupelnové scény s kartáčkem
+a žínkou. Obě polohy se objevují ve spojení se známým
+ručníkem nebo kelímkem. Obsahová kontrola a audit všech
+čtyř scén proti 747 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Všechny slovní tvary jsou
+známé. Tréninková sada má 649 scén.
+
+Lokální výběr `mixed-low-rate-2009` přidal čtyři scény
+k 341 z vyvážené varianty předchozího pokusu. Oba běhy
+navázaly na `mixed-time-1929/export-0.00018/language.ctm`
+se stejnou verzí dat 13955885701009085733, 750 kroky,
+oknem 128, dávkou 2 a seedem 23. CUDA běh
+`ed3e566377a8457f99b9bcc672901564` použil rychlost 0,000035,
+kontrola `03a1d78836bb40e78708073718ea52bf` rychlost 0,0001.
+Výchozí validační ztráta 0,948 klesla na 0,934 a 0,853.
+
+Výchozí model, pomalejší běh a kontrola dosáhly v širší
+validaci 35/67, 31/67 a 37/67. Oddělená lekce o hrnku
+zůstala ve všech případech na 2/3. Na původních 133
+známých scénách hrnku bylo správně 95, 98 a 99 odpovědí.
+Pomalejší běh i kontrola zvládly další dvě z pěti
+později přidaných scén hrnku. Ve starší části validace
+měl hrnek 5/12, 5/12 a 6/12, ručník 6/12, 7/12 a 7/12,
+kelímek 1/4, 1/4 a 3/4 a kostka 4/7, 2/7 a 2/7.
+Kartáček zůstal na 3/4 a žínka na 0/4. Časové scény
+měly 4/8, 3/8 a 5/8. Kontrola jako jediná správně
+uvedla jednu poslední známou polohu ze čtyř.
+Test se nepoužil.
+
+Pro další běh vybírám
+`snapshots/transformer/03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Výběr stojí na širší validaci, stejné oddělené lekci
+hrnku a zlepšení u kelímku a časových scén. Regresi
+u kostky a výsledky žínky ověřím i na nových oddělených
+scénách. Nižší rychlost při stejném počtu kroků v tomto
+pokusu přesnost nezlepšila.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
