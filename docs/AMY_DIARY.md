@@ -3141,6 +3141,35 @@ Nižší ztráta rychlejšího běhu se v tomto srovnání
 neprojevila vyšším počtem správných odpovědí.
 Výchozí checkpoint ponechávám. Test se nepoužil.
 
+### Na židli a pod židlí
+
+Přidal jsem šest tréninkových a čtyři samostatné
+validační scény, které rozlišují polohu na židli
+a pod ní. Používají známé předměty a slovní tvary.
+Audit proti 1031 starším záznamům nenašel chyby,
+varování ani přesné překryvy. Sada má 855
+tréninkových a 151 validačních scén.
+
+CUDA běh `da2f434b95ae4ac5b81d9c23f88dd7b7` použil
+celý výběr `mixed-chair-2240` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+s předchozím pomalejším během byly 450 kroků, okno 128,
+dávka 2, rychlost 0,000008, seed 23 a 78 oken z 95
+starších validačních scén. Verze dat byla 2830159909525483233.
+Ztráta klesla z 0,440076 na 0,296330.
+
+Reference dosáhla 78/151 a kandidát 77/151. V nové
+čtveřici měli oba 1/4, správně našli kostku pod židlí.
+Miska a kelímek stouply z 2/12 na 4/12 a zásuvka z
+1/4 na 2/4. Krabice zůstala na 7/16, časové scény
+klesly ze 4/8 na 3/8 a scénky se změnou záměru ze
+4/4 na 3/4. Výsledek lekce hrnku zůstal na 120/160
+u známých a 2/3 u oddělených scén.
+
+Výchozí checkpoint ponechávám. Příště zařadím i
+příklady s jedním předmětem a ověřím, jak často
+Amy používá samotné spojení „Na židli.“ Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
