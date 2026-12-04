@@ -85,7 +85,8 @@ def main():
     parser.add_argument("--chat-format", action="store_true")
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
-    parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase", "cup-validation"),
+    parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase",
+                                            "cup-train", "cup-validation"),
                         default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
@@ -113,6 +114,7 @@ def main():
     rows = []
     position_splits = {**POSITION_CASES, "known": CAPACITY_CASES[:args.known_count],
                        "paraphrase": POSITION_PARAPHRASES,
+                       "cup-train": [case for case in POSITION_CASES["train"] if case[1] == CUP_QUESTION],
                        "cup-validation": [case for case in POSITION_CASES["validation"] if case[1] == CUP_QUESTION]}
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question, args.question_first), answer)
@@ -158,6 +160,13 @@ def main():
         )
         report["position_gate_passed"] = passed
         print(f"Position test gate passed: {passed}")
+    if args.suite == "position":
+        by_answer = {}
+        for row in rows:
+            counts = by_answer.setdefault(row["target"], {"correct": 0, "total": 0})
+            counts["total"] += 1
+            counts["correct"] += row["target_present"]
+        report["by_expected_answer"] = by_answer
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     metric = "Exact first answer" if args.suite == "position" else "Expected phrase present"

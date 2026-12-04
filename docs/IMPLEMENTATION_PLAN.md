@@ -189,6 +189,10 @@ Varianta `--question-first` umístí popis mezi otázku a odpověď. Po
 40 krocích při rychlosti 0,001 a okně 64 zůstala přesnost oproti vstupnímu
 checkpointu ve stejném formátu 1/3 na validaci hrnku a 1/2 na parafrázích.
 Model i při chybějícím údaji opět uvedl stůl.
+Rozpad známých hrnkových scén v sondě `--split cup-train` ukázal posun
+ze 6/19 na 8/19 při shodném formátu s otázkou první. Odpověď „Na stole“
+se zlepšila z 5/6 na 6/6, „Ve dřezu“ zůstala 1/6 a „Nevím“ stoupla
+z 0/7 na 1/7. Jde o známé tréninkové scény.
 Diagnostika `probe_position_choices.py --cup --compact-chat` s odpovídajícím
 tokenizérem a šířkou 64 dala 1/3 při přímém pořadí odpovědí a 2/3 po odečtení
 skóre otázky bez scény. Korekce vrátila „Nevím“ u chybějícího údaje.

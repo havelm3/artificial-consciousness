@@ -60,6 +60,15 @@ Po 64 krocích Amy na oddělené neúplné scéně znovu uvedla dřez a nedala
 žádnou přesnou odpověď v trojici validačních scén. Předchozí výchozí
 checkpoint zůstává v porovnání nejlepším na obou dosavadních parafrázích.
 
+## 4. prosince 2026 První správná nejistota ve známé scéně
+
+Zkusili jsme otázku položit před popisem, aby Amy dostala pozorování
+bezprostředně před odpovědí. Po tréninku správně odpověděla „Nevím“
+v jedné ze sedmi známých neúplných scén. Před tímto během ve stejném
+formátu neuspěla v žádné. Souhrnná validace se nepohnula. Další pokusy
+budou sledovat každou odpověď zvlášť, protože souhrn může růst i tím,
+že si Amy zapamatuje jedinou oblíbenou polohu.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
