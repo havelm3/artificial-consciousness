@@ -1463,6 +1463,44 @@ ke kontrole propadu hrnku a klíčů. Další výběr má více procvičit
 obě známé polohy hrnku a všechny tři polohy klíčů ve společných
 scénách s kapesníkem. Test se nepoužil.
 
+### 4. prosince 2026 Opakování hrnku a klíčů s kapesníkem
+
+Zkoušel jsem obnovit přesnost hrnku a klíčů po rozšíření výuky
+na kapesník. Přidal jsem 12 původních scén. Čtyři se ptají na
+hrnek, čtyři na klíče, dvě na kapesník a po jedné na ručník
+a brýle. Audit nenašel chyby, varování ani překryv. Všechny slovní
+tvary jsou z dosavadního slovníku. Sada má 475 tréninkových scén.
+
+Lokální výběr `mixed-review-1839` přidal k předchozím 187 scénám
+12 nových a šest nejnovějších dosud nevybraných kontrastních
+scén pro každou přímou odpověď o hrnku. Obsahuje 60 scén s hrnkem,
+41 s ručníkem, 36 s brýlemi, 33 s klíči, 24 s kostkou a 17
+s kapesníkem. Oba CUDA běhy vycházejí z checkpointu
+`802d550dfa92447782386c52b5144793`. Použily 600 kroků, okno 128,
+dávku 2 a seed 23.
+
+Verze dat je 561691386378111925. Výchozí ztráta byla 1,293 a skóre
+77/114 na známých scénách, 1/3 na oddělené validaci hrnku a 20/43
+v širší validaci. Ztráta stoupla na 1,392 při rychlosti 0,00007
+v běhu `8e190ee5e23f4aa8bc7079ed0e02c508` a na 1,441 při
+rychlosti 0,00012 v běhu `4d810ec1ce9e444c95ba502f06e59f16`.
+Trenér oba checkpointy odmítl. Zopakoval jsem stejné aktualizace
+vah a pro samotný diagnostický export použil vyhodnocení na
+tréninkovém textu. Přesné odpovědi jsem změřil na původní validaci.
+
+Oba exporty měly 84/114 na známé lekci a 2/3 na oddělené lekci
+hrnku. V širší validaci měl pomalejší 23/43 a rychlejší 24/43.
+Rychlejší měl hrnek 5/12, ručník 8/12, kostku 3/7, brýle 1/3,
+klíče 4/5 a kapesník 3/4. Pomalejší měl stejné výsledky s výjimkou
+ručníku na 7/12. Výchozí skóre bylo 3/12, 7/12, 3/7, 1/3,
+3/5 a 3/4.
+
+Pro další výuku volím checkpoint
+`snapshots/transformer/mixed-review-1839/export-0.00012/language.ctm`.
+Zachoval kapesník a obnovil přesnost hrnku a klíčů. Další lekce
+může přidat čepici a propojit ji s těmito známými předměty.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

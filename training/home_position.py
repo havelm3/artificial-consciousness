@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 463),
+    "train": range(223, 475),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -480,6 +480,18 @@ POSITION_CASES = {
         ("Brýle jsem zavřela do pouzdra. Kapesník jsem dala do kapsy kabátu.", "Kde jsou brýle?", "V pouzdře."),
         ("Kabát visí na věšáku. Ručník jsem nechala v koupelně u umyvadla.", "Kde je ručník?", "U umyvadla."),
         ("Kapesník jsem odnesl do předsíně a hrnek nechal ve dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek jsem ze dřezu přenesla na stůl. Kapesník jsem vrátila do kapsy kabátu.", "Kde je hrnek?", "Na stole."),
+        ("Kapesník leží na lavici. Hrnek jsem po snídani dala do dřezu vedle misky.", "Kde je hrnek?", "Ve dřezu."),
+        ("Klíče jsem odnesla do předsíně. Hrnek jsem nechala na stole vedle lžíce.", "Kde je hrnek?", "Na stole."),
+        ("Na stole jsou klíče a miska. Hrnek jsem položila do dřezu vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kapesník jsem dala na lavici. Klíče jsem nechala u hrnku na stole.", "Kde jsou klíče?", "Na stole."),
+        ("Klíče jsem po příchodu položila na lavici. Kapesník je v kapse kabátu.", "Kde jsou klíče?", "Na lavici."),
+        ("Kapesník jsem přinesla do pokoje. Klíče jsem ještě nechala v zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Klíče byly na lavici, než jsem je dala do zámku a otevřela dveře.", "Kde jsou klíče?", "V zámku."),
+        ("Na lavici jsem měla klíče a kapesník. Klíče jsem vzala a kapesník nechala tam.", "Kde je kapesník?", "Na lavici."),
+        ("Kapesník jsem strčila do kapsy kabátu. Klíče jsem odložila vedle hrnku.", "Kde je kapesník?", "V kapse kabátu."),
+        ("Ručník jsem po sprše pověsil tam, kde stojí kelímek. Kelímek je u umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Klíče jsem položila na komodu. Brýle jsem z ní vzala a dala do pouzdra.", "Kde jsou brýle?", "V pouzdře."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
