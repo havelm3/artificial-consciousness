@@ -2233,6 +2233,36 @@ dva po sobě jdoucí přesuny s různými předměty
 a změním výběr starších příkladů tak, aby dál
 obsahoval obě polohy v původní lekci. Test se nepoužil.
 
+### 4. prosince 2026 Dva přesuny různých předmětů
+
+Přidal jsem šest původních scén se dvěma po sobě jdoucími
+přesuny. Otázky míří na hrnek, ručník a kostku, v každé
+dvojici na jiné cílové místo. Všechny slovní tvary jsou
+známé. Kontrola šesti scén a audit proti 777 starším
+záznamům nenašly chyby, varování ani přesné překryvy.
+Tréninková sada má 673 scén.
+
+Lokální výběr `mixed-two-moves-2029` přidal šest scén k 355
+z předchozího pokusu a vyměnil šest krátkých příkladů
+hrnku za šest delších, tři pro stůl a tři pro dřez.
+Běh `fd7e96dc178e4818af66a382b4296158` navázal na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+CUDA, verzi dat 15035254432680640677, 100 kroků, okno 128,
+dávku 2, rychlost 0,000015 a seed 23. Validační ztráta
+na původních 67 scénách klesla z 0,853 na 0,840.
+
+Širší validace zůstala na 42/75, původních 71 scén
+na 40/71 a přesuny mezi místnostmi na 2/4. Oddělená
+lekce hrnku zůstala na 2/3. Na 138 nejstarších
+známých scénách hrnku zůstalo 101 správných odpovědí,
+na čtyřech pozdějších byl jeden zásah. Ve starší části
+zůstaly hrnek na 6/12, ručník 7/12, kostka 2/7,
+žínka 0/4 a časové scény 5/8. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Další pokus má zkusit
+scény s návratem předmětu zpět na dřívější místo
+a cíleně přeměřit, zda Amy sleduje pořadí změn.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
