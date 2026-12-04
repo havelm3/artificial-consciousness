@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 783),
+    "train": range(223, 789),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -41,7 +41,7 @@ POSITION_SHARED_LOCATION_RANGES = {
     "validation": range(103, 111),
 }
 POSITION_CONTAINER_RANGES = {
-    "train": range(743, 783),
+    "train": range(743, 789),
     "validation": range(111, 127),
 }
 
@@ -836,6 +836,12 @@ POSITION_CASES = {
         ("Klíče ležely v krabici na komodě. Odnesla jsem krabici na lavici a pak jsem klíče dala do zámku.", "Kde jsou klíče?", "V zámku."),
         ("Přenesla jsem krabici na stůl. Ručník jsem z ní vzala a nechala na stole, krabici jsem odnesla na pračku.", "Kde je ručník?", "Na stole."),
         ("V krabici byla kostka a papír. Vzal jsem jen papír a položil ho na lavici. Krabici jsem dal na komodu.", "Kde je kostka?", "V krabici."),
+        ("Z lavice jsem přenesl krabici na stůl. Uvnitř byla kostka. Na lavici jsem nechal brýle.", "Kde je kostka?", "V krabici."),
+        ("Na komodě byla krabice a v ní papír. Klíče jsem do ní přidala, pak jsem krabici odnesla na lavici.", "Kde jsou klíče?", "V krabici."),
+        ("Brýle byly uvnitř krabice. Krabici jsem dala na komodu a brýle položila vedle klíčů na lavici.", "Kde jsou brýle?", "Na lavici."),
+        ("Ručník jsem vzala z krabice a dala na pračku. Krabici jsem vrátila na lavici do předsíně.", "Kde je ručník?", "Na pračce."),
+        ("Vedle dřezu stála krabice. Krabici jsem odnesl na stůl, ale hrnek jsem nechal ve dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek jsem z krabice položila na stůl. Krabici jsem uklidila pod stůl a hrnek nechala u misky.", "Kde je hrnek?", "Na stole."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

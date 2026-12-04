@@ -26,8 +26,10 @@ uplatní se pouze na trénink. Validace se načte celá. Bez `--position-data`
 trénink použije dosavadní vstup. Manifest běhu zaznamenává volbu dat,
 filtry a hashe výsledných korpusů.
 
-Volba `--cuda` použije nainstalovaný CUDA trenér Cognia. Pro porovnání
-dvou rychlostí učení zachovej stejný výběr scén, počet kroků, seed,
+Volba `--cuda` použije nainstalovaný CUDA trenér Cognia.
+Volba `--eval-windows` umožňuje použít pevný počet validačních oken.
+Při srovnání ztráty zachovej stejný počet oken i validační korpus.
+Pro porovnání dvou rychlostí učení zachovej stejný výběr scén, počet kroků, seed,
 výchozí checkpoint a backend. Výsledky porovnej i podle přesných
 odpovědí na oddělených scénách pro jednotlivá témata.
 

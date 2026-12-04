@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--eval-windows", type=int, help="Number of validation windows Cognia evaluates.")
     parser.add_argument("--cuda", action="store_true", help="Use the Cognia CUDA trainer.")
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
@@ -47,6 +48,8 @@ def main():
     parser.add_argument("--percept-model", action="store_true", help="Use the declaration with an embedding input.")
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     args = parser.parse_args()
+    if args.eval_windows is not None and args.eval_windows < 1:
+        parser.error("--eval-windows must be positive")
     bpe = args.position_bpe or args.position_tokenizer is not None
     if args.position_width != 32 and not bpe:
         parser.error("--position-width above 32 requires a position tokenizer")
@@ -163,6 +166,8 @@ def main():
         command.extend(["--tokenizer", str(tokenizer)])
     if args.assistant_only:
         command.append("--assistant-only")
+    if args.eval_windows is not None:
+        command.extend(["--eval-windows", str(args.eval_windows)])
     if evaluate_only:
         command.append("--dry-run")
     mode = ("capacity-probe" if args.capacity_probe else "random-baseline" if args.random_baseline

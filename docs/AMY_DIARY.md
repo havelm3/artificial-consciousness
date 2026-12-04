@@ -2834,6 +2834,46 @@ pevný širší rozsah měření ztráty a přesné odpovědi
 na celé oddělené validaci. U krabice dál sleduji
 samostatně přesun obsahu a vyjmutí předmětu.
 
+### 4. prosince 2026 Přesun krabice a pevný počet validačních oken
+
+Přidal jsem šest původních tréninkových scén. Některé
+sledují předmět uvnitř krabice, jiné odlišují jeho
+polohu od místa, kam se přemístila prázdná krabice.
+Všechny slovní tvary jsou známé. Kontrola všech šesti
+scén a audit proti 945 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Sada má 789 tréninkových
+a 127 validačních scén.
+
+Lokální výběr `mixed-box-contrast-2154` přidal šest
+scén k 469. Oba běhy CUDA navázaly na
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly verze dat 7023497748955600504, okno 128, dávka 2,
+seed 23, 95 scén trenéru a 78 vyhodnocovaných oken.
+Volbu `--eval-windows` nyní předává přímo lokální
+spouštěč a zapisuje ji do manifestu běhu.
+
+Běh `d6f98700c94e4b25ac6a36f66afe9c12` se 350 kroky
+při rychlosti 0,00002 skončil na validační ztrátě
+0,450907 oproti výchozí 0,440076 a Cognia kandidáta
+neuložila. Běh `d9e579d21895447fa8c5621c65af3abc`
+se 100 kroky při rychlosti 0,000006 klesl na 0,437138
+a checkpoint uložil.
+
+Kandidát dosáhl 69/127 oproti výchozím 70/127.
+Skupina s krabicí zůstala na 7/16, z toho 0/8
+u odpovědi „V krabici.“. Časové scény stouply
+ze 4/8 na 5/8, přesuny mezi místnostmi klesly
+ze 3/4 na 2/4. Ve starší části zůstaly hrnek na
+5/12, ručník na 7/12 a kostka na 2/7. Oddělená
+lekce hrnku měla 2/3. Na původních 158 známých
+scénách zůstalo 118 správných, nové dvě s hrnkem
+kandidát zvládl obě.
+
+Výchozí checkpoint ponechávám. Příště zařadím
+analogické situace s jinou známou nádobou a budu
+nadále měřit odpovědi o krabici odděleně.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
