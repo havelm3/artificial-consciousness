@@ -2636,6 +2636,39 @@ Výchozí checkpoint ponechávám. Příště zařadím i
 jednoduché starší scény s odpovědí „V krabici.“
 a porovnám uložení a vyjmutí předmětu. Test se nepoužil.
 
+### 4. prosince 2026 Uložení a vyjmutí z krabice
+
+Přidal jsem šest původních tréninkových a čtyři
+validační scény. Dvojice odlišují, zda předmět zůstává
+uvnitř, nebo byl vyjmut a leží jinde. Použité tvary
+jsou známé. Kontrola deseti scén a audit proti 901
+starším záznamům nenašly chyby, varování ani
+přesné překryvy. Sada má 757 tréninkových a 119
+validačních scén.
+
+Lokální výběr `mixed-box-replay-2129` přidal k 439
+šest nových a čtyři starší scény s odpovědí
+„V krabici.“ CUDA běh `8d81b63aa3264332a56f1255944eabc8`
+navázal na `03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Použil verzi dat 3691128350027912626, 300 kroků,
+okno 128, dávku 2, rychlost 0,00002 a seed 23.
+Validační ztráta na 95 scénách trenéru klesla
+z 0,170305 na 0,062975.
+
+Reference dosáhla 62/119 a kandidát 58/119. Oba
+měli 0/4 na nových scénách a 1/4 na starších s krabicí.
+V nových scénách Amy často jmenovala plochu, na níž
+stojí krabice. Starší hrnek zůstal na 6/12, ručník
+na 7/12, kostka na 2/7 a předsíň na 1/4. Široké
+časové scény zůstaly na 5/8 a otázky na jiný čas
+klesly z 2/4 na 1/4. Oddělená lekce hrnku měla 2/3.
+Kandidát měl 116/158 na známých scénách.
+
+Výchozí checkpoint ponechávám. Příště změřím také
+známé příklady s odpovědí „V krabici.“ a zvýším
+jejich zastoupení ve výběru při zachování vybraných
+starších témat. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
