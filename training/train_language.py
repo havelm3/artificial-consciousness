@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--position-difficulty", choices=("intro", "context", "multi-object"))
     parser.add_argument("--position-skill", choices=("locate_from_context", "answer_unknown",
                                                      "instruction_vs_outcome", "track_multiple_objects",
-                                                     "contrast_locations", "starter_cup"))
+                                                     "contrast_locations", "starter_cup", "infer_cup_location"))
     parser.add_argument("--capacity-probe", action="store_true", help="Fit known examples and score those same examples.")
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",

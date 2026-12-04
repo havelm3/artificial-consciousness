@@ -27,10 +27,13 @@ historické srovnání. Přehled experimentu je v `docs/DATASET.md`.
    slovosledem a okolními detaily. Ověř překryv se všemi oddělenými sadami
    a pročti každý nový příklad. Pro audit JSONL použij dostupný skill
    `validate-cognia-datasets`.
-3. U otázky „Kde je hrnek?“ procvič odlišné odpovědi i při stejné zmínce
-   o místě. Hrnek může skutečně být ve dřezu, může stát jinde nebo jeho
-   poloha může chybět. „Nevím“ patří k poslednímu případu. Zachovej krátkou
-   přirozenou češtinu a piš jednotlivé situace bez mechanického dosazování.
+3. V aktuální lekci upřednostni tematický blok `infer_cup_location`.
+   U otázky „Kde je hrnek?“ procvič odvození polohy ze zájmen, přesunů
+   a toho, které předměty zůstaly na místě. Pokud známe jen poslední
+   polohu, odpověď může uvést „Naposledy byl…“. Když chybí i použitelná
+   stopa, Amy se může doptat. Při srovnání checkpointů zachovej původní
+   validační odpovědi včetně „Nevím“. Piš krátké přirozené situace
+   z domova, každou jednotlivě.
 4. Pro krátký lokální běh použij `training/train_language.py` a ulož manifest
    v adresáři běhu pod `snapshots/transformer`. Pokud několik běhů na stejných
    datech opakuje stejnou chybu, změň tréninkové příklady nebo způsob jejich

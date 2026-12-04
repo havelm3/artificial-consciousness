@@ -78,6 +78,13 @@ Každá ze tří odpovědí má stejný počet příkladů. Pomocí
 Pro sledování širšího přenosu a retence používej i úplnou validaci
 a v dalších doménách zachovej validační sady dřívějších lekcí.
 
+Tematický blok `--position-skill infer_cup_location` procvičuje
+polohu hrnku při snídani, mytí nádobí a přesouvání věcí. Amy hledá
+polohu podle zájmena, společného přesunu, posledního pozorování nebo
+podle toho, který předmět zůstal na místě. Když scéna dokládá jen
+poslední známou polohu, odpověď začíná „Naposledy byl…“.
+Dosavadní validace s „Nevím“ slouží i ke srovnání s dřívějšími běhy.
+
 V každé iteraci doplň malou ověřenou várku vlastních scén, zaznamenej
 případné nové slovní tvary a před tréninkem zkontroluj překryv splitů.
 Začni kombinováním známých slov. Nové slovo přidej, když má jasnou

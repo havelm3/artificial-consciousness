@@ -2,10 +2,11 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 317),
+    "train": range(223, 327),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
+POSITION_INFERENCE_TRAIN_RANGE = range(317, 327)
 
 POSITION_CASES = {
     "train": [
@@ -332,6 +333,16 @@ POSITION_CASES = {
         ("Hrnek zůstal na stole. Do dřezu jsem dala misku s vodou.", "Kde je hrnek?", "Na stole."),
         ("Před snídaní byl hrnek na stole. Teď stojí ve dřezu.", "Kde je hrnek?", "Ve dřezu."),
         ("Před snídaní jsem viděla hrnek na stole. Děda ho odnesl, když jsem byla u dřezu.", "Kde je hrnek?", "Nevím."),
+        ("Na lince jsem měla hrnek a misku. Oba jsem dala na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Po snídani jsem vzala ze stolu talíř a hrnek. Oba jsem dala do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek byl ve dřezu. Přenesla jsem ho tam, kde leží ručník. Ručník je na stole.", "Kde je hrnek?", "Na stole."),
+        ("Ve dřezu byl hrnek a miska. Na stůl jsem odnesla jen misku.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stole je talíř. Hrnek jsem před snídaní postavila vedle něj.", "Kde je hrnek?", "Na stole."),
+        ("Ve dřezu leží talíř. Hrnek jsem položila hned vedle něj.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek jsem po snídani dala na stůl pod okno. Ze stolu jsem pak vzala jen misku.", "Kde je hrnek?", "Na stole."),
+        ("U dřezu jsem měla misku a hrnek. Misku jsem dala na stůl a hrnek do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ráno stál hrnek na stole. Po snídani jsem ho už neviděla.", "Kde je hrnek?", "Naposledy byl na stole."),
+        ("Když jsem odnesla talíř, hrnek byl ještě ve dřezu. Pak jsem šla do pokoje.", "Kde je hrnek?", "Naposledy byl ve dřezu."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

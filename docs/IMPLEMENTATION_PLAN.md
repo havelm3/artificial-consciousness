@@ -65,7 +65,7 @@ lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
 
 V prvním měření měla lekce `poloha-doma` 41 tréninkových, 7 validačních
-a 6 testovacích scén. Aktuální sada má 317 tréninkových, 34 validačních
+a 6 testovacích scén. Aktuální sada má 327 tréninkových, 34 validačních
 a 33 testovacích scén. Sonda při testu uvádí skóre celé sady a zvlášť
 vyhodnocuje bránu na původních šesti scénách.
 Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
@@ -79,8 +79,9 @@ Při 40 krocích, rychlosti 0,001 a okně 112 klesla validační ztráta
 z 5,550 na 4,762. Na šesti testovacích scénách zůstal výsledek 0/6.
 
 Aktivní výuková doména je pouze otázka „Kde je…?“ v jednoduchých domácích
-scénách. Nové příklady se píší jednotlivě. Procvičují změnu polohy při stejné
-otázce a odpověď „Nevím“, pokud pozorování polohu neurčuje.
+scénách. Nové příklady se píší jednotlivě. Aktuální lekce procvičuje
+odvození polohy a uvedení poslední známé polohy, když přesnější
+odpověď z pozorování nevyplývá.
 
 Historická brána původní řady je alespoň 5/6 přesných odpovědí na oddělené
 sondě. Mezi nimi musí být obě situace s chybějícím pozorováním a alespoň jedna

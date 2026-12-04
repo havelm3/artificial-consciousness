@@ -1020,6 +1020,31 @@ skupině s jednoduchým popisem. Nejdřív má ukázat, zda lze naučit
 výběr správné odpovědi na opakovaných příkladech, a potom se změří
 přenos na stávající oddělené validaci.
 
+### 4. prosince 2026 Tematické scény s odvozenou polohou
+
+Zkoušel jsem, zda Amy pomůže výuka, v níž hledá stopu a zkouší
+odpovědět podle pozorování. Přidal jsem deset původních scén
+ze snídaně, mytí nádobí a přesouvání věcí. Osm scén má konkrétní
+polohu a dvě uvádějí poslední známou polohu. Audit nenašel chyby,
+varování ani překryv. Lekce má 92 scén a 122 slovních tvarů.
+Tvarů nových pro lekci je deset, všechny pocházejí z dosavadní
+tréninkové slovní zásoby. Celý tréninkový split má 327 scén.
+
+Běh 4a7a04c409dd41ccbf726c38019425de vyšel z checkpointu
+55ea6159f225432f8660f6d8724d1e1f. Manifest uvádí výběr
+`infer_cup_location`, 10 kroků, okno 112, dávku 2, rychlost 0,0005
+a seed 23. Validační sady zůstaly oddělené. Pro kontrolu odvození
+a poslední známé polohy jsem přidal také šest samostatně napsaných
+diagnostických scén mimo JSONL tréninku a testu.
+
+Verze dat je 12586361188228358303. Validační ztráta klesla z 2,836
+na 2,594. Přesná první odpověď klesla z 23/92 na 0/92 na známé lekci,
+z 1/3 na 0/3 na oddělené validaci lekce a z 6/34 na 0/34 v širší
+validaci. V doplňkové šestici měly oba checkpointy 0/6. Kandidát
+ve všech šesti generoval opakovaný fragment „Ve d“. Test se
+nepoužil. Referenční checkpoint ponechávám. Další tematický pokus
+má zkusit kratší scény s jedinou stopou a doptání, když stopa chybí.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

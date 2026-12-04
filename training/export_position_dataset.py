@@ -7,7 +7,7 @@ from pathlib import Path
 from czech_words import word_forms
 from home_position import (
     CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
-    position_prompt,
+    POSITION_INFERENCE_TRAIN_RANGE, position_prompt,
 )
 
 
@@ -47,6 +47,8 @@ def export():
                     skills.append("starter_cup")
             if split == "train" and 174 <= index < 184:
                 skills.append("instruction_vs_outcome")
+            if split == "train" and index in POSITION_INFERENCE_TRAIN_RANGE:
+                skills.append("infer_cup_location")
             if difficulty == "multi-object":
                 skills.append("track_multiple_objects")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
