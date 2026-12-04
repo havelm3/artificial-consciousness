@@ -210,6 +210,16 @@ sady Cognia checkpoint neuložila, takže přímé srovnání prvních odpověd�
 obou kandidátů chybí. Pro další pokusy ponechávám 56 scén. Na oddělené
 validaci zatím nemáme doložené zlepšení odpovědí.
 
+V běhu cup-sink-replay-1004 jsem zopakoval 19 tréninkových scén
+s cílem „Ve dřezu“ jednou navíc. Použil jsem stejný výchozí model
+a 48 kroků jako v běhu aec2fb6a4bda4c4397c8f80fac24d736. Zkoušel jsem,
+zda častější procvičování dřezu pomůže i na nové scéně. V původní
+56scénové sondě se „Ve dřezu“ zlepšilo z 9/19 na 17/19, „Na stole“
+kleslo ze 17/18 na 10/18 a „Nevím“ stouplo ze 14/19 na 15/19.
+Validace zůstala 3/7 a parafráze 2/2. Novou scénu s dřezem Amy
+stále minula. Ponechávám dosavadní referenční checkpoint a kandidáta
+ukládám pro další srovnání.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
