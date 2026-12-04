@@ -187,6 +187,31 @@ POSITION_CASES = {
         ("Chtěli jsme dát ručník na stůl. Zůstal ale viset na háčku vedle umyvadla.", "Kde je ručník?", "U umyvadla."),
         ("Děda položil ručník na stůl, jak jsem ho požádala. Pak jsem ho odnesla na pračku.", "Kde je ručník?", "Na pračce."),
         ("Na stůl měl přijít ručník. Táta ho položil na pračku, protože stůl byl plný.", "Kde je ručník?", "Na pračce."),
+        # Kuchyň a koupelna: přesun jednoho ze dvou předmětů.
+        ("Hrnek a ručník jsou ve dřezu. Máma řekla: „Dej ručník ze dřezu na stůl.“ Poslechl jsem a hrnku jsem se nedotkl.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek i ručník ležely na stole. Hrnek jsem odnesla do dřezu a ručník nechala ležet vedle talíře.", "Kde je ručník?", "Na stole."),
+        ("Ručník se ve dřezu namočil. Pověsila jsem ho u umyvadla a hrnek jsem dál nechala odmočit.", "Kde je hrnek?", "Ve dřezu."),
+        ("Po mytí jsem přenesl hrnek ze dřezu na stůl. Ručník jsem už předtím pověsil v koupelně k umyvadlu.", "Kde je hrnek?", "Na stole."),
+        ("Máma chce, abych odnesl hrnek ze stolu. Ještě jsem nevstal a pořád ho vidím u talíře.", "Kde je hrnek?", "Na stole."),
+        ("Bratr položil ručník na pračku. Kam mezitím zmizel hrnek, jsem z koupelny neviděla.", "Kde je hrnek?", "Nevím."),
+        # Prádlo a ložnice: společný přesun a podobné předměty.
+        ("Ponožky byly na posteli vedle polštáře. Odnesla jsem je do koše na prádlo. Polštář zůstal na posteli.", "Kde je polštář?", "Na posteli."),
+        ("Na gauči zbyl polštář bez povlaku. Povlak jsem pověsila na sušák k ponožkám.", "Kde je povlak?", "Na sušáku."),
+        ("Špinavý povlak i ponožky jsem vzal z gauče a oba hodil do koše na prádlo.", "Kde jsou ponožky?", "V koši na prádlo."),
+        ("Polštář jsem přenesla z postele na gauč. Ponožky už na posteli nejsou a nikdo mi neřekl, kam je dal.", "Kde jsou ponožky?", "Nevím."),
+        ("Na sušáku visely ponožky i povlak. Ponožky jsem sundal, ale povlak ještě dosychá.", "Kde je povlak?", "Na sušáku."),
+        # Předsíň a kuchyň: různé cíle a záměna předmětu.
+        ("Z předsíně jsem přinesla klíče a kapesník. Klíče jsem položila na stůl, kapesník jsem strčila zpátky do kapsy kabátu.", "Kde jsou klíče?", "Na stole."),
+        ("Klíče leží na lavici vedle kapesníku. Kapesník nesu do kuchyně, klíče tam nechávám.", "Kde jsou klíče?", "Na lavici."),
+        ("Boty jsem uklidil do botníku. Kapesník, který u nich ležel, jsem přenesl na stůl.", "Kde je kapesník?", "Na stole."),
+        ("Na stole jsem zahlédla klíče. Táta mi řekl, ať tam dám i kapesník, ale nevím, kde ho mám.", "Kde je kapesník?", "Nevím."),
+        ("Před odchodem jsem vzala z lavice jen klíče. Kapesník jsem tam nechala, aby ho bratr našel.", "Kde je kapesník?", "Na lavici."),
+        # Hra a úklid: vztah k jinému předmětu a poslední známá poloha.
+        ("Kostka i nůžky ležely na stole. Nůžky jsem uklidila do zásuvky. Kostka mi při tom spadla pod stůl.", "Kde je kostka?", "Pod stolem."),
+        ("Pod stolem ležely nůžky vedle kostky. Zvedl jsem jen kostku a vrátil ji do krabice.", "Kde jsou nůžky?", "Pod stolem."),
+        ("Při úklidu jsem ze stolu vzal kostku a nůžky. Kostku jsem dal do krabice a nůžky položil na komodu.", "Kde je kostka?", "V krabici."),
+        ("Nůžky jsem vytáhla ze zásuvky a položila vedle kostky na stůl. Kostku už pak bratr odnesl.", "Kde jsou nůžky?", "Na stole."),
+        ("Sestra donesla nůžky ze zásuvky na stůl. Zeptala se na kostku, kterou jsem dnes ještě neviděl.", "Kde je kostka?", "Nevím."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

@@ -301,6 +301,14 @@ bez známé polohy. Přesuny na jiné místo zatím minul. Oddělená validace
 zůstala 3/7 a parafráze 2/2. Nové příklady ponechávám, kandidáta ukládám
 pro srovnání. Samostatnou odbočku a návrat k hrnku tento běh neměřil.
 
+Přidal jsem 21 původních scén se dvěma předměty. Propojují kuchyň
+s koupelnou, prádlo s ložnicí, předsíň s kuchyní a hru s úklidem.
+Výchozí otázka zůstává jednoduchá, ale Amy musí sledovat, ke kterému
+předmětu se vztahuje přesun. Některé situace vyžadují odpověď o předmětu,
+který zůstal na místě. Jiné sledují dva různé cíle nebo chybějící údaj.
+Cílem příštího měření je ověřit, zda poslední zmíněné místo nepřeváží
+nad skutečnou polohou hledaného předmětu. Sada má 205 tréninkových scén.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
