@@ -45,8 +45,8 @@ POSITION_CONTAINER_RANGES = {
     "validation": range(111, 127),
 }
 POSITION_OTHER_CONTAINER_RANGES = {
-    "train": range(789, 831),
-    "validation": range(127, 143),
+    "train": range(789, 837),
+    "validation": range(127, 147),
 }
 
 POSITION_CASES = {
@@ -888,6 +888,12 @@ POSITION_CASES = {
         ("Chtěla jsem dát ručník do krabice, ale pověsila jsem ho k umyvadlu. Krabice stojí na pračce.", "Kde je ručník?", "U umyvadla."),
         ("Na stole byla miska a vedle ní hrnek. Chtěl jsem dát hrnek na pračku, ale odnesl jsem ho do dřezu.", "Kde je hrnek?", "Ve dřezu."),
         ("Kostka byla pod stolem. Táta ji chtěl dát na stůl, ale nakonec ji dal do krabice.", "Kde je kostka?", "V krabici."),
+        ("Hrnek jsem chtěla dát do dřezu. Nakonec jsem ho položila na stůl vedle misky.", "Kde je hrnek?", "Na stole."),
+        ("Ručník jsem chtěl dát k umyvadlu. Nakonec jsem ho položil na pračku vedle kelímku.", "Kde je ručník?", "Na pračce."),
+        ("Klíče byly na lavici. Táta je chtěl dát do zámku, ale odložil je na komodu.", "Kde jsou klíče?", "Na komodě."),
+        ("Nůžky jsem chtěla dát do zásuvky. Položila jsem je ale na stůl vedle papíru.", "Kde jsou nůžky?", "Na stole."),
+        ("Misku jsem nechala na stole. Kostku jsem chtěla dát pod stůl, nakonec jsem ji dala do misky.", "Kde je kostka?", "V misce."),
+        ("Kartáček jsem chtěl položit na pračku, ale dal jsem ho do kelímku u umyvadla.", "Kde je kartáček?", "V kelímku."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1033,6 +1039,10 @@ POSITION_CASES = {
         ("Když jsem otevřela zásuvku, vzala jsem nůžky a dala je na stůl vedle kostky.", "Kde jsou nůžky?", "Na stole."),
         ("Na stole leží papír. Brýle jsem dnes nechal v zásuvce.", "Co je v zásuvce?", "Brýle."),
         ("Ze zásuvky jsem vzala klíče a dala je do zámku. Čepici jsem nechala na komodě.", "Kde jsou klíče?", "V zámku."),
+        ("Místo na stole jsem už měla. Hrnek jsem tam chtěla dát, ale táta ho odnesl do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ručník ležel na pračce. Chtěla jsem ho dát do krabice, nakonec jsem ho pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Na komodě leží brýle. Klíče jsem tam chtěl dát, ale nechal jsem je v zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Chtěl jsem dát kostku do krabice. Krabici jsem ale nechal pod stolem a kostku položil na stůl.", "Kde je kostka?", "Na stole."),
     ],
     "test": [
         # The first six cases form the original progression gate.

@@ -3060,6 +3060,30 @@ a krabice zůstala na 7/16. Oddělená lekce hrnku měla
 Výchozí checkpoint ponechávám podle širší validace.
 Test se nepoužil.
 
+### Ověření plánovaného a skutečného přesunu
+
+Přidal jsem šest tréninkových a čtyři validační scény
+s odlišným záměrem a skutečným přesunem. Audit proti
+1009 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 837 tréninkových a 147
+validačních scén, všechny nové tvary jsou známé.
+
+CUDA běh `ca876b3ac28f491c8f7dd4e53bb7c5ed` použil
+celý výběr `mixed-full-intent-2225` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+s předchozím plným během byly seed 23, 450 kroků,
+okno 128, dávka 2, rychlost 0,000012 a 78 oken z 95
+starších validačních scén. Verze dat byla 7376303989852346950.
+Validační ztráta klesla z 0,440076 na 0,266031.
+
+Výchozí checkpoint dosáhl 77/147 a kandidát 74/147.
+Na nových scénách měl výchozí 4/4 a kandidát 3/4,
+minul ručník u umyvadla. Zásuvka stoupla z 1/4 na 2/4
+a miska s kelímkem ze 2/12 na 3/12. Krabice zůstala
+na 7/16, časové scény na 4/8 a oddělená lekce hrnku
+na 2/3. Na známých scénách měl kandidát 122/160.
+Výchozí checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
