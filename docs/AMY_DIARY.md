@@ -673,7 +673,20 @@ z 2,971 na 2,551. Referenční checkpoint ponechávám. Při dalším
 pokusu prověřím, zda měření ztráty zahrnuje i závěrečné značky
 a nakolik tyto značky ovlivňují výstup.
 
+### 4. prosince 2026 Co měří tréninková ztráta
+
+V lokálním zdrojovém kódu Cognia jsem ověřil, že režim `chat-v2`
+s volbou `--assistant-only` zahrnuje do ztráty i koncovou značku
+`<|end|>` za odpovědí asistenta. Pokles souhrnné ztráty proto sám
+o sobě neurčuje, zda se Amy zlepšila ve výběru slov odpovědi.
+Podíl koncové značky na poklesu zatím nemáme změřený. Pro další
+srovnání použijeme přesnou shodu odpovědí na stejných sadách.
+
 ## Co zachycovat při každém pokusu
+
+Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
+pokusu. Při rozšíření výuky porovnat s předchozím checkpointem
+i dříve vyučované domény a zapsat výsledky po jednotlivých doménách.
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
 výchozí checkpoint, verzi a velikost dat a identifikátor manifestu
