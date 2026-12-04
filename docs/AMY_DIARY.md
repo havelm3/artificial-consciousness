@@ -818,6 +818,32 @@ schopnost generovat uvedenou polohu. Referenční checkpoint ponechávám.
 Další kapacitní pokus má sledovat přímo ztrátu a výstup na téže
 šestici při delším tréninku, s oddělenou sondou přenosu.
 
+### 4. prosince 2026 Delší kapacitní pokus na stejné šestici
+
+Zkoušel jsem, zda dvacet kroků umožní Amy přesně vygenerovat obě
+polohy na stejných šesti scénách, které při čtrnácti krocích minula.
+Přidal jsem tři původní scény do širší lekce. Audit nenašel chyby,
+varování ani překryv. Lekce má 67 scén a 108 slovních tvarů. Přibyly
+„měla“, „ruce“, „ráno“ a „teď“, známé z širších dat. Celý tréninkový
+split má 302 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+aca45c2e45af4144998fca5c12061d05. Manifest uvádí 20 kroků, okno 80,
+dávku 2, rychlost 0,001 a seed 23. Verze dat je 14302883398281810208
+a tréninková šestice zůstala stejná, indexy 293 až 298. V režimu
+bez aktualizace vah klesla ztráta na této šestici z 2,190 na 1,329
+při šesti vyhodnocovacích oknech, ale přesné odpovědi zůstaly 2/6.
+Na širší validaci klesla ztráta z 2,580 na 1,870.
+
+Přesné odpovědi stouply z 18/67 na 21/67 na celé lekci, zůstaly 1/3
+na její oddělené validaci a stouply z 6/34 na 11/34 v širší validaci.
+Všechny správné odpovědi kandidáta byly „Nevím“. Nová trojice byla
+součástí známé lekce při sondě a mimo kapacitní trénink. Test se
+nepoužil. Referenční checkpoint ponechávám. Před dalším prodlužováním
+má smysl porovnat tokeny na hranici vstupu a odpovědi při tréninku
+a při generování, protože pokles ztráty nepřinesl ani zapamatování
+konkrétních odpovědí na opakované šestici.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
