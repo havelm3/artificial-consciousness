@@ -101,6 +101,16 @@ klesl z 19/19 na 18/19. Oba modely měly 2/3 ve validaci a 1/2 u parafrází.
 V obou případech Amy odpověděla „Nevím“ na validační scénu s hrnkem ve dřezu.
 Pro další pokusy ponechávám dosavadní checkpoint jako výchozí.
 
+Zkusil jsem 120 kroků ve stejné doméně s dalšími domácími předměty,
+aby Amy procvičila vztah předmětu a místa v různých větách. V prvním
+40krokovém běhu se skóre nezměnilo. Po dalších 80 krocích s rychlostí
+učení 0,001 zvládla obě parafráze o hrnku (dříve 1/2), ale na známých
+scénách s hrnkem klesla z 20/23 na 18/23. Na validaci zůstaly správné
+stejné 3 ze 7 scén, včetně obou odpovědí „Nevím“. Nová scéna s hrnkem
+ve dřezu stále selhává. Kandidát 289e01e106e540ab9d7d8b9d92b280a0
+zůstává uložený pro srovnání. Pro pokračování ponechávám checkpoint
+384f6830d6ce46c0901ddf257e721f17.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
