@@ -682,6 +682,24 @@ o sobě neurčuje, zda se Amy zlepšila ve výběru slov odpovědi.
 Podíl koncové značky na poklesu zatím nemáme změřený. Pro další
 srovnání použijeme přesnou shodu odpovědí na stejných sadách.
 
+### 4. prosince 2026 Navázání s desetkrát nižší rychlostí učení
+
+Zkoušel jsem, zda rychlost 0,0001 omezí propad přesných odpovědí
+při dvaceti krocích. Přidal jsem tři původní scény, po jedné pro každou
+odpověď. Audit nenašel chyby, varování ani překryv. Lekce má 49 scén
+a 100 slovních tvarů. Přibyly „dnes“, „mě“, „neviděl“, „něm“ a „voda“,
+známé z širšího datasetu. Celý tréninkový split má 284 scén.
+
+Výchozí checkpoint byl 55ea6159f225432f8660f6d8724d1e1f. Běh
+3344a87a7ce54b688334db7f84b44ac7 má v manifestu okno 48, dávku 2
+a seed 41. Verze dat v logu je 3997911260434102293. Validační ztráta
+klesla z 2,971 na 2,903. Počet přesných prvních odpovědí klesl ze
+14/49 na 11/49 na známých scénách, zůstal 1/3 na validaci lekce
+a 6/34 v širší validaci. U očekávaného „Ve dřezu“ kandidát na validaci
+lekce opakoval fragment odpovědi. Test se nepoužil. Referenční
+checkpoint ponechávám. Další pokus má prověřit, zda model dovede
+vybrat správnou celou odpověď z trojice, i když se při generování zacyklí.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
