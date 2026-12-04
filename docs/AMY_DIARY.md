@@ -755,6 +755,25 @@ se zlepšení neprojevilo. Test se nepoužil. Kandidáta ponechávám
 pro srovnání, referenční checkpoint má počkat na potvrzení výsledku
 s delším oknem a jiným seedem.
 
+### 4. prosince 2026 Delší okno s druhým seedem
+
+Prověřil jsem, zda se posun s oknem 80 zopakuje s jiným seedem.
+Přidal jsem tři původní scény, po jedné pro každou odpověď. Audit
+nenašel chyby, varování ani překryv. Lekce má 58 scén a stále 102
+slovních tvarů. Celý tréninkový split má 293 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+aa6deb76243647af9fbf223325b99e0a. Manifest uvádí 10 kroků, okno 80,
+dávku 2, rychlost 0,0001 a seed 23. Verze dat je 3169932491843357955.
+Validační ztráta klesla z 2,580 na 2,513. Přesná první odpověď
+stoupla z 16/58 na 18/58 na známých scénách, zůstala 1/3 na validaci
+lekce a stoupla z 6/34 na 11/34 v širší validaci. Všechny správné
+odpovědi obou checkpointů ve všech třech sondách byly „Nevím“.
+Kandidát minul všech 23 scén se známou polohou v širší validaci.
+Test se nepoužil. Referenční checkpoint ponechávám. Další pokus má
+při okně 80 cíleně upřednostnit tréninkové scény se známou polohou
+a současně ponechat příklady „Nevím“ pro kontrolu regrese.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
