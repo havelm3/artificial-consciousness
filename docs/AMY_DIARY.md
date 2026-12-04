@@ -318,6 +318,14 @@ při chybějícím údaji. Toto měření zachycuje naučení nových tréninkov
 scén. Přenos sledování dvou předmětů bude potřeba ověřit na oddělených
 příkladech. Referenční checkpoint ponechávám.
 
+Přidal jsem 18 původních tréninkových scén, ve kterých se dva předměty
+přesouvají postupně, vymění si místa nebo je známá poloha jen jednoho
+z nich. Cílem je procvičit poslední provedený přesun a vztáhnout ho
+ke správnému předmětu. Sada má 223 tréninkových scén, z toho 39 patří
+do dvou skupin zaměřených na sledování více předmětů. Audit nenašel
+chyby, duplicity ani přesný překryv se stávajícími sadami. Dopad na
+odpovědi Amy tato iterace zatím neměřila.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
