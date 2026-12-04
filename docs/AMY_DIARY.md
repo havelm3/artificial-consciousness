@@ -2502,6 +2502,37 @@ Výchozí checkpoint ponechávám. Další pokus má
 porovnat, jak Amy odpovídá na otázky o dvou různých
 předmětech ve stejném popisu. Test se nepoužil.
 
+### 4. prosince 2026 Dvě otázky na dva předměty
+
+Přidal jsem čtyři původní tréninkové a dva samostatné
+validační popisy. Každý má dvě otázky na různé předměty
+s různými polohami. Všechny slovní tvary jsou známé.
+Kontrola dvanácti záznamů a audit proti 855 starším
+nenašly chyby, varování ani přesné překryvy. Sada má
+729 tréninkových a 103 validačních záznamů.
+
+Lokální výběr `mixed-object-question-2109` přidal osm
+záznamů k 409. CUDA běh `f31232d9f4dc448db406d4c28e012cc4`
+navázal na `03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Použil verzi dat 4774483261299981851, 300 kroků,
+okno 128, dávku 2, rychlost 0,00002 a seed 23.
+Validační ztráta na stejných 95 scénách trenéru
+klesla z 0,170305 na 0,142570.
+
+Reference dosáhla 57/103 a kandidát 54/103. Oba
+zvládli 3/4 nových otázek. V předsíni odlišili brýle
+na komodě a klíče na lavici. V druhé dvojici správně
+určili ručník na pračce, ale hrnek přisoudili stolu
+místo dřezu. Starší předsíň zůstala na 1/4, hrnek
+klesl ze 6/12 na 5/12 a ručník zůstal na 7/12.
+Časové scény zůstaly na 5/8 a otázky na jiný čas
+klesly z 2/4 na 1/4. Oddělená lekce hrnku měla 2/3,
+kandidát na známých scénách 112/154.
+
+Výchozí checkpoint ponechávám. Další pokus má zkusit
+určení polohy předmětu podle polohy jiného předmětu,
+na který situace výslovně odkazuje. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
