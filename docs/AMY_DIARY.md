@@ -276,6 +276,17 @@ na 60/174, ve validaci z 3/7 na 2/7 a u parafrází z 2/2 na 1/2.
 Na validaci zůstaly všechny čtyři původní chyby a přibyla chyba
 při chybějícím údaji. Nová data ponechávám, stejně jako výchozí checkpoint.
 
+V kontrolním běhu 174-target-replay-1150 jsem ke stejným 174 scénám
+dvakrát přidal posledních 18 tréninkových příkladů. Výchozí checkpoint,
+48 kroků, okno 96 tokenů i validace byly stejné jako v běhu
+460cfeba4aae4723a51b8e0d08b03a3d. Častější procvičování mělo zlepšit
+přenos prostorových vztahů a udržet správné „Nevím“. Kandidát dosáhl
+78/174 oproti 69/174 bez opakování a zvládl 6/18 cílených scén.
+Validace stoupla z 2/7 na 3/7 a parafráze z 1/2 na 2/2. Na validaci
+tím dorovnal výchozí checkpoint včetně obou správných „Nevím“.
+Všechny čtyři původní chyby přetrvaly. Kandidáta ponechávám pro
+srovnání, výchozí ověřený checkpoint zůstává referencí.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
