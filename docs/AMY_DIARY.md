@@ -1656,6 +1656,48 @@ Při dalším rozšiřování zkusím žínku vedle ručníku a přidám pro ni
 oddělenou validaci. U starších témat ponechám stejnou sadu.
 Test se nepoužil.
 
+### 4. prosince 2026 Žínka a odpovědi celou větou
+
+Zkoušel jsem rozšířit učení na žínku a ověřit, zda Amy dokáže
+odpovědět celou větou. Přidal jsem 12 původních tréninkových scén.
+Osm se ptá na žínku a používá věty „Žínka je u umyvadla“ a „Žínka
+je na pračce“. Zbývající čtyři připomínají ručník, hrnek a čepici.
+Čtyři další scénky se žínkou jsou pouze ve validaci. Audit
+16 nových příkladů nenašel chyby, varování ani překryv. Všechny
+slovní tvary z tréninku jsou stávající. Sada má 535 tréninkových
+a 51 validačních scén.
+
+Lokální výběr `mixed-washcloth-1904-full` používá 229 scén.
+Výběr `mixed-washcloth-1904-short` obsahuje stejné scény a u osmi
+tréninkových odpovědí se žínkou používá jen „U umyvadla“ nebo
+„Na pračce“. Starší odpovědi a validace jsou stejné. Oba CUDA
+běhy vycházejí z ověřeného checkpointu
+`mixed-review-1839/export-0.00012/language.ctm`. Použily
+900 kroků, okno 128, rychlost 0,00012, dávku 2 a seed 23.
+
+Výchozí ztráta byla 0,789 a skóre 89/119 na známých scénách
+s hrnkem, 2/3 na oddělené validaci lekce a 25/51 v celé validaci.
+Větný běh `8cd2661af15142a08bb0f69cfa3996f8` měl verzi dat
+11084787405028925560, ztrátu 0,523 a skóre 88/119, 2/3 a 26/51.
+Krátký běh `c124819e9d1a4882ba84af9115f74a2a` měl verzi dat
+18180543343627140614 a ztrátu 0,799. Trenér jeho běžný checkpoint
+odmítl. Zopakoval jsem stejné aktualizace s vyhodnocením na
+tréninkovém textu pouze kvůli exportu. Na oddělených datech měl
+88/119, 1/3 a 22/51.
+
+Na čtyřech oddělených scénách se žínkou nedal žádný z checkpointů
+celou správnou větu. Krátký kandidát měl ve dvou případech správné
+„Na pračce“ a na osmi tréninkových scénách určil krátkou odpovědí
+polohu 8/8. Větný kandidát měl 0/8 přesných vět i 0/8 přesných
+poloh. V celé validaci měl větný kandidát oproti referenci po jedné
+správné odpovědi navíc u kostky a čepice a o jednu méně u ručníku.
+Hrnek, brýle, klíče a kapesník měly stejné skóre.
+
+Pro další výuku volím `8cd2661af15142a08bb0f69cfa3996f8` kvůli
+širšímu ověřenému výsledku. V této etapě budu u žínky dále
+procvičovat určení polohy, s krátkou a větnou odpovědí měřenou
+zvlášť. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
