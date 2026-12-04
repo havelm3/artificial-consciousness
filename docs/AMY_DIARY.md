@@ -2669,6 +2669,45 @@ známé příklady s odpovědí „V krabici.“ a zvýším
 jejich zastoupení ve výběru při zachování vybraných
 starších témat. Test se nepoužil.
 
+### 4. prosince 2026 Častější procvičování polohy v krabici
+
+Přidal jsem šest původních scén s kostkou, brýlemi,
+klíči a ručníkem. Čtyři popisují uložení uvnitř
+krabice a dvě vyjmutí. Kontrola všech šesti scén
+a audit proti 911 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Všechny slovní tvary
+jsou známé. Sada má 763 tréninkových scén.
+
+Lokální výběr `mixed-box-focus-2134` použil 134 scén.
+Obsahoval šest nových, 18 starších s krabicí a 110
+ostatních vybraných se seedem 23. CUDA běh
+`dcec2fea4d6f4967aa96eb658e273854` navázal na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+verzi dat 12918833164062030956, 300 kroků, okno 128,
+dávku 2, rychlost 0,00002 a seed 23. Validační
+ztráta na 95 scénách trenéru byla 0,170305 před
+tréninkem a 0,130686 po něm.
+
+Reference dosáhla 62/119 a kandidát 56/119. Starší
+čtveřice s krabicí stoupla z 1/4 na 2/4, novější
+zůstala na 0/4. Všech 15 tréninkových otázek s
+odpovědí „V krabici.“ oba modely minuly. Kandidát
+častěji začal „V kra…“, ale vytvořil tvary jako
+„V kračce“ nebo „V krajici“. Výpisy jsou v
+`mixed-box-focus-2134/known-box-*.json`. To ukazuje
+chybu ve výsledném slově, její příčina zatím není známá.
+
+Ve starší validaci byl hrnek na 5/12 oproti výchozím
+6/12, ručník zůstal na 7/12, kostka na 2/7 a předsíň
+na 1/4. Časové scény klesly z 5/8 na 3/8 a otázky
+na jiný čas z 2/4 na 0/4. Oddělená lekce hrnku měla
+2/3, kandidát měl 111/158 na známých scénách.
+
+Výchozí checkpoint ponechávám. Příště ověřím,
+jak stávající tokenizer dělí tvar „krabici“ a zda
+se chyba opakuje i při přímém uvedení celé polohy
+v popisu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

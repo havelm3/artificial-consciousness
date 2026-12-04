@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 757),
+    "train": range(223, 763),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -41,7 +41,7 @@ POSITION_SHARED_LOCATION_RANGES = {
     "validation": range(103, 111),
 }
 POSITION_CONTAINER_RANGES = {
-    "train": range(743, 757),
+    "train": range(743, 763),
     "validation": range(111, 119),
 }
 
@@ -810,6 +810,12 @@ POSITION_CASES = {
         ("Vzal jsem z krabice jen klíče a dal je na komodu. Papír je ještě uvnitř.", "Kde jsou klíče?", "Na komodě."),
         ("Ručník je v krabici na pračce. Žínka visí u umyvadla.", "Kde je ručník?", "V krabici."),
         ("Ručník jsem vzala z krabice a pověsila k umyvadlu. Kelímek stojí na pračce.", "Kde je ručník?", "U umyvadla."),
+        ("V krabici je kostka a vedle krabice leží pastelka.", "Kde je kostka?", "V krabici."),
+        ("Mám brýle v krabici. Na lavici jsem nechala jen čepici.", "Kde jsou brýle?", "V krabici."),
+        ("Na komodě je krabice. Dal jsem do ní klíče, aby byly u dveří.", "Kde jsou klíče?", "V krabici."),
+        ("Žínka visí u umyvadla. Ručník jsem dal do krabice vedle pračky.", "Kde je ručník?", "V krabici."),
+        ("Kostka byla v krabici. Táta ji vyndal na stůl, kde už ležely pastelky.", "Kde je kostka?", "Na stole."),
+        ("V krabici jsem našel brýle. Vyndal jsem je a nechal na komodě vedle klíčů.", "Kde jsou brýle?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
