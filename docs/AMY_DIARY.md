@@ -2602,6 +2602,40 @@ domácí situace o ukládání předmětů do krabice a
 odlišení polohy uvnitř od polohy vedle ní.
 Test se nepoužil.
 
+### 4. prosince 2026 Uvnitř krabice a vedle ní
+
+Přidal jsem osm původních tréninkových a čtyři
+validační scény. Dvojice odlišují uložení předmětu
+do krabice a položení na plochu vedle ní. Použité
+slovní tvary jsou známé. Kontrola všech dvanácti scén
+a audit proti 889 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Sada má 751 tréninkových
+a 115 validačních scén.
+
+Lokální výběr `mixed-container-2124` přidal osm scén
+k 431. CUDA běh `fb5a1b7ad2d64f0d85f4f276f291d9af`
+navázal na `03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Použil verzi dat 7804503628456564017, 300 kroků,
+okno 128, dávku 2, rychlost 0,00002 a seed 23.
+Validační ztráta na 95 scénách trenéru klesla
+z 0,170305 na 0,133019.
+
+Reference dosáhla 62/115 a kandidát 63/115. Oba
+dosáhli 1/4 na nových scénách, správně našli kostku
+vedle krabice na stole. Ani jeden nepoužil správnou
+odpověď „V krabici.“ v žádné ze dvou scén, které
+ji vyžadovaly. Předsíň se posunula z 1/4 na 2/4,
+hrnek v původní části klesl ze 6/12 na 5/12 a
+kartáček stoupl ze 3/4 na 4/4. Ručník zůstal
+na 7/12, kostka na 2/7 a široká časová skupina na
+5/8. Otázky na jiný čas klesly z 2/4 na 1/4.
+Oddělená lekce hrnku měla 2/3, kandidát měl
+114/158 na známých scénách.
+
+Výchozí checkpoint ponechávám. Příště zařadím i
+jednoduché starší scény s odpovědí „V krabici.“
+a porovnám uložení a vyjmutí předmětu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
