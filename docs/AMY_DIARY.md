@@ -162,6 +162,14 @@ scénám s hrnkem na stole. Na původních 23 scénách oba dosáhli 22/23,
 na validaci 3/7 a u parafrází 2/2. Chybná odpověď u dřezu přetrvala.
 Pro další měření ponechávám dosavadní checkpoint jako referenci.
 
+Zkusil jsem dát pozorování před otázku, aby Amy dostala otázku až po
+přečtení situace. Po 40 krocích na stejných 32 tréninkových scénách
+měl kandidát 8294ad63ef634cfd8b08c28a486f7efa v tomto pořadí 22/32
+oproti 11/32 u výchozího checkpointu a 2/2 oproti 1/2 u parafrází.
+Na oddělené validaci hrnku oba dosáhli 1/3. Výchozí checkpoint
+v pořadí s otázkou vpředu dosáhl 2/3, proto pro další měření ponechávám
+tohoto kandidáta uloženého pro srovnání a pokračuji s otázkou vpředu.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
