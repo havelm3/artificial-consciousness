@@ -429,6 +429,25 @@ Matiasovitsová, K., a Treichelová, J. (2025), *A morphologically
 annotated longitudinal corpus of spoken Czech child-adult interactions*,
 *Language Resources and Evaluation*, 59, 413–436. [Záznam CHILDES](https://talkbank.org/childes/access/Slavic/Czech/Chroma.html)
 
+Zopakoval jsem srovnání stejných osmi scén v každé větvi se seedem 41.
+Obě větve měly stejný výchozí checkpoint a 24 kroků a pro uložení
+konečného stavu použily ztrátu na vlastním tréninkovém vzorku.
+Kvalitu odpovědí jsem měřil až poté na stejné oddělené validaci.
+
+| Měření | Chroma, seed 41 | Vlastní scény, seed 41 |
+|---|---:|---:|
+| Celá validace | 12/34 | 9/34 |
+| Vyvážené kontrasty | 3/9 | 1/9 |
+| Vstupy jen se známými tvary | 6/14 | 3/14 |
+| Známá poloha | 6/23 | 2/23 |
+| Chybějící údaj | 6/11 | 7/11 |
+| Parafráze | 2/2 | 2/2 |
+
+Pořadí větví se proti prvnímu běhu otočilo. Osm příkladů a dva seedy
+zatím nestačí k výběru zdroje dat. Oba kandidáty ponechávám pro
+srovnání. Test zůstal mimo výběr. Manifesty jsou v lokálních adresářích
+`chroma-comparison/chroma-seed41` a `chroma-comparison/control-seed41`.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
