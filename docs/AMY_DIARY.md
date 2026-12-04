@@ -538,6 +538,24 @@ tři správné tréninkové odpovědi byly „Nevím“. Ztráta klesla,
 ale původní checkpoint ponechávám jako výchozí. V dalším běhu
 vyzkouším mírnější změnu vah.
 
+### 4. prosince 2026 Mírnější změna vah
+
+Ověřoval jsem, zda nižší rychlost učení pomůže udržet správné „Nevím“
+při rozšíření o tři krátké scény, po jedné pro každou odpověď. Audit
+nenašel chyby ani přesný překryv. Lekce má 24 scén a 76 slovních tvarů.
+Pro lekci jsou nové „dva“, „nechala“, „ubrus“ a „z“. Všechny už byly
+v širším tréninkovém datasetu.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 16 kroků
+s oknem 48, seedem 23 a rychlostí 0,0004. Manifest je v adresáři
+1ac5d2bf5dfc44a790bac6e527880219 a verze dat je 2441758582060045168.
+Přesnost klesla z 8/24 na 0/24 na tréninkových scénách, z 1/3 na
+0/3 na validaci lekce a z 6/34 na 0/34 v širší validaci, přestože
+validační ztráta klesla. Měnila se data i rychlost učení, takže
+výsledek nelze připsat samotné rychlosti. Výchozí checkpoint ponechávám.
+Příště nejdřív porovnám skutečné dokončení odpovědi a pořadí celých
+odpovědí ve validačních scénách.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
