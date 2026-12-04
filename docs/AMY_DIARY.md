@@ -3084,6 +3084,35 @@ na 7/16, časové scény na 4/8 a oddělená lekce hrnku
 na 2/3. Na známých scénách měl kandidát 122/160.
 Výchozí checkpoint ponechávám. Test se nepoužil.
 
+### Delší trénink celé domácí sady
+
+Přidal jsem šest původních scén s rozdílem mezi
+zamýšleným a provedeným přesunem. Audit proti 1019
+starším záznamům nenašel chyby, varování ani přesné
+překryvy. Sada má 843 tréninkových a 147 validačních
+scén. Všechny slovní tvary jsou známé.
+
+CUDA běh `0c29040f5ed7495c9adc56b303422f3f` použil
+celý výběr `mixed-full-long-2230` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Použil
+verzi dat 14834244742852975576, 1000 kroků, okno 128,
+dávku 2, rychlost 0,000008, seed 23 a 78 oken z 95
+starších validačních scén. Ztráta klesla z 0,440076
+na 0,238239. Oproti minulému běhu se společně změnila
+data, délka učení a rychlost.
+
+Reference dosáhla 77/147, kandidát 70/147.
+Otázky na skutečný přesun klesly ze 4/4 na 2/4
+a časové scény ze 4/8 na 3/8. Miska a kelímek
+stouply z 2/12 na 3/12, zásuvka zůstala na 1/4
+a krabice na 7/16. Oddělená lekce hrnku měla 2/3.
+Na stejných 160 známých scénách hrnku bylo 120
+správných odpovědí u reference a 121 u kandidáta.
+
+Výchozí checkpoint ponechávám. Příští srovnání
+oddělí změnu rychlosti učení od změny dat a počtu
+kroků. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
