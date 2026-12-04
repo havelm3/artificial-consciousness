@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 308),
+    "train": range(223, 311),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -323,6 +323,9 @@ POSITION_CASES = {
         ("Z dřezu jsem vzala hrnek. Teď stojí na stole u misky.", "Kde je hrnek?", "Na stole."),
         ("Na stůl jsem položila ručník, hrnek jsem nechala na dně dřezu.", "Kde je hrnek?", "Ve dřezu."),
         ("Ráno jsem našla ve dřezu misku. Hrnek jsem po snídani nehledala.", "Kde je hrnek?", "Nevím."),
+        ("Na stůl jsem dala misku a k ní hrnek. Talíř je ve dřezu.", "Kde je hrnek?", "Na stole."),
+        ("Na stole leží ručník. Ve dřezu stojí hrnek vedle misky.", "Kde je hrnek?", "Ve dřezu."),
+        ("Do dřezu jsem odnesla misku. Na stole jsem viděla jen ručník.", "Kde je hrnek?", "Nevím."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

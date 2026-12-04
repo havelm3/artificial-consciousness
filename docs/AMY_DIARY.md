@@ -913,6 +913,40 @@ diagnostické iteraci neběžel. Samotné doplnění počátečního tokenu
 ponechávám. Další pokus má prověřit vliv sedmi textových tokenů
 koncové značky na tréninkový signál pro samotnou odpověď.
 
+### 4. prosince 2026 Trénink bez ztráty na koncové značce
+
+Zkoušel jsem, zda Amy zlepší výběr polohy, když se tréninková ztráta
+počítá pouze na textu odpovědi. Přidal jsem tři původní scény. Audit
+nenašel chyby, varování ani překryv. Lekce má 76 scén a 111 slovních
+tvarů. Přibyly „k“ a „ní“, známé z širších dat. Celý tréninkový split
+má 311 scén.
+
+Lokálně sestavený trenér v adresáři `starter-end-mask-1707` používá
+stejné tokeny v obou podmínkách. Proměnná
+`AMY_EXCLUDE_TEXT_END_TARGETS=1` vypíná ztrátu na koncové značce
+jen v tréninku. Validační ztráta ji v obou případech zahrnuje.
+Oba běhy začaly na checkpointu 55ea6159f225432f8660f6d8724d1e1f
+a použily 7 kroků, okno 112, dávku 2, rychlost 0,0005 a seed 23.
+
+Kontrolní běh 4286bce0664c467eb1d82bb9dca6598f snížil validační
+ztrátu z 2,836 na 2,610. Přesné první odpovědi výchozího checkpointu
+byly 21/76 na známých scénách, 1/3 na oddělené validaci lekce a 6/34
+v širší validaci. Kontrolní běh měl 24/76, 1/3 a 11/34. Všechny
+správné odpovědi kontroly byly „Nevím“.
+
+Běh f8ac1efc4c354b4485b4a3783bc8a6cd bez ztráty na koncové značce
+zvýšil validační ztrátu na 2,863. Trenér jeho checkpoint neuložil.
+Verze dat obou běhů je 17804232906887468873.
+
+Běh jsem zopakoval se stejnými parametry jako
+0fba34d3002e4621a8a6ce05835285bd a přidal pouze diagnostický export
+vah při zamítnutí kandidáta. Log zopakoval ztrátu 2,863. Diagnostické
+váhy daly 24/76, 1/3 a 11/34, stejně jako kontrolní běh. Na žádné
+z oddělených scén se známou polohou nedaly přesnou odpověď. Test
+se nepoužil. Referenční checkpoint ponechávám. Další pokus má zkoumat,
+zda se skóre prvních tokenů obou odpovědí s polohou mění při záměně
+polohy ve vstupu, a zaměřit příklady podle výsledku.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
