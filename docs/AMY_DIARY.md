@@ -2986,6 +2986,31 @@ Příště oddělím měření jednoduchého určení obsahu
 od sledování toho, co se změnilo po vyjmutí. Test
 se nepoužil.
 
+### Otázka na obsah a otázka na polohu po vyjmutí
+
+Přidal jsem šest tréninkových a čtyři validační scény.
+Polovina v každé sadě se ptá na obsah misky nebo kelímku,
+polovina na polohu vyjmutého předmětu. Audit proti 983
+záznamům nenašel chyby, varování ani přesné překryvy.
+Sada má 819 tréninkových a 139 validačních scén.
+
+Výběr `mixed-container-questions-2210` použil 30 scén
+s miskou a kelímkem a vzorek 200 ostatních (seed 23).
+CUDA běhy z `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`
+měly verzi dat 16605108712126692891, okno 128, dávku 2,
+seed 23 a 78 oken z 95 původních validačních scén.
+Výchozí ztráta 0,440076 stoupla na 0,450656 po
+450 krocích při rychlosti 0,00002
+(`6653e166a1c845cfac622408e11adc28`) a na 0,443550 po
+120 krocích při rychlosti 0,000006
+(`d3042b6966f343069c7718604253cc58`). Cognia kandidáty
+neuložila.
+
+Výchozí checkpoint dosáhl 72/139. Nové otázky na
+obsah měl 0/2 a otázky na polohu po vyjmutí 1/2.
+Na dosavadních 135 scénách zůstává na 71/135 a ve
+starší samostatné lekci hrnku na 2/3. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

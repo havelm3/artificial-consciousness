@@ -45,8 +45,8 @@ POSITION_CONTAINER_RANGES = {
     "validation": range(111, 127),
 }
 POSITION_OTHER_CONTAINER_RANGES = {
-    "train": range(789, 813),
-    "validation": range(127, 135),
+    "train": range(789, 819),
+    "validation": range(127, 139),
 }
 
 POSITION_CASES = {
@@ -870,6 +870,12 @@ POSITION_CASES = {
         ("Z kelímku jsem vzal lžičku a dal ji do dřezu. Kartáček je pořád v kelímku.", "Kde je lžička?", "Ve dřezu."),
         ("Brýle jsou v misce. Klíče jsem odložila vedle misky na komodu.", "Kde jsou brýle?", "V misce."),
         ("Klíče jsou pořád v misce. Brýle jsem vzal z misky a položil na lavici.", "Kde jsou brýle?", "Na lavici."),
+        ("V misce leží kostka. Hrnek stojí vedle misky.", "Co je v misce?", "Kostka."),
+        ("Na pračce je kelímek a uvnitř stojí kartáček. Ručník visí u umyvadla.", "Co je v kelímku?", "Kartáček."),
+        ("Klíče jsem odložila do misky. Brýle jsem nechala na komodě vedle ní.", "Co je v misce?", "Klíče."),
+        ("Misku jsem dala na komodu. Kostku jsem z ní vzala na stůl.", "Kde je kostka?", "Na stole."),
+        ("Lžičku jsem vytáhl z kelímku a dal ji do dřezu. Kelímek stojí na pračce.", "Kde je lžička?", "Ve dřezu."),
+        ("Kartáček jsem položila na pračku. Předtím stál v kelímku u umyvadla.", "Kde je kartáček?", "Na pračce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1007,6 +1013,10 @@ POSITION_CASES = {
         ("V misce jsem našla kostku a klíče. Vzala jsem jen kostku a dala ji na stůl vedle hrnku.", "Kde je kostka?", "Na stole."),
         ("Kartáček a lžička byly v kelímku na pračce. Kartáček jsem položil k umyvadlu.", "Kde je lžička?", "V kelímku."),
         ("Kartáček a lžička byly v kelímku na pračce. Kartáček jsem položil k umyvadlu.", "Kde je kartáček?", "U umyvadla."),
+        ("Na komodě stojí miska. Uvnitř leží brýle a klíče jsem nechal na lavici.", "Co je v misce?", "Brýle."),
+        ("Kelímek jsem přinesla na pračku. Stojí v něm kartáček a lžička je ve dřezu.", "Co je v kelímku?", "Kartáček."),
+        ("Brýle byly v misce na stole. Vzal jsem je z misky a odložil na komodu.", "Kde jsou brýle?", "Na komodě."),
+        ("Kartáček jsem vytáhla z kelímku a položila tam, kde u umyvadla visí ručník. Kelímek je na pračce.", "Kde je kartáček?", "U umyvadla."),
     ],
     "test": [
         # The first six cases form the original progression gate.
