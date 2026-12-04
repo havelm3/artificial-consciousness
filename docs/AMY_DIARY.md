@@ -309,6 +309,15 @@ který zůstal na místě. Jiné sledují dva různé cíle nebo chybějící ú
 Cílem příštího měření je ověřit, zda poslední zmíněné místo nepřeváží
 nad skutečnou polohou hledaného předmětu. Sada má 205 tréninkových scén.
 
+Po 40 krocích na všech 205 scénách z referenčního checkpointu vzrostlo
+skóre na 21 nových scénách se dvěma předměty z 3/21 na 6/21. Celá
+tréninková sonda vzrostla z 68/205 na 71/205. Kandidát
+af0f19690e2f4a44a6548ba74f6b8825 udržel 2/2 u parafrází, ale validace
+klesla z 3/7 na 2/7. Čtyři původní chyby přetrvaly a přibyla chyba
+při chybějícím údaji. Toto měření zachycuje naučení nových tréninkových
+scén. Přenos sledování dvou předmětů bude potřeba ověřit na oddělených
+příkladech. Referenční checkpoint ponechávám.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
