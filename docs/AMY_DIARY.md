@@ -1775,6 +1775,44 @@ který rozšířil odpovědi o žínce a kelímku a zachoval skóre
 klíčů. U kostky a v oddělené lekci hrnku ztratil po jedné
 odpovědi, proto je dál zařadím do společných scén. Test se nepoužil.
 
+### 4. prosince 2026 Kartáček v kelímku a na okraji vany
+
+Zkoušel jsem rozšířit učení na kartáček a současně připomenout
+starší odpovědi o hrnku a kostce. Přidal jsem 12 původních
+tréninkových scén. Šest se ptá na kartáček, po dvou na hrnek
+a kostku a po jedné na kelímek a žínku. Čtyři nové scény
+s kartáčkem slouží pouze k validaci. Audit 16 nových příkladů
+nenašel chyby, varování ani překryv. Všechny slovní tvary jsou
+z dosavadního slovníku. Sada má 571 tréninkových a 59 validačních scén.
+
+Lokální výběr `mixed-brush-1919` přidal k předchozím 253 scénám
+12 nových, čtyři starší s kartáčkem a 12 dosud nevybraných
+starších scén s hrnkem a kostkou. Obsahuje 281 scén, z toho
+50 s hrnkem, 33 s kostkou a deset s kartáčkem. Oba CUDA běhy
+vycházejí z checkpointu `92d3ff9eba0e46ec806c713949496240`.
+Použily 760 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 311013353570800441. Na rozšířené validaci měla
+reference ztrátu 1,348 a skóre 88/122 na známém hrnku, 1/3 na
+oddělené lekci hrnku a 28/59 v celé validaci. Běh
+`947e87eef2294751a89b8da68c93a964` při rychlosti 0,00009 měl
+ztrátu 0,932 a skóre 88/122, 2/3 a 26/59. Běh
+`b68721762c7144d3941ffffc48069386` při rychlosti 0,00014 měl
+ztrátu 0,985 a skóre 89/122, 2/3 a 29/59.
+
+Rychlejší kandidát poprvé uvedl kartáček v kelímku i na okraji
+vany a zlepšil čepici z 2/4 na 3/4. V širší validaci klesl
+hrnek z 5/12 na 4/12 a ručník z 8/12 na 7/12. U žínky uvedl
+správnou polohu jednou ze čtyř oproti výchozím dvěma. Přesná celá
+věta o žínce zůstala 0/4. U ostatních témat se skóre nezměnilo.
+Pomalejší měl kartáček 0/4 a u kostky i kapesníku ztratil jednu
+správnou odpověď.
+
+Pro další výuku volím `b68721762c7144d3941ffffc48069386`.
+Rozšířil rozsah správných odpovědí a zlepšil oddělenou lekci
+hrnku. Při dalším rozšiřování připomenu ručník, hrnek a žínku.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

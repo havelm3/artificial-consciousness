@@ -31,9 +31,9 @@ Současná doména je `home-location`.
 | Úroveň | Trénink | Validace | Test | Parafráze |
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
-| `context` | 464 | 21 | 21 | 0 |
-| `multi-object` | 39 | 27 | 6 | 0 |
-| **Celkem** | **559** | **55** | **33** | **2** |
+| `context` | 476 | 21 | 21 | 0 |
+| `multi-object` | 39 | 31 | 6 | 0 |
+| **Celkem** | **571** | **59** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
