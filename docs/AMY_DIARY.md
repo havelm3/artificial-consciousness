@@ -1813,6 +1813,42 @@ Rozšířil rozsah správných odpovědí a zlepšil oddělenou lekci
 hrnku. Při dalším rozšiřování připomenu ručník, hrnek a žínku.
 Test se nepoužil.
 
+### 4. prosince 2026 Opakování hrnku, ručníku a žínky vedle kartáčku
+
+Zkoušel jsem obnovit část přesnosti po rozšíření výuky na kartáček.
+Přidal jsem 12 původních scén. Čtyři se ptají na hrnek, tři na
+ručník, tři na žínku a dvě na kartáček. Audit nenašel chyby,
+varování ani překryv. Všechny slovní tvary jsou z dosavadního
+slovníku. Sada má 583 tréninkových scén.
+
+Lokální výběr `mixed-bathroom-review-1924` přidal všech 12 nových
+scén k předchozím 281. Obsahuje 293 scén, z toho 54 s hrnkem,
+44 s ručníkem, 24 se žínkou a 12 s kartáčkem. Oba CUDA běhy
+vycházejí z checkpointu `b68721762c7144d3941ffffc48069386`.
+Použily 700 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 8691884831359593159. Výchozí ztráta byla 0,985
+a skóre 92/126 na známé lekci, 2/3 na oddělené validaci hrnku
+a 29/59 v celé validaci. U běhu
+`60c25bcfe2df41f4b12f0f45f1ced534` při rychlosti 0,00006
+ztráta stoupla na 1,023. U běhu
+`a6eb8e192eda4d39bce0d61025f35f02` při rychlosti 0,00011
+stoupla na 0,997. Trenér oba checkpointy odmítl. Zopakoval jsem
+je se stejnými parametry a tréninkovou sadou použitou pouze
+pro podmínku diagnostického exportu.
+
+Pomalejší export měl 93/126, 2/3 a 29/59. Rychlejší měl
+94/126, 2/3 a 29/59. Oba zlepšily kartáček z 2/4 na 3/4.
+Pomalejší ztratil jednu odpověď o kapesníku. Rychlejší poprvé
+správně uvedl brýle v pouzdře, ale ztratil po jedné odpovědi
+o ručníku a kostce. Polohu žínky uvedl pomalejší jednou ze čtyř
+a rychlejší dvakrát, oproti výchozí jedné správné krátké odpovědi.
+Celá věta zůstala u všech na 0/4.
+
+Referencí pro další výuku zůstává `b68721762c7144d3941ffffc48069386`.
+Při dalším rozšiřování přidám situace, které rozlišují současnou
+a poslední známou polohu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
