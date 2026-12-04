@@ -181,6 +181,15 @@ kontrolního pokusu a změnil pouze tréninková data. Validační ztráta
 vzrostla z 0,315 na 0,453. Cognia kandidáta neuložila, takže přesnost
 odpovědí neznáme. Ponechávám nové scény a dosavadní ověřený checkpoint.
 
+Pro další iteraci jsem přidal 18 původních tréninkových scén s hrnkem,
+po šesti pro „Ve dřezu“, „Na stole“ a „Nevím“. Nové situace pracují
+s přesunem mezi místy, nesplněným záměrem, zakrytým výhledem a dalšími
+předměty, které samy o poloze hrnku nic neříkají. Chci ověřit, zda se
+Amy bude při stejné otázce lépe řídit tím, co se skutečně stalo.
+Tréninková sada má 56 scén s hrnkem a 78 scén v celé doméně.
+Validační a testové sady zůstaly oddělené. Tato iterace rozšiřuje data,
+výsledek tréninku na ní zatím nemáme.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
