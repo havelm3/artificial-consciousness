@@ -201,6 +201,15 @@ Na validační scéně s dřezem chyba přetrvala. Ponechávám dosavadní
 checkpoint jako výchozí. Srovnání ověřuje výsledek celého běhu,
 protože se oproti dosavadnímu modelu lišila data i počet kroků.
 
+V kontrolním běhu 77a9662402ae47a89c82380deb9a5277 jsem použil stejný
+výchozí checkpoint, tokenizer, validaci a 48 kroků jako v běhu
+aec2fb6a4bda4c4397c8f80fac24d736. Jedinou změnou byla tréninková sada.
+Na 38 scénách skončila validační ztráta na 0,4265, na 56 scénách
+na 0,2367. Výchozí ztráta byla v obou případech 0,3150. U kratší
+sady Cognia checkpoint neuložila, takže přímé srovnání prvních odpovědí
+obou kandidátů chybí. Pro další pokusy ponechávám 56 scén. Na oddělené
+validaci zatím nemáme doložené zlepšení odpovědí.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
