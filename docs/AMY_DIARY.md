@@ -1736,6 +1736,45 @@ Referencí pro další výuku zůstává `8cd2661af15142a08bb0f69cfa3996f8`.
 U žínky ponechám krátké odpovědi jako samostatnou variantu při
 dalším rozšiřování o běžné situace v koupelně. Test se nepoužil.
 
+### 4. prosince 2026 Kelímek vedle žínky a ručníku
+
+Zkoušel jsem rozšířit učení na kelímek a procvičit odlišení
+jeho polohy od polohy ručníku a žínky. Přidal jsem 12 původních
+tréninkových scén. Šest se ptá na kelímek, čtyři na žínku a po
+jedné na ručník a čepici. Čtyři další scénky s kelímkem jsou jen
+ve validaci. Audit 16 nových příkladů nenašel chyby, varování ani
+překryv. Všechny slovní tvary jsou z dosavadního slovníku. Sada
+má 559 tréninkových a 55 validačních scén.
+
+Lokální výběr `mixed-bathroom-1914` přidal všech 12 nových scén
+k předchozí 241členné variantě s krátkými odpověďmi. Obsahuje 253
+scén, z toho 41 s ručníkem, 20 se žínkou a šest s kelímkem.
+Oba CUDA běhy vycházejí z checkpointu
+`8cd2661af15142a08bb0f69cfa3996f8`. Použily 900 kroků, okno 128,
+dávku 2 a rychlost 0,00012. Lišily se seedem.
+
+Verze dat je 12182996062542222075. Výchozí ztráta byla 0,700
+a skóre 89/120 na známém hrnku, 2/3 na oddělené lekci hrnku
+a 27/55 v celé validaci. U seedu 23 v běhu
+`30321c7280f64308b9570e44c02c4c66` ztráta stoupla na 0,713.
+Diagnostický export po zopakování se stejnými parametry získal
+90/120, 2/3 a 28/55. Seed 41 v běhu
+`92d3ff9eba0e46ec806c713949496240` měl ztrátu 0,662 a skóre
+86/120, 1/3 a 28/55.
+
+V celé validaci měl seed 23 hrnek 6/12, ručník 8/12, kostku 4/7,
+brýle 1/3, klíče 3/5, kapesník 3/4, čepici 2/4, žínku 0/4 celou
+větou a kelímek 1/4. Seed 41 měl 5/12, 8/12, 3/7, 1/3, 4/5,
+3/4, 2/4, 0/4 a 2/4. Výchozí skóre bylo 5/12, 7/12, 4/7, 1/3,
+4/5, 3/4, 2/4, 0/4 a 1/4. U žínky dával seed 41 krátkou
+odpověď „Na pračce“ ve všech čtyřech případech. Poloha byla
+správně ve 2/4, seed 23 měl 1/4 a výchozí checkpoint 0/4.
+
+Pro další výuku volím `92d3ff9eba0e46ec806c713949496240`,
+který rozšířil odpovědi o žínce a kelímku a zachoval skóre
+klíčů. U kostky a v oddělené lekci hrnku ztratil po jedné
+odpovědi, proto je dál zařadím do společných scén. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
