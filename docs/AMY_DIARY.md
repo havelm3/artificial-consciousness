@@ -250,6 +250,18 @@ oproti 58/156 u výchozího modelu. Validace klesla z 3/7 na 2/7 a
 parafráze ze 2/2 na 1/2. Nová data ponechávám, pro další trénink
 zůstává výchozí ověřený checkpoint e2ae791647024a1598ce77da5fc967cc.
 
+Z ověřeného checkpointu e2ae791647024a1598ce77da5fc967cc jsem znovu
+trénoval všech 156 scén. V kontrolním běhu 151ca63991594cceb682359887ea1955
+jsem jednou navíc zařadil 11 dříve chybných tréninkových scén s hrnkem
+ve dřezu a 22 scén s dalšími prostorovými vztahy. Cílem bylo omezit
+chybné „Nevím“ tam, kde popis obsahuje polohu. Validace se do tréninku
+nepřidávala. Z 96 kroků Cognia uložila stav z kroku 72.
+
+Kandidát zlepšil tréninkové skóre z 58/156 na 68/156 a udržel 2/2
+u parafrází. Validace klesla z 3/7 na 2/7. Žádná ze čtyř původních
+validačních chyb se neopravila a přibyla chyba na scéně bez údaje,
+kde Amy řekla „Na stole“ místo „Nevím“. Výchozí checkpoint ponechávám.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
