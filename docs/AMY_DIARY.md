@@ -153,6 +153,15 @@ neuložila, takže přesnost jeho odpovědí neznáme. Ponechávám výchozí
 checkpoint i rozšířená data pro další pokus. Parametry a verze dat
 jsou v manifestu běhu 557bb34328354edd850c7f74b425e87c.
 
+V kontrolním srovnání jsem z checkpointu 289e01e106e540ab9d7d8b9d92b280a0
+zopakoval původní 32krokový běh se stejnými parametry a rozšířenými daty.
+Cílem bylo zjistit, zda devět nových příkladů zlepší odpovědi v dosud
+chybné scéně s dřezem. Kandidát 1185beff299a44de8a1d98af8051fe62
+zvládl 27/32 oproti 25/32 u dosavadního checkpointu, díky dvěma novým
+scénám s hrnkem na stole. Na původních 23 scénách oba dosáhli 22/23,
+na validaci 3/7 a u parafrází 2/2. Chybná odpověď u dřezu přetrvala.
+Pro další měření ponechávám dosavadní checkpoint jako referenci.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
