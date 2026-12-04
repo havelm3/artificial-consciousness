@@ -576,6 +576,23 @@ z 1/3 na 0/3 a na širší validaci z 6/34 na 4/34. Referenční model
 ponechávám. Další pokus má cíleně procvičit známé polohy a ověřit,
 zda se změní pořadí odpovědí při zachování správného „Nevím“.
 
+### 4. prosince 2026 Častější procvičování známých poloh
+
+Zkoušel jsem, zda přidání jedné kopie každé známé polohy pomůže
+omezit převažující „Nevím“. Přidal jsem čtyři původní příklady,
+po dvou pro stůl a dřez. Audit nenašel chyby ani přesný překryv.
+Lekce má 31 scén a 88 tvarů. Přibyly „dala“, „hrnku“, „když“, „mytí“,
+„pustím“, „s“, „tam“, „teče“, „vodou“ a „vodu“, všechny už z širších dat.
+V další várce budu používat tvary, které už jsou přímo v lekci.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 12 kroků
+s oknem 48, rychlostí 0,0007 a seedem 23. Korpus měl 31 unikátních
+scén a 22 opakování. Manifest je v adresáři `starter-known-location-1534`
+a verze dat je 16047634165117397711. Přesnost klesla z 9/31 na 0/31,
+na validaci lekce z 1/3 na 0/3 a na širší validaci z 6/34 na 0/34.
+Výchozí checkpoint ponechávám. Zkusím zjednodušit formát krátkých
+odpovědí na oddělené experimentální větvi.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
