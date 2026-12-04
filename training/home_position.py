@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 735),
+    "train": range(223, 743),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -37,8 +37,8 @@ POSITION_OBJECT_QUESTION_RANGES = {
     "validation": range(99, 103),
 }
 POSITION_SHARED_LOCATION_RANGES = {
-    "train": range(729, 735),
-    "validation": range(103, 107),
+    "train": range(729, 743),
+    "validation": range(103, 111),
 }
 
 POSITION_CASES = {
@@ -784,6 +784,14 @@ POSITION_CASES = {
         ("Žínka visí u umyvadla a kartáček je na pračce. Ručník jsem pověsil tam, kde visí žínka.", "Kde je ručník?", "U umyvadla."),
         ("Čepice leží na lavici. Brýle jsem položila tam, kde leží čepice. Klíče mám na komodě.", "Kde jsou brýle?", "Na lavici."),
         ("Na komodě leží brýle. Klíče jsem odložil vedle nich. Čepici jsem dal na lavici.", "Kde jsou klíče?", "Na komodě."),
+        ("Misku jsem postavila na stůl. Hrnek jsem postavila vedle misky. Ve dřezu leží talíř.", "Kde je hrnek?", "Na stole."),
+        ("Misku jsem postavila na stůl. Hrnek jsem postavila vedle ní. Ve dřezu leží talíř.", "Kde je hrnek?", "Na stole."),
+        ("Na pračce je kartáček. Kelímek stojí u umyvadla a ručník jsem pověsila nad kelímek.", "Kde je ručník?", "U umyvadla."),
+        ("Na pračce je kartáček. Kelímek stojí u umyvadla a ručník jsem pověsila nad něj.", "Kde je ručník?", "U umyvadla."),
+        ("Kelímek jsem nechal u umyvadla. Kartáček jsem položil na pračku a ručník vedle kartáčku.", "Kde je ručník?", "Na pračce."),
+        ("Kelímek jsem nechal u umyvadla. Kartáček jsem položil na pračku a ručník vedle něj.", "Kde je ručník?", "Na pračce."),
+        ("Klíče jsem nechala na komodě. Miska je na lavici a brýle jsem dala vedle misky.", "Kde jsou brýle?", "Na lavici."),
+        ("Klíče jsem nechala na komodě. Miska je na lavici a brýle jsem dala vedle ní.", "Kde jsou brýle?", "Na lavici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -893,6 +901,10 @@ POSITION_CASES = {
         ("U umyvadla visí žínka. Ručník jsem položil tam, kde na pračce stojí kartáček.", "Kde je ručník?", "Na pračce."),
         ("Čepici jsem nechala na lavici. Klíče jsem položila tam, kde na komodě leží brýle.", "Kde jsou klíče?", "Na komodě."),
         ("Brýle jsem položila vedle čepice. Čepice leží na lavici a klíče mám na komodě.", "Kde jsou brýle?", "Na lavici."),
+        ("Na stole zbyl talíř. Misku jsem dala do dřezu a hrnek jsem postavila vedle misky.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stole zbyl talíř. Misku jsem dala do dřezu a hrnek jsem postavila vedle ní.", "Kde je hrnek?", "Ve dřezu."),
+        ("U umyvadla se suší žínka. Na pračce stojí kelímek a ručník jsem položil vedle kelímku.", "Kde je ručník?", "Na pračce."),
+        ("U umyvadla se suší žínka. Na pračce stojí kelímek a ručník jsem položil vedle něj.", "Kde je ručník?", "Na pračce."),
     ],
     "test": [
         # The first six cases form the original progression gate.

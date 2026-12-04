@@ -2567,6 +2567,41 @@ Checkpoint ponechávám. Příště rozliším popisy, které
 výslovně jmenují druhý předmět, a popisy, které na
 něj odkazují zájmenem. Test se nepoužil.
 
+### 4. prosince 2026 Odkaz názvem a zájmenem
+
+Přidal jsem čtyři tréninkové a dva oddělené validační
+popisy, každý ve dvojici s názvem druhého předmětu
+a se zájmenem. Místo a otázka jsou v obou podáních
+stejné. Všechny slovní tvary jsou známé. Kontrola
+dvanácti záznamů a audit proti 877 starším nenašly
+chyby, varování ani přesné překryvy. Sada má 743
+tréninkových a 111 validačních záznamů.
+
+Lokální výběr `mixed-pronoun-2119` přidal osm záznamů
+k 423. CUDA běh `48df9b31e6f4480caec8953cabfaacd1`
+navázal na `03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Použil verzi dat 6098452939130648778, 300 kroků,
+okno 128, dávku 2, rychlost 0,00002 a seed 23.
+Validační ztráta na 95 scénách trenéru klesla
+z 0,170305 na 0,136638.
+
+Reference dosáhla 61/111 a kandidát 59/111. U nových
+dvojic výsledek stoupl ze 3/4 na 4/4. Kandidát nově
+našel ručník na pračce i při odkazu „vedle něj“.
+Na předchozích čtyřech scénách s odkazem zůstal
+na 1/4. V původní části zůstaly hrnek na 6/12,
+ručník na 7/12 a kostka na 2/7. Čepice a kelímek
+ztratily po jedné odpovědi. Pořadí přesunů kleslo
+z 3/4 na 2/4, širší časové scény zůstaly na 5/8
+a oddělená lekce hrnku na 2/3. Na známých scénách
+měl kandidát 120/158, z toho 104/138 v nejstarší
+části oproti výchozím 101/138.
+
+Výchozí checkpoint ponechávám. Další pokus rozšíří
+domácí situace o ukládání předmětů do krabice a
+odlišení polohy uvnitř od polohy vedle ní.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
