@@ -84,6 +84,7 @@ def main():
     parser.add_argument("--suite", choices=("home", "position"), default="home")
     parser.add_argument("--chat-format", action="store_true")
     parser.add_argument("--compact-chat", action="store_true")
+    parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase", "cup-validation"),
                         default="test")
     parser.add_argument("--position-tokenizer", type=Path)
@@ -93,6 +94,8 @@ def main():
     args = parser.parse_args()
     if args.compact_chat and not args.chat_format:
         parser.error("--compact-chat requires --chat-format")
+    if args.question_first and (args.suite != "position" or not args.chat_format):
+        parser.error("--question-first requires --suite position --chat-format")
     if args.known_count != 3 and args.split != "known":
         parser.error("--known-count requires --split known")
     if args.suite == "home" and args.split != "test":
@@ -112,7 +115,7 @@ def main():
                        "paraphrase": POSITION_PARAPHRASES,
                        "cup-validation": [case for case in POSITION_CASES["validation"] if case[1] == CUP_QUESTION]}
     cases = CASES if args.suite == "home" else [
-        ("poloha-doma", position_prompt(scene, question), answer)
+        ("poloha-doma", position_prompt(scene, question, args.question_first), answer)
         for scene, question, answer in position_splits[args.split]
     ]
     server = utf8_server(runner, model, checkpoint, tokenizer) if args.transport == "http" else nullcontext()
@@ -136,6 +139,7 @@ def main():
         "split": args.split,
         "chat_format": args.chat_format,
         "compact_chat": args.compact_chat,
+        "question_first": args.question_first,
         "transport": args.transport,
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,

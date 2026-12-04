@@ -185,6 +185,10 @@ Model všech pět odpovědí začal „Na stole.“, i když poloha chyběla.
 Navazujících 40 kroků při stejném formátu, datech a rychlosti snížilo
 validační ztrátu z 1,824 na 1,225. Přesnost zůstala 1/3 na validaci hrnku
 a 1/2 na parafrázích. Při chybějícím údaji model stále uvedl stůl.
+Varianta `--question-first` umístí popis mezi otázku a odpověď. Po
+40 krocích při rychlosti 0,001 a okně 64 zůstala přesnost oproti vstupnímu
+checkpointu ve stejném formátu 1/3 na validaci hrnku a 1/2 na parafrázích.
+Model i při chybějícím údaji opět uvedl stůl.
 Diagnostika `probe_position_choices.py --cup --compact-chat` s odpovídajícím
 tokenizérem a šířkou 64 dala 1/3 při přímém pořadí odpovědí a 2/3 po odečtení
 skóre otázky bez scény. Korekce vrátila „Nevím“ u chybějícího údaje.

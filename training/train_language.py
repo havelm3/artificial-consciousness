@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--lesson", choices=("kuchyne", "koupelna", "pokoj", "obyvak", "poloha-doma"))
     parser.add_argument("--assistant-only", action="store_true", help="Train only on answer spans for poloha-doma.")
     parser.add_argument("--compact-chat", action="store_true", help="Use compact chat-v2 boundaries for position answers.")
+    parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-bpe", action="store_true", help="Train a 320-token BPE tokenizer from this run's training corpus.")
     parser.add_argument("--position-tokenizer", type=Path, help="Reuse a 320-token position tokenizer artifact.")
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
@@ -53,6 +54,8 @@ def main():
         parser.error("--assistant-only requires --lesson poloha-doma --stage 5")
     if args.compact_chat and not args.assistant_only:
         parser.error("--compact-chat requires --assistant-only")
+    if args.question_first and not args.assistant_only:
+        parser.error("--question-first requires --assistant-only")
     if args.position_phase == "stated" and (not args.assistant_only or args.evaluate or args.random_baseline):
         parser.error("--position-phase stated requires answer-only training.")
     if args.position_phase == "cup" and (args.lesson != "poloha-doma" or args.stage != 5
@@ -96,13 +99,13 @@ def main():
         ) + "\n"
         if args.assistant_only:
             corpus = "".join(
-                position_chat_record(position_prompt(scene, question), answer, args.compact_chat)
+                position_chat_record(position_prompt(scene, question, args.question_first), answer, args.compact_chat)
                 for scene, question, answer in POSITION_CASES[split]
                 if split != "train" or args.position_phase == "all" or answer != "Nevím."
             )
         if args.position_phase == "cup":
             records = [
-                (position_prompt(scene, question), answer)
+                (position_prompt(scene, question, args.question_first), answer)
                 for scene, question, answer in POSITION_CASES[split] if question == CUP_QUESTION
             ]
             if args.assistant_only:
@@ -138,6 +141,7 @@ def main():
             else "evaluate" if args.evaluate else "train")
     manifest = {"stage": args.stage, "lesson": args.lesson, "position_phase": args.position_phase,
                 "compact_chat": args.compact_chat,
+                "question_first": args.question_first,
                 "evaluation_split": evaluation_split,
                 "mode": mode, "command": command, "sha256": {
         "trainer": digest(trainer), "model": digest(model),

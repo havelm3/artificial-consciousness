@@ -65,7 +65,9 @@ POSITION_CASES = {
 }
 
 
-def position_prompt(scene, question):
+def position_prompt(scene, question, question_first=False):
+    if question_first:
+        return f"{question} {scene}"
     return f"{scene} {question}"
 
 
