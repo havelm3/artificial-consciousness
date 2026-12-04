@@ -1849,6 +1849,45 @@ Referencí pro další výuku zůstává `b68721762c7144d3941ffffc48069386`.
 Při dalším rozšiřování přidám situace, které rozlišují současnou
 a poslední známou polohu. Test se nepoužil.
 
+### 4. prosince 2026 Současná a poslední známá poloha
+
+Zkoušel jsem, zda Amy rozliší doložený přesun od případu, kdy
+víme jen, kde byl předmět naposledy. Přidal jsem 12 původních
+tréninkových scén, šest pro každou situaci. Čtyři nové příklady
+s hrnkem a ručníkem jsou pouze ve validaci. V JSONL oba splity
+označuje dovednost `track_location_over_time`. Audit 16 nových
+scén nenašel chyby, varování ani překryv. Tréninkové tvary jsou
+z dosavadního slovníku. Sada má 595 tréninkových a 63 validačních scén.
+
+Lokální výběr `mixed-time-1929` přidal všech 12 nových scén
+k předchozím 293. Oba CUDA běhy vycházejí z checkpointu
+`b68721762c7144d3941ffffc48069386`. Použily 900 kroků, okno 128,
+dávku 2 a seed 23.
+
+Verze dat je 17455922556943641779. Výchozí ztráta byla 0,386
+a skóre 93/128 na známé lekci, 2/3 na oddělené validaci hrnku
+a 31/63 v celé validaci. Pomalejší běh
+`759d3d95e7d54f2ea15c0d46815a0546` při rychlosti 0,00009 měl
+ztrátu 0,357 a skóre 95/128, 2/3 a 31/63. Rychlejší běh
+`53ce494a22c34f3ea896104cc81d94b6` při rychlosti 0,00018 měl
+ztrátu 0,392, takže jsem checkpoint získal diagnostickým exportem
+po zopakování stejných parametrů. Na původní oddělené validaci
+měl 93/128, 2/3 a 33/63.
+
+Na čtyřech nových scénách měly reference a rychlejší kandidát 2/4.
+Oba správně uvedly současnou polohu, ale neuvedly, že druhou
+polohu známe jen z posledního pozorování. Pomalejší měl 3/4,
+protože poprvé správně řekl „Naposledy byl ve dřezu.“
+
+Pro další výuku volím
+`snapshots/transformer/mixed-time-1929/export-0.00018/language.ctm`.
+Na původních 59 scénách zlepšil skóre z 29 na 31. Přidal po
+jedné správné odpovědi o hrnku, kapesníku, kartáčku a kostce,
+ztratil po jedné o kelímku a ručníku. Pomalejší checkpoint
+ponechávám jako srovnání pro poslední známou polohu. Další výběr
+má zvýšit počet takových příkladů a procvičit kelímek a ručník.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

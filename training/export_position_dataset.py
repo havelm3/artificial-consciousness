@@ -7,7 +7,7 @@ from pathlib import Path
 from czech_words import word_forms
 from home_position import (
     CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
-    POSITION_BATHROOM_TRAIN_RANGE, POSITION_INFERENCE_TRAIN_RANGE, position_prompt,
+    POSITION_BATHROOM_TRAIN_RANGE, POSITION_INFERENCE_TRAIN_RANGE, POSITION_TIME_RANGES, position_prompt,
 )
 
 
@@ -51,6 +51,8 @@ def export():
                 skills.append("infer_cup_location")
             if split == "train" and index in POSITION_BATHROOM_TRAIN_RANGE:
                 skills.append("bathroom_towel")
+            if index in POSITION_TIME_RANGES.get(split, ()):
+                skills.append("track_location_over_time")
             if difficulty == "multi-object":
                 skills.append("track_multiple_objects")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
