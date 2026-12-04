@@ -2435,6 +2435,39 @@ Výchozí checkpoint ponechávám. Dál rozšířím domácí
 prostředí o odkládání předmětů v předsíni a ponechám
 obě sady časových otázek v měření. Test se nepoužil.
 
+### 4. prosince 2026 Odkládání předmětů v předsíni
+
+Přidal jsem osm původních tréninkových scén a čtyři
+samostatné validační. Předměty jsou klíče, čepice,
+brýle a ručník, který propojuje předsíň s koupelnou.
+Kontrola dvanácti scén a audit proti 837 starším
+záznamům nenašly chyby, varování ani přesné překryvy.
+Všechny slovní tvary jsou známé. Sada má 715
+tréninkových a 99 validačních scén.
+
+Lokální výběr `mixed-entryway-2059` přidal osm scén
+k 395. CUDA běh `8cbced1b95c04506994a295f7a142921` navázal
+na `03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+verzi dat 17969035239706147759, 400 kroků, okno 128,
+dávku 2, rychlost 0,000015 a seed 23. Validační ztráta
+na 95 scénách trenéru klesla z 0,170305 na 0,165495.
+Čtyři nové scény byly mimo hodnocení trenéru.
+
+Reference dosáhla 54/99 a kandidát 55/99. Oba zvládli
+1/4 nových scén z předsíně, v obou případech čepici
+na věšáku. U nových klíčů, brýlí a ručníku se oběma
+opakovala stejná chyba. Kandidát získal po jedné
+odpovědi u přesunů mezi místnostmi (2/4 → 3/4)
+a u chronologických dvojic (2/4 → 3/4), jednu ztratil
+u starších scén hrnku (6/12 → 5/12). Starší ručník
+zůstal na 7/12, kostka na 2/7 a otázky na jiný čas
+na 2/4. Oddělená lekce hrnku zůstala na 2/3.
+Na známých scénách měl kandidát 111/152.
+
+Výchozí checkpoint ponechávám. Přidám kratší situace
+s klíči a brýlemi, u nichž se poloha ptaného předmětu
+liší od polohy dalšího předmětu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
