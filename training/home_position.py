@@ -936,6 +936,12 @@ POSITION_CASES = {
         ("Hrnek jsem přinesla z předsíně a dala do dřezu. Na komodě jsem nechala brýle.", "Kde je hrnek?", "Ve dřezu."),
         ("Kostka leží na lavici. Pod stolem je papír a miska stojí na stole.", "Kde je kostka?", "Na lavici."),
         ("Kostku jsem sundala z lavice a dala pod stůl. Čepici jsem nechala na lavici.", "Kde je kostka?", "Pod stolem."),
+        ("Hrnek jsem položila na lavici a misku dala do dřezu.", "Kde je hrnek?", "Na lavici."),
+        ("Hrnek jsem dala do dřezu a misku položila na lavici.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ručník jsem nechal na židli a čepici položil na pračku.", "Kde je ručník?", "Na židli."),
+        ("Ručník jsem položil na pračku a čepici nechal na židli.", "Kde je ručník?", "Na pračce."),
+        ("Kostku jsem dala na komodu a klíče položila na lavici.", "Kde je kostka?", "Na komodě."),
+        ("Kostku jsem položila na lavici a klíče dala na komodu.", "Kde je kostka?", "Na lavici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1101,6 +1107,10 @@ POSITION_CASES = {
         ("Kartáček stojí na židli v kelímku. Ručník jsem pověsila tam, kde u umyvadla visí žínka.", "Kde je ručník?", "U umyvadla."),
         ("Hrnek je v předsíni na lavici, kam jsem ho položila. Misku jsem dala do dřezu.", "Kde je hrnek?", "Na lavici."),
         ("Misku jsem nechal na lavici. Hrnek je na stole vedle talíře, který jsem přinesl z kuchyně.", "Kde je hrnek?", "Na stole."),
+        ("Talíř jsem odnesl na stůl a hrnek nechal na lavici.", "Kde je hrnek?", "Na lavici."),
+        ("Talíř jsem nechal na lavici a hrnek odnesl na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Ručník jsem našla na židli a žínku na pračce.", "Kde je ručník?", "Na židli."),
+        ("Ručník jsem našla na pračce a žínku na židli.", "Kde je ručník?", "Na pračce."),
     ],
     "test": [
         # The first six cases form the original progression gate.

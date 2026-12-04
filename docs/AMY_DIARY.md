@@ -3290,6 +3290,37 @@ Výchozí checkpoint ponechávám. Příště zařadím
 dvojice se stejnou otázkou a dvěma opačnými
 přiřazeními poloh v popisu. Test se nepoužil.
 
+### Dvojice s prohozenými polohami předmětů
+
+Přidal jsem šest tréninkových a čtyři validační scény.
+V každé dvojici zůstává stejná otázka a mění se přiřazení
+dvou poloh k předmětům. Podobnost uvnitř dvojice je záměrná.
+Audit proti 1077 starším záznamům nenašel chyby, varování
+ani přesné překryvy. Sada má 885 tréninkových a 167
+validačních scén.
+
+CUDA běh `d4ca4d3f9df6475ea70d7457b629a849` použil
+celý výběr `mixed-location-pairs-2305` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+parametry s předchozím během byly 450 kroků, okno 128,
+dávka 2, rychlost 0,000008, seed 23 a 78 oken z 95
+scén. Verze dat byla 10933880210586021938. Ztráta
+klesla z 0,440076 na 0,312507.
+
+Reference dosáhla 82/167, kandidát 79/167. V nových
+dvojicích měli oba 1/4 a stejné první odpovědi.
+U hrnku v obou případech zvolili stůl. U ručníku
+na židli uvedli pračku, u ručníku na pračce umyvadlo.
+Ani jeden nevyřešil obě poloviny jedné dvojice.
+Miska a kelímek stouply z 2/12 na 3/12 a zásuvka z
+1/4 na 2/4. Krabice zůstala na 7/16, židle na 1/8
+a časové scény na 4/8. Oddělená lekce hrnku měla 2/3,
+známé scény stouply ze 120/160 na 121/160.
+
+Výchozí checkpoint ponechávám. Příště zařadím i
+dvojice se stejnou vazbou, ale jiným pořadím vět,
+a změřím správnost celé dvojice. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
