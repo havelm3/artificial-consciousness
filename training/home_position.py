@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 391),
+    "train": range(223, 403),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -408,6 +408,18 @@ POSITION_CASES = {
         ("Po sprše jsem dala ručník k umyvadlu. Brýle jsem nechala v pouzdře.", "Kde je ručník?", "U umyvadla."),
         ("Brýle jsou na komodě. Hrnek jsem položila na stůl vedle talíře.", "Kde je hrnek?", "Na stole."),
         ("Ručník jsem vzala z pračky. Hrnek je pořád ve dřezu vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kostka byla na stole vedle hrnku. Spadla pod stůl a hrnek zůstal nahoře.", "Kde je kostka?", "Pod stolem."),
+        ("Pod stolem jsou boty. Kostku jsem našla pod židlí vedle stolu.", "Kde je kostka?", "Pod židlí."),
+        ("Kostku jsem vzala zpod židle. Pak mi z ruky spadla pod stůl.", "Kde je kostka?", "Pod stolem."),
+        ("Misku jsem dala na židli. Kostku jsem nechala pod ní.", "Kde je kostka?", "Pod židlí."),
+        ("Pouzdro jsem položila na stůl a dala do něj brýle. Klíče jsem odložila na komodu.", "Kde jsou brýle?", "V pouzdře."),
+        ("Brýle byly na komodě. Schovala jsem je do pouzdra, než jsem šla do kuchyně.", "Kde jsou brýle?", "V pouzdře."),
+        ("Prázdné pouzdro jsem dala do pokoje. Brýle jsem nechala vedle lampy na komodě.", "Kde jsou brýle?", "Na komodě."),
+        ("Brýle jsou na komodě. V koupelně jsem pověsila ručník vedle umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Ručník jsem přenesla od umyvadla na pračku. Hrnek jsem odložila na stůl.", "Kde je ručník?", "Na pračce."),
+        ("Kelímek stojí u umyvadla. Ručník jsem pověsila tam, kde je kelímek.", "Kde je ručník?", "U umyvadla."),
+        ("Hrnek jsem přinesla z pokoje a dala ho do dřezu. Miska zůstala na stole.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kostka je pod stolem. Hrnek jsem postavila na stůl vedle talíře.", "Kde je hrnek?", "Na stole."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

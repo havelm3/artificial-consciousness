@@ -1246,6 +1246,44 @@ zatím na oddělené validaci nezvládl. Další příklady mají rozlišovat
 tyto polohy od polohy dalších předmětů ve stejné scéně. Test
 se nepoužil.
 
+### 4. prosince 2026 Odlišné polohy dvou předmětů ve scéně
+
+Zkoušel jsem, zda Amy určí polohu předmětu z otázky, když vedle
+popisu jeho polohy dostane také polohu jiné věci. Přidal jsem
+12 původních scén, čtyři s kostkou, tři s brýlemi, tři s ručníkem
+a dvě s hrnkem. Audit nenašel chyby, varování ani překryv.
+Všechny tvary jsou z dosavadního slovníku. Sada má 403 tréninkových scén.
+
+Lokální výběr `mixed-spatial-1809` přidal všech 12 nových scén
+k předchozím 104. Obsahuje 38 scén s hrnkem, 34 s ručníkem,
+27 s brýlemi a 17 s kostkou. Oba CUDA běhy vycházejí z ověřeného
+checkpointu `mixed-case-cube-1804/export-0.00019/language.ctm`.
+Použily 640 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 1907890776187819376. V tomto okně byla výchozí
+validační ztráta 0,493. Při rychlosti 0,00006 stoupla na 0,518
+v běhu `bc3c8c61a1e3463c9343c74e2bc715f7` a při rychlosti
+0,00012 na 0,536 v běhu `58aa8f0afc5d47629dfbd03d4534dc83`.
+Trenér kandidáty při prvním pokusu neuložil. Stejné nastavení
+tréninku jsem zopakoval s vyhodnocením na tréninkovém textu
+pouze kvůli exportu. Přesné odpovědi porovnávám na původní
+oddělené validaci.
+
+Výchozí checkpoint měl 71/104 na známých scénách s hrnkem,
+2/3 na oddělené validaci lekce a 15/34 v široké validaci.
+Export s rychlostí 0,00006 měl 70/104, 2/3 a 14/34. Export
+s rychlostí 0,00012 měl 70/104, 1/3 a 14/34.
+V široké validaci měly oba ručník 6/12 a brýle 1/3. Pomalejší
+měl hrnek 6/12 a kostku 1/7, rychlejší hrnek 5/12 a kostku 2/7.
+Oba poprvé uvedly kostku „Pod stolem“ na oddělené scéně,
+zároveň ztratily jednu nebo dvě dříve správné odpovědi o kostce.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-case-cube-1804/export-0.00019/language.ctm`.
+Další příklady mají připomenout kostku na stole vedle přesunů
+pod nábytek a rozšířit sadu běžných situací s pouzdrem. Test
+se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
