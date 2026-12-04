@@ -2750,6 +2750,49 @@ přenesl jen omezeně. Příště rozšířím rozmanitost
 tréninkových situací s krabicí a zachovám širší
 výběr starších příkladů. Test se nepoužil.
 
+### 4. prosince 2026 Přesun krabice s předmětem
+
+Přidal jsem osm původních scén s kostkou, klíči,
+brýlemi a ručníkem. Některé sledují předmět při
+přesunu celé krabice, jiné při vyjmutí nebo přesunu
+další věci. Všechny slovní tvary jsou známé. Kontrola
+osmi scén a audit proti 927 starším záznamům nenašly
+chyby, varování ani přesné překryvy. Tréninková sada
+má 777 scén. Validace zůstala na 123 scénách.
+
+Lokální výběr `mixed-box-variety-2144` obsahoval 463
+scén. K širšímu výběru 449 přidal šest scén z
+předchozího pokusu a osm nových. Běh
+`2f3bc27725b5468bb646bcb6717b4ef4` vycházel z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+CUDA, verzi dat 14736827306314748692, 750 kroků, okno 128,
+dávku 2, rychlost 0,00006 a seed 23. Validační ztráta
+na 95 scénách trenéru byla 0,170305 před tréninkem
+a 0,049966 po něm.
+
+Širší validace stoupla z 64/123 na 68/123. Ve skupině
+s krabicí stouplo skóre ze 3/12 na 5/12, zásluhou
+scén s polohou vedle krabice nebo po vyjmutí.
+Oba modely měly 0/24 na známých a 0/6 na oddělených
+otázkách s cílem „V krabici.“ Předchozí užší pokus
+zvládl přesný tvar ve známých scénách, širší směs
+tento výsledek nezopakovala. Ve starší části klesl
+hrnek ze 6/12 na 5/12, ručník zůstal na 7/12 a
+kostka na 2/7. Časové scény klesly z 5/8 na 4/8,
+předsíň z 1/4 na 0/4. Chronologické dvojice stouply
+ze 2/4 na 4/4 a přesuny mezi místnostmi z 2/4 na 3/4.
+Oddělená lekce hrnku měla 2/3, kandidát měl 118/158
+na známých scénách, z toho 102/138 na nejstarší části
+oproti výchozím 101/138.
+
+Pro další výuku vybírám
+`snapshots/transformer/2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`
+podle přenosu do širší validace. Regrese u hrnku,
+předsíně a časových scén zůstávají součástí ověření.
+Příště rozšířím popisy přenosu obsahu při pohybu
+nádoby a budu zvlášť měřit přesnou odpověď o vnitřku.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

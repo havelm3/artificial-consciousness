@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 769),
+    "train": range(223, 777),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -41,7 +41,7 @@ POSITION_SHARED_LOCATION_RANGES = {
     "validation": range(103, 111),
 }
 POSITION_CONTAINER_RANGES = {
-    "train": range(743, 769),
+    "train": range(743, 777),
     "validation": range(111, 123),
 }
 
@@ -822,6 +822,14 @@ POSITION_CASES = {
         ("Na pračce je krabice. Ručník leží v krabici a žínka visí u umyvadla.", "Kde je ručník?", "V krabici."),
         ("Z krabice jsem vyndal kostku. Teď leží pod stolem vedle papíru.", "Kde je kostka?", "Pod stolem."),
         ("Klíče jsem vzal z krabice a odložil na komodu. V krabici zůstal papír.", "Kde jsou klíče?", "Na komodě."),
+        ("V pokoji jsem našla kostku pod židlí a schovala ji do krabice. Krabici jsem pak odnesla na komodu.", "Kde je kostka?", "V krabici."),
+        ("Klíče jsem dal do krabice vedle dveří. Máma krabici přenesla do pokoje a klíče v ní nechala.", "Kde jsou klíče?", "V krabici."),
+        ("Brýle byly v krabici na komodě. Krabici jsem položila na lavici a brýle jsem v ní nechala.", "Kde jsou brýle?", "V krabici."),
+        ("Ručník jsem po sprše složila do krabice. Táta pak dal krabici z pračky na lavici.", "Kde je ručník?", "V krabici."),
+        ("V krabici byla kostka vedle papíru. Papír jsem vzala a krabici jsem nechala pod stolem.", "Kde je kostka?", "V krabici."),
+        ("Brýle byly uvnitř krabice, ale táta je položil vedle čepice na lavici a krabici nechal na komodě.", "Kde jsou brýle?", "Na lavici."),
+        ("Po sprše jsem vzal ručník z krabice. Pověsil jsem ho k umyvadlu a krabici dal na pračku.", "Kde je ručník?", "U umyvadla."),
+        ("Klíče byly v krabici, kterou jsem položil na komodu. Pak jsem je z krabice vzal a nechal v zámku.", "Kde jsou klíče?", "V zámku."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
