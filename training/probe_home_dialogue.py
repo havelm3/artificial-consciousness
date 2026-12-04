@@ -13,6 +13,8 @@ import urllib.request
 from contextlib import contextmanager, nullcontext
 from uuid import uuid4
 
+from czech_words import word_forms
+
 from home_position import (
     CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
     position_chat_prompt, position_prompt,
@@ -183,11 +185,22 @@ def main():
         print(f"Position test gate passed: {passed} ({gate_matches}/{len(gate_rows)})")
     if args.suite == "position":
         by_answer = {}
+        train_forms = set().union(*(word_forms(" ".join(case)) for case in POSITION_CASES["train"]))
+        by_prompt_vocabulary = {
+            "all_forms_in_training": {"correct": 0, "total": 0},
+            "has_forms_outside_training": {"correct": 0, "total": 0},
+        }
         for row in rows:
             counts = by_answer.setdefault(row["target"], {"correct": 0, "total": 0})
             counts["total"] += 1
             counts["correct"] += row["target_present"]
+            row["prompt_forms_outside_training"] = sorted(word_forms(row["prompt"]) - train_forms)
+            row["target_forms_outside_training"] = sorted(word_forms(row["target"]) - train_forms)
+            key = "has_forms_outside_training" if row["prompt_forms_outside_training"] else "all_forms_in_training"
+            by_prompt_vocabulary[key]["total"] += 1
+            by_prompt_vocabulary[key]["correct"] += row["target_present"]
         report["by_expected_answer"] = by_answer
+        report["by_prompt_vocabulary"] = by_prompt_vocabulary
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     metric = "Exact first answer" if args.suite == "position" else "Expected phrase present"

@@ -371,6 +371,14 @@ odpověď „Nevím“. Na celé validaci získal 7/25 oproti referenčním 6/25
 Dál ponechávám referenční checkpoint. Novou testovou šestici jsem
 ponechal pro pozdější ověření vybrané varianty.
 
+Rozdělil jsem validační výsledky podle toho, zda se všechny slovní
+tvary vstupu vyskytují v tréninkovém splitu. Na pěti scénách se známými
+tvary měl referenční model 1/5 a kandidát trénovaný na více předmětech
+2/5. Na dvaceti scénách s tvary mimo trénink měly oba modely 5/20.
+Ověřil jsem tak, že chyby přetrvávají i mezi scénami se známými tvary.
+Při dalším rozšiřování vytvořím oddělené situace ze stávající slovní
+zásoby, aby šlo tento druh přenosu měřit na větší sadě.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

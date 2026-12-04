@@ -53,6 +53,10 @@ V této etapě se nové tréninkové scény skládají ze slovních tvarů, kter
 už jsou v tréninkovém splitu Amy. Před přidáním scén porovnej jejich
 tvary se sadou před úpravou. Pozorování a děj se mohou měnit při
 zachování slovní zásoby. Pro srovnání běhů použij stejný tokenizer.
+Sonda polohy ukládá `by_prompt_vocabulary` se skóre podle přítomnosti
+tvarů mimo tréninkovou sadu. U každé scény uvede tyto tvary zvlášť pro
+vstup a očekávanou odpověď. Srovnávací slovník vychází z celého
+tréninkového splitu domény.
 
 ## Hugging Face
 
