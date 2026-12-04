@@ -774,6 +774,28 @@ Test se nepoužil. Referenční checkpoint ponechávám. Další pokus má
 při okně 80 cíleně upřednostnit tréninkové scény se známou polohou
 a současně ponechat příklady „Nevím“ pro kontrolu regrese.
 
+### 4. prosince 2026 Více příkladů se známou polohou v dávkách
+
+Zkoušel jsem, zda vyšší podíl scén se známou polohou omezí odpověď
+„Nevím“ tam, kde je poloha řečená. Audit tří nových scén nenašel
+chyby, varování ani překryv. Lekce má 61 scén a 104 slovních tvarů,
+nově „ale“ a „byla“, oba už v širších datech. Celý tréninkový split
+má 296 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+d006603587464aadbac7434e1bc3c00e. Manifest uvádí 10 kroků, okno 80,
+dávku 2, rychlost 0,0001 a seed 23. Verze dat je 11297070364461993230.
+Lokální JSONL výběr `starter-known-priority-1632` použil všech
+42 příkladů se známou polohou a každý druhý z 19 příkladů „Nevím“
+v pořadí zdrojových scén, počínaje prvním. Validační výběr byl celý.
+
+Na známých scénách zůstalo 17/61 a na validaci lekce 1/3. V širší
+validaci skóre stouplo z 6/34 na 7/34, všech sedm správných odpovědí
+bylo „Nevím“. Validační ztráta klesla z 2,580 na 2,520. Test se
+nepoužil. Referenční checkpoint ponechávám. Další pokus má zkusit
+opakovaný trénink na malé vyvážené skupině známých scén a ověřit,
+zda se Amy vůbec dokáže naučit generovat obě konkrétní odpovědi.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
