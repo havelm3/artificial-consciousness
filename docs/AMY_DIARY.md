@@ -1355,6 +1355,42 @@ Referencí pro další výuku zůstává
 Další výběr má zvýšit podíl nových příkladů s klíči na lavici nebo
 v zámku a dál zahrnovat starší témata. Test se nepoužil.
 
+### 4. prosince 2026 Klíče na lavici a v zámku
+
+Zkoušel jsem, zda Amy rozliší lavici od zámku, když už někdy
+odpovídá správně na otázku o klíčích na stole. Přidal jsem 12
+původních scén. Osm se ptá na klíče, čtyři vracejí hrnek, ručník,
+brýle a kostku do společných situací. Audit nenašel chyby, varování
+ani překryv. Všechny slovní tvary jsou z dosavadního slovníku.
+Sada má 439 tréninkových a 39 validačních scén.
+
+Lokální výběr `mixed-keys-1824` zachoval 144 scén z předchozího
+výběru a přidal všech 12 nových. Obsahuje 42 scén s hrnkem,
+38 s ručníkem, 33 s brýlemi, 23 s kostkou a 20 s klíči.
+Oba CUDA běhy vycházejí z checkpointu
+`mixed-case-cube-1804/export-0.00019/language.ctm`. Použily
+720 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 8535961880643467878. Výchozí ztráta byla 0,673
+a skóre 75/108 na známých scénách, 2/3 na oddělené validaci hrnku
+a 16/39 v širší validaci. Běh `d61c067d8f5d43129a6612aba246993d`
+při rychlosti 0,00012 měl ztrátu 0,491 a skóre 72/108, 2/3
+a 17/39. Běh `bf36c31893c144e0a1272c0c1e9b5663` při rychlosti
+0,00019 měl ztrátu 0,464 a skóre 70/108, 1/3 a 15/39.
+
+V širší validaci měl pomalejší hrnek 5/12, ručník 7/12, kostku 2/7,
+brýle 1/3 a klíče 2/5. Rychlejší měl 3/12, 7/12, 2/7, 1/3 a 2/5.
+Reference měla 6/12, 6/12, 2/7, 1/3 a 1/5. Oba kandidáti určili
+klíče na lavici v obou případech a kostku pod stolem v jednom.
+U klíčů ztratili správnou odpověď „Na stole“ a zatím nedali
+správnou odpověď „V zámku“.
+
+Pro další výuku volím `d61c067d8f5d43129a6612aba246993d`.
+Rozšířil odpovědi o lavici a polohu kostky pod stolem, udržel
+2/3 v oddělené lekci hrnku a měl v širší validaci o jednu správnou
+odpověď více. Další příklady vrátí do směsi klíče na stole i v zámku.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
