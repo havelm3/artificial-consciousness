@@ -2930,6 +2930,35 @@ hrnku zůstala na 2/3, kandidát měl 118/160 na
 známých scénách. Výchozí checkpoint ponechávám.
 Test se nepoužil.
 
+### Dva předměty v jedné nádobě
+
+Přidal jsem tři tréninkové a dva oddělené validační
+popisy, každý se dvěma otázkami. Jeden předmět zůstává
+uvnitř a druhý se přesune. Audit deseti záznamů proti
+967 starším nenašel chyby, varování ani přesné překryvy.
+Sada má 807 tréninkových a 135 validačních záznamů.
+
+Výběr `mixed-container-two-objects` přidal šest
+záznamů k 132 z předchozího výběru. CUDA běh
+`8f824e5c10b044b3b71ac33baaf16f28` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Použil
+verzi dat 7846955059813864022, 450 kroků, okno 128,
+dávku 2, rychlost 0,00002, seed 23 a 78 validačních
+oken. Ztráta klesla z 0,440076 na 0,439590.
+
+Na oddělených scénách měla reference 71/135 a kandidát
+64/135. V nové skupině měli oba 1/4, správně našli
+vyjmutou kostku na stole. Ani jeden nezvládl celou
+dvojici. Původní skupina s miskou a kelímkem zůstala
+na 0/4, krabice klesla ze 7/16 na 6/16 a časové
+scény ze 4/8 na 3/8. Oddělená lekce hrnku zůstala
+na 2/3, na známých scénách měl kandidát 119/160
+oproti výchozím 118/158 před rozšířením skupiny.
+
+Výchozí checkpoint ponechávám. Příští výběr má
+procvičit kratší příklady se dvěma předměty a zahrnout
+větší část starších témat. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
