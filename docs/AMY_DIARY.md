@@ -2708,6 +2708,48 @@ jak stávající tokenizer dělí tvar „krabici“ a zda
 se chyba opakuje i při přímém uvedení celé polohy
 v popisu. Test se nepoužil.
 
+### 4. prosince 2026 Tvar „krabici“ a přenos do nových scén
+
+Přidal jsem šest původních tréninkových a čtyři
+validační scény. U části je poloha řečena přímo
+slovy „v krabici“, zbytek popisuje vyjmutí. Kontrola
+deseti scén a audit proti 917 starším záznamům
+nenašly chyby, varování ani přesné překryvy. Všechny
+slovní tvary jsou známé. Sada má 769 tréninkových
+a 123 validačních scén.
+
+V použitém artefaktu BPE má „V krabici.“ osm tokenů.
+Samotné „krabici“ se dělí na `k`, `ra`, `bi`, `c`
+a `i`. Zřetězení tokenů vrací původní slovo.
+„Na stole.“ má pět tokenů a „Ve dřezu.“ osm.
+
+Lokální výběr `mixed-box-direct-2139` přidal šest
+scén k 134 z předchozího cíleného výběru. Běh
+`f9abc037d77a41f6ae22bf390c35d0fe` vycházel z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+CUDA, verzi dat 11655749149590053709, 750 kroků,
+okno 128, dávku 2, rychlost 0,00006 a seed 23.
+Validační ztráta na 95 scénách trenéru klesla
+z 0,170305 na 0,117383. Oproti minulému pokusu se
+změnil výběr dat, počet kroků i rychlost učení.
+
+Na všech 19 tréninkových otázkách s cílem „V krabici.“
+byla reference na 0/19 a kandidát na 19/19. V šesti
+oddělených otázkách se stejnou očekávanou odpovědí
+stoupl výsledek z 0/6 na 1/6. Celá skupina s krabicí
+stoupla z 3/12 na 5/12 a širší validace klesla
+z 64/123 na 62/123. Hrnek ve starší části klesl
+ze 6/12 na 5/12, ručník zůstal na 7/12, kostka
+stoupla ze 2/7 na 3/7 a časové scény klesly z 5/8
+na 3/8. Oddělená lekce hrnku měla 2/3, kandidát
+měl 114/158 na známých scénách.
+
+Výchozí checkpoint ponechávám. Cílený běh naučil
+přesný tvar ve známých scénách, do oddělených se
+přenesl jen omezeně. Příště rozšířím rozmanitost
+tréninkových situací s krabicí a zachovám širší
+výběr starších příkladů. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

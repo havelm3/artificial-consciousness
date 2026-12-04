@@ -65,7 +65,7 @@ lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
 
 V prvním měření měla lekce `poloha-doma` 41 tréninkových, 7 validačních
-a 6 testovacích scén. Aktuální sada má 763 tréninkových, 119 validačních
+a 6 testovacích scén. Aktuální sada má 769 tréninkových, 123 validačních
 a 33 testovacích scén. Sonda při testu uvádí skóre celé sady a zvlášť
 vyhodnocuje bránu na původních šesti scénách.
 Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
