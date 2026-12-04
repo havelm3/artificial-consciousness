@@ -2056,6 +2056,41 @@ se zlepšení na známých scénách nepřeneslo do širší validace.
 Další běh má změnit výběr starších příkladů a porovnat
 vyvážené zastoupení předmětů a poloh se stávajícím výběrem.
 
+### 4. prosince 2026 Zastoupení předmětů a poloh
+
+Přidal jsem šest původních scén s kelímkem, žínkou a klíči.
+Každý předmět se objeví ve dvou odlišných polohách.
+Nové scény používají známé slovní tvary. Audit všech šesti
+proti 741 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Tréninková sada má 645 scén.
+
+Oba výběry `mixed-balance-2004` mají 341 scén včetně
+šesti nových. Vyvážená varianta vyměnila pět starších scén
+s hrnkem za tři s brýlemi a dvě s ručníkem podle četnosti
+konkrétní dvojice otázky a odpovědi. Oba běhy z
+`mixed-time-1929/export-0.00018/language.ctm` použily CUDA,
+750 kroků, okno 128, dávku 2, rychlost 0,0001 a seed 23.
+Kontrola `97e493b09455453d941bbebb99e22c05` měla verzi dat
+5137313760887009060 a validační ztrátu 0,884. Vyvážený běh
+`040c515db72142af996117ec783272f9` měl verzi
+12712805000626783170 a ztrátu 0,852. Výchozí ztráta byla 0,948.
+
+Na širší validaci byly výsledky reference, kontroly a vyvážené
+varianty 35/67, 25/67 a 28/67. Oddělená lekce o hrnku měla
+2/3, 1/3 a 1/3. Na původních 133 známých scénách hrnku
+bylo 95, 100 a 95 správných odpovědí. Oba kandidáti měli
+další dvě správné na pěti později přidaných scénách hrnku.
+Ve starší širší validaci měl hrnek 5/12, 3/12 a 4/12,
+ručník 6/12, 7/12 a 6/12 a kostka 4/7, 2/7 a 2/7.
+Kelímek měl 1/4, 0/4 a 1/4, žínka u všech 0/4.
+Časové scény měly 4/8, 3/8 a 4/8 bez správné poslední
+známé polohy. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Pět výměn zlepšilo širší
+validaci vůči kontrole, ale výkon zůstal pod referencí.
+Další pokus má zkusit menší aktualizaci vah při stejném
+počtu kroků a ověřit, zda zachová dřívější schopnosti.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
