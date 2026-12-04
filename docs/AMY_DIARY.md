@@ -2163,6 +2163,41 @@ starších scén s více různými popisy a přesuny žínky.
 Nové čtyři validační scény zůstanou oddělené. Test
 se nepoužil.
 
+### 4. prosince 2026 Výběr rozmanitějších scén se žínkou
+
+Přidal jsem šest původních scén. Čtyři spojují žínku
+s ručníkem, kelímkem a kartáčkem, dvě procvičují polohu
+kostky po přesunu jiného předmětu. Obsahová kontrola
+a audit proti 761 starším scénám nenašly chyby, varování
+ani přesné překryvy. Všechny slovní tvary jsou známé.
+Sada má 661 tréninkových scén.
+
+Lokální výběr `mixed-washcloth-2019` přidal šest scén
+a z předchozího výběru odebral osm nejkratších popisů
+se žínkou, čtyři pro každou polohu. Celkem použil 349 scén.
+Oba CUDA běhy vycházely z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Shodné
+byly verze dat 2485714564605850814, okno 128, dávka 2,
+seed 23 a 67 původních validačních scén trenéru.
+Běh `6b3c5ec065ef4cba906758f9eee33ac6` po 750 krocích
+při rychlosti 0,0001 zvýšil validační ztrátu z 0,853
+na 0,944 a Cognia kandidáta neuložila. Běh
+`a44eca65cb85430eb94399229a75b8cb` po 100 krocích při
+rychlosti 0,000015 dosáhl ztráty 0,849 a uložil checkpoint.
+Současně se změnil počet kroků i rychlost učení.
+
+Krátký běh zůstal na 101/138 známých a 2/3 oddělených
+scénách hrnku. Širší validace klesla ze 40/71 na 39/71.
+U žínky zůstal výsledek 0/4 ve starších a 2/2 v nových
+scénách. U kostky zůstalo 2/7 a 1/2, u ručníku 7/12,
+u hrnku 6/12 a u kelímku výsledek klesl ze 3/4 na 2/4.
+Časové scény zůstaly na 5/8 včetně jedné poslední
+známé polohy. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Další pokus má zkoušet
+přesuny mezi místnostmi se známými předměty, při nichž
+je potřeba sledovat, koho se týká každý krok.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
