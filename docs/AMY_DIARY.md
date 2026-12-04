@@ -262,6 +262,20 @@ u parafrází. Validace klesla z 3/7 na 2/7. Žádná ze čtyř původních
 validačních chyb se neopravila a přibyla chyba na scéně bez údaje,
 kde Amy řekla „Na stole“ místo „Nevím“. Výchozí checkpoint ponechávám.
 
+Přidal jsem 18 původních scén podle chyb v oddělené validaci. Procvičují
+polohu u umyvadla, na pračce, pod stolem a ve dřezu i chybějící údaj.
+Trénink má 174 scén. Kontrola příkladů nenašla chyby ani překryv se
+stávajícími sadami. Cílem bylo ověřit, zda nové situace pomohou přenosu
+lépe než častější opakování známých příkladů.
+
+Z ověřeného checkpointu e2ae791647024a1598ce77da5fc967cc jsem spustil
+96 kroků se stejnými parametry jako v původním běhu na 156 scénách.
+Kandidát bb2c928d2523462585ad19fcb8a8dbb0 zvládl 5/18 přidaných scén
+oproti 4/18 u výchozího modelu. Na celé tréninkové sadě klesl z 62/174
+na 60/174, ve validaci z 3/7 na 2/7 a u parafrází z 2/2 na 1/2.
+Na validaci zůstaly všechny čtyři původní chyby a přibyla chyba
+při chybějícím údaji. Nová data ponechávám, stejně jako výchozí checkpoint.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
