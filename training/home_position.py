@@ -930,6 +930,12 @@ POSITION_CASES = {
         ("Hrnek jsem vzala z lavice a dala ho do dřezu. Čepice zůstala na lavici.", "Kde je hrnek?", "Ve dřezu."),
         ("Na stole jsou pastelky, ale kostku jsem položila na komodu vedle brýlí.", "Kde je kostka?", "Na komodě."),
         ("Brýle jsem nechal na komodě. Kostku jsem odnesl na stůl vedle papíru.", "Kde je kostka?", "Na stole."),
+        ("Ručník jsem položila na lavici v předsíni. Žínka leží na pračce a kelímek stojí u umyvadla.", "Kde je ručník?", "Na lavici."),
+        ("Na lavici leží čepice a na pračce žínka. Ručník jsem pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Talíř je ve dřezu. Hrnek jsem postavila na komodu vedle brýlí, miska zůstala na stole.", "Kde je hrnek?", "Na komodě."),
+        ("Hrnek jsem přinesla z předsíně a dala do dřezu. Na komodě jsem nechala brýle.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kostka leží na lavici. Pod stolem je papír a miska stojí na stole.", "Kde je kostka?", "Na lavici."),
+        ("Kostku jsem sundala z lavice a dala pod stůl. Čepici jsem nechala na lavici.", "Kde je kostka?", "Pod stolem."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1091,6 +1097,10 @@ POSITION_CASES = {
         ("Na židli je čepice. Ručník po sprše zůstal na pračce vedle kelímku.", "Kde je ručník?", "Na pračce."),
         ("Talíř jsem odnesla do dřezu. Hrnek jsem nechala na lavici v předsíni.", "Kde je hrnek?", "Na lavici."),
         ("Na lavici v předsíni jsem nechal čepici. Hrnek jsem přinesl zpátky do kuchyně a dal do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ručník po sprše leží na židli. Na pračce jsem nechala kartáček.", "Kde je ručník?", "Na židli."),
+        ("Kartáček stojí na židli v kelímku. Ručník jsem pověsila tam, kde u umyvadla visí žínka.", "Kde je ručník?", "U umyvadla."),
+        ("Hrnek je v předsíni na lavici, kam jsem ho položila. Misku jsem dala do dřezu.", "Kde je hrnek?", "Na lavici."),
+        ("Misku jsem nechal na lavici. Hrnek je na stole vedle talíře, který jsem přinesl z kuchyně.", "Kde je hrnek?", "Na stole."),
     ],
     "test": [
         # The first six cases form the original progression gate.

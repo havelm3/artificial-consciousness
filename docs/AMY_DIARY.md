@@ -3258,6 +3258,38 @@ Výchozí checkpoint ponechávám. Další měření má
 rozlišit záměnu polohy jiného předmětu a odpověď
 podle obvyklé polohy. Test se nepoužil.
 
+### Poloha druhého předmětu jako rušivá stopa
+
+Přidal jsem šest tréninkových a čtyři samostatné
+validační scény. Poloha vedlejšího předmětu se může
+shodovat s obvyklým místem ptaného předmětu nebo
+být další možnou odpovědí. Audit proti 1067 záznamům
+nenašel chyby, varování ani přesné překryvy. Sada
+má 879 tréninkových a 163 validačních scén.
+
+CUDA běh `b5b6d338e18442ec8b44e5b19476ac93` použil
+celý výběr `mixed-location-distractor-2300` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+parametry s předchozím během byly 450 kroků, okno 128,
+dávka 2, rychlost 0,000008, seed 23 a 78 oken z 95
+scén. Verze dat byla 5336317184639842090. Ztráta
+klesla z 0,440076 na 0,311375.
+
+Reference dosáhla 81/163, kandidát 79/163. Oba
+měli v nové čtveřici stejné první odpovědi a 2/4.
+U hrnku na lavici uvedli dřez, kde podle popisu
+skončila miska. U ručníku na židli oba napsali
+„V kračce“, což nelze spolehlivě přiřadit žádnému
+místu z popisu. Miska a kelímek stouply z 2/12
+na 3/12 a zásuvka z 1/4 na 2/4. Krabice zůstala
+na 7/16, židle na 1/8 a časové scény na 4/8.
+Oddělená lekce hrnku zůstala na 2/3, známé
+scény stouply ze 120/160 na 121/160.
+
+Výchozí checkpoint ponechávám. Příště zařadím
+dvojice se stejnou otázkou a dvěma opačnými
+přiřazeními poloh v popisu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
