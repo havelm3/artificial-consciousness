@@ -2468,6 +2468,40 @@ Výchozí checkpoint ponechávám. Přidám kratší situace
 s klíči a brýlemi, u nichž se poloha ptaného předmětu
 liší od polohy dalšího předmětu. Test se nepoužil.
 
+### 4. prosince 2026 Klíče a brýle mezi dvěma místy
+
+Přidal jsem šest původních krátkých scén s klíči nebo
+brýlemi. V každé je zmíněn další předmět na jiném místě
+nebo stejném místě spolu s dalším místem v popisu.
+Slovní tvary jsou známé. Kontrola všech šesti scén
+a audit proti 849 starším záznamům nenašly chyby,
+varování ani přesné překryvy. Sada má 721 tréninkových
+a 99 validačních scén.
+
+Lokální výběr `mixed-entry-pairs-2104` přidal šest scén
+k 403. CUDA běh `bb9dd6ba6a5848d2a9e9a017bd326b16`
+navázal na `03a1d78836bb40e78708073718ea52bf/language.ctm`.
+Použil verzi dat 5857210647165189564, 300 kroků,
+okno 128, dávku 2, rychlost 0,00002 a seed 23.
+Validační ztráta na stejných 95 scénách trenéru
+klesla z 0,170305 na 0,153104.
+
+Na širší validaci výsledek klesl z 54/99 na 52/99.
+Na čtveřici z předsíně naopak stoupl z 1/4 na 2/4.
+Kandidát nově našel brýle na lavici a zachoval čepici
+na věšáku. U klíčů a ručníku se chyby nezměnily.
+Na starších scénách zůstaly hrnek na 6/12, ručník
+na 7/12 a kostka na 2/7. Časové scény klesly z 5/8
+na 4/8, obrácené pořadí přesunů z 3/4 na 2/4 a otázky
+na jiný čas z 2/4 na 1/4. Oddělená lekce hrnku
+zůstala na 2/3. Na 138 nejstarších známých scénách
+hrnku měl kandidát 104 správných oproti výchozím
+101 a celkem 114/152 na známých scénách.
+
+Výchozí checkpoint ponechávám. Další pokus má
+porovnat, jak Amy odpovídá na otázky o dvou různých
+předmětech ve stejném popisu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

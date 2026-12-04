@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 715),
+    "train": range(223, 721),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -29,7 +29,7 @@ POSITION_TIME_QUESTION_RANGES = {
     "validation": range(91, 95),
 }
 POSITION_ENTRYWAY_RANGES = {
-    "train": range(707, 715),
+    "train": range(707, 721),
     "validation": range(95, 99),
 }
 
@@ -756,6 +756,12 @@ POSITION_CASES = {
         ("Na komodě jsem nechal klíče. Brýle jsem pak položil na lavici vedle čepice.", "Kde jsou brýle?", "Na lavici."),
         ("Ručník jsem přinesl z koupelny do předsíně a nechal na lavici. Čepice visí na věšáku.", "Kde je ručník?", "Na lavici."),
         ("V předsíni jsem našla ručník na lavici. Odnesla jsem ho do koupelny a pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Na lavici mám čepici. Klíče jsem odložila vedle brýlí na komodu.", "Kde jsou klíče?", "Na komodě."),
+        ("Brýle leží na komodě. U dveří jsem nechal klíče v zámku.", "Kde jsou klíče?", "V zámku."),
+        ("Klíče jsem dala na komodu, abych je měla u dveří. Brýle leží na lavici.", "Kde jsou brýle?", "Na lavici."),
+        ("Brýle jsem odložil na komodu. Na lavici jsem nechal jen čepici.", "Kde jsou brýle?", "Na komodě."),
+        ("Ručník je na pračce. Na lavici v předsíni teď leží klíče.", "Kde jsou klíče?", "Na lavici."),
+        ("Čepice visí na věšáku. Brýle jsou na lavici, kde jsem si je ráno nechal.", "Kde jsou brýle?", "Na lavici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
