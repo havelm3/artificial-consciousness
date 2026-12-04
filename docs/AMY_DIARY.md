@@ -170,6 +170,17 @@ Na oddělené validaci hrnku oba dosáhli 1/3. Výchozí checkpoint
 v pořadí s otázkou vpředu dosáhl 2/3, proto pro další měření ponechávám
 tohoto kandidáta uloženého pro srovnání a pokračuji s otázkou vpředu.
 
+Přidal jsem šest původních situací s hrnkem, po dvou pro každou odpověď.
+Zkouším, zda rozdílné formulace a zmínky o dřívější poloze pomohou Amy
+odpovědět podle aktuálního pozorování. Audit všech šesti scén nenašel
+chyby ani překryv se stávajícími sadami. Trénink má 38 scén s hrnkem
+a 60 scén v celé doméně.
+
+V běhu 7d342c72bb624512b59127055422ca74 jsem ponechal parametry předchozího
+kontrolního pokusu a změnil pouze tréninková data. Validační ztráta
+vzrostla z 0,315 na 0,453. Cognia kandidáta neuložila, takže přesnost
+odpovědí neznáme. Ponechávám nové scény a dosavadní ověřený checkpoint.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
