@@ -1991,6 +1991,41 @@ a celou větu zvlášť. V tomto běhu se společně změnila data pro
 doptávání i pro celé věty, takže dopad jednotlivých změn z něj
 nelze určit.
 
+### 4. prosince 2026 Celé věty při známé poloze
+
+Zkoušel jsem, zda Amy začne samostatně používat celou větu,
+pokud trénink navíc procvičí tento formát při známé poloze.
+Přidal jsem šest původních domácích scén s hrnkem, ručníkem,
+čepicí, klíči a kostkou. Všechny slovní tvary už byly ve slovníku.
+Šest scén prošlo obsahovou kontrolou a audit proti 729 starším
+scénám nenašel chyby, varování ani přesný překryv.
+
+Lokální výběr `mixed-sentence-1954` obsahoval 339 scén, z toho
+329 z výběru `mixed-time-1939`, čtyři dřívější celé věty a šest
+nových. Čtyři nové doplňující otázky z předchozího pokusu
+v tomto výběru nebyly. Běh `b783c253d71e469cbe5cc7675c93c576`
+(verze dat 10719839621148991150) navázal na
+`mixed-time-1929/export-0.00018/language.ctm`. Použil CUDA,
+750 kroků, okno 128, dávku 2, rychlost 0,0001 a seed 23.
+Validační ztráta klesla z 0,948 na 0,782.
+
+Přesná první odpověď klesla z 35/67 na 29/67 v širší validaci.
+Oddělené scény první lekce o hrnku zůstaly na 2/3. Na 133
+původních známých scénách této lekce stouplo skóre z 95 na 99,
+na třech přidaných bylo 0/3. Jedna ze dvou odpovědí s cílem
+v celé větě přitom měla správnou polohu („Na stole.“).
+Ve starší širší validaci stoupl hrnek z 5/12 na 6/12, ručník
+zůstal na 6/12 a kostka klesla ze 4/7 na 2/7. Časové scény
+zůstaly na 4/8, poslední známá poloha na 0/4.
+
+V první odpovědi širší validace byla u obou checkpointů
+jedna gramaticky úplná věta se slovesem, „Naposledy byly na
+lavici.“ Poloha v ní byla chybná. Kandidát tedy přenos celých
+vět neprokázal. Výchozí checkpoint ponechávám. Další pokus
+má ověřit, zda se správnost polohy zlepší při procvičování
+domácích přesunů v dosavadním formátu krátkých odpovědí.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
