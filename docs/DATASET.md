@@ -31,6 +31,9 @@ zacílit krátký běh na jednu dovednost. Pro kontrolní srovnání začni
 stejným checkpointem a ponech formát, tokenizer, rozpočet kroků
 a validaci. Do deníku zapiš přesnost na známých scénách, přenos do
 nových situací a případný propad dříve zvládnuté dovednosti.
+Sonda `probe_home_dialogue.py --suite position --split multi-object-train`
+měří 39 scén z příslušného JSONL bloku. Překročení kontextu vykazuje
+samostatně a počítá je jako nezodpovězené případy v celkovém skóre.
 
 ## Hugging Face
 

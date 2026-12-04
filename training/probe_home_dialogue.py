@@ -8,6 +8,7 @@ import re
 import socket
 import subprocess
 import time
+import urllib.error
 import urllib.request
 from contextlib import contextmanager, nullcontext
 from uuid import uuid4
@@ -16,6 +17,7 @@ from home_position import (
     CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
     position_chat_prompt, position_prompt,
 )
+from position_dataset import load_position_split
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
@@ -64,14 +66,25 @@ def generate(prompt, runner, model, checkpoint, tokenizer, url):
         data = json.dumps({"prompt": prompt, "max_new_tokens": 32, "mode": "greedy"}).encode("utf-8")
         request = urllib.request.Request(url + "/generate", data=data,
                                          headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=15) as response:
-            result = json.load(response)
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                result = json.load(response)
+        except urllib.error.HTTPError as error:
+            # Cognia uses 409 for model context overflow.
+            if error.code == 409:
+                return "", "context_overflow"
+            raise
         return result["text"].strip(), result["stop_reason"]
     command = [str(runner), prompt, "32", "--model", str(model),
                "--network", "AmyLanguage", "--artifact", str(checkpoint)]
     if tokenizer:
         command.extend(["--tokenizer", str(tokenizer)])
-    result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.returncode and b"exceeds model context" in result.stderr:
+        return "", "context_overflow"
+    if result.returncode and result.stderr:
+        raise RuntimeError(result.stderr.decode("utf-8", errors="replace").strip())
+    result.check_returncode()
     lines = result.stdout.decode("utf-8", errors="replace").splitlines()
     if not lines or not lines[-1].startswith("stop="):
         raise RuntimeError("Unexpected output from Cognia generation.")
@@ -87,7 +100,7 @@ def main():
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--split", choices=("train", "validation", "test", "known", "paraphrase",
-                                            "cup-train", "cup-validation"),
+                                            "cup-train", "cup-validation", "multi-object-train"),
                         default="test")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
@@ -117,6 +130,8 @@ def main():
                        "paraphrase": POSITION_PARAPHRASES,
                        "cup-train": [case for case in POSITION_CASES["train"] if case[1] == CUP_QUESTION],
                        "cup-validation": [case for case in POSITION_CASES["validation"] if case[1] == CUP_QUESTION]}
+    if args.split == "multi-object-train":
+        position_splits[args.split] = load_position_split(ROOT / "datasets/amy-czech", "train", "multi-object")
     cases = CASES if args.suite == "home" else [
         ("poloha-doma", position_prompt(scene, question, args.question_first), answer)
         for scene, question, answer in position_splits[args.split]
@@ -147,6 +162,7 @@ def main():
         "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
         "max_new_tokens": 32, "target_matches": matches, "cases": rows,
+        "context_overflows": sum(row["runner_status"] == "context_overflow" for row in rows),
     }
     if args.suite == "position" and args.split == "test":
         unknown = []
@@ -176,6 +192,8 @@ def main():
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     metric = "Exact first answer" if args.suite == "position" else "Expected phrase present"
     print(f"{metric}: {matches}/{len(rows)}")
+    if report["context_overflows"]:
+        print(f"Context overflows: {report['context_overflows']}")
     print(path)
 
 

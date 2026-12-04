@@ -355,6 +355,13 @@ vrátila HTTP služba 409 a CLI potvrdilo překročení kontextu modelu.
 Referenční checkpoint ponechávám, dokud nepůjde změřit delší scény
 a zároveň udržet správné odpovědi při chybějícím údaji.
 
+Sonda nyní zaznamená překročení kontextu a pokračuje další scénou.
+Stejným HTTP měřením na všech 39 scénách získal referenční model
+5/39 a kandidát 15e6faf3a68041cf82783500a341316c získal 9/39.
+Případy nad limitem se v celkovém skóre počítají jako nezodpovězené.
+Výchozí model zůstává referencí, protože kandidát na validaci ztratil
+jednu správnou odpověď při chybějícím údaji.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
