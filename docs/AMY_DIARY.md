@@ -2198,6 +2198,41 @@ Výchozí checkpoint ponechávám. Další pokus má zkoušet
 přesuny mezi místnostmi se známými předměty, při nichž
 je potřeba sledovat, koho se týká každý krok.
 
+### 4. prosince 2026 Přesuny mezi místnostmi
+
+Přidal jsem šest původních tréninkových scén s hrnkem,
+ručníkem a kostkou a čtyři samostatné validační
+s hrnkem a ručníkem. V každé scéně je kromě přesunu
+zmíněn další předmět. Použité slovní tvary už byly
+ve slovníku. Kontrola všech deseti scén a audit proti
+767 starším záznamům nenašly chyby, varování ani
+přesné překryvy. Sada má 667 tréninkových a 75
+validačních scén.
+
+Lokální výběr `mixed-rooms-2024` přidal šest scén k 349
+z předchozího pokusu. Běh `93a85414940d4987bac3f4a769d3f6cd`
+(verze dat 8577436689325220336) navázal na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+CUDA, 100 kroků, okno 128, dávku 2, rychlost 0,000015
+a seed 23. Na původních 67 validačních scénách trenéru
+klesla ztráta z 0,853 na 0,829. Nové validační scény
+se vyhodnotily na obou checkpointech po tréninku.
+
+Reference dosáhla 42/75, kandidát 41/75. Oba měli
+2/4 u nových přesunů, po 1/2 pro hrnek i ručník,
+a 2/3 na oddělené validaci první lekce o hrnku.
+Na dosavadních 138 známých scénách hrnku zůstalo
+101 správných odpovědí a nové dvě byly 0/2.
+Na předchozích 71 validačních scénách skóre kleslo
+ze 40 na 39. Ve starší části klesl ručník ze 7/12
+na 6/12, hrnek (6/12), kostka (2/7), žínka (0/4)
+i časové scény (5/8) zůstaly stejné.
+
+Výchozí checkpoint ponechávám. Příště procvičím
+dva po sobě jdoucí přesuny s různými předměty
+a změním výběr starších příkladů tak, aby dál
+obsahoval obě polohy v původní lekci. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
