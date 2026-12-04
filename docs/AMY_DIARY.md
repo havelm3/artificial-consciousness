@@ -238,6 +238,18 @@ starších vah. Po tomto rozpočtu měl kandidát
 Pro další krátké běhy ponechávám trénink z ověřeného checkpointu.
 Delší trénink od nuly tento pokus neověřil.
 
+Rozšířil jsem téma „Kde je…?“ o 78 jednotlivě napsaných scén. Trénink
+má 156 scén a 231 vět popisu, z toho 68 scén s hrnkem. Vedle hrnku
+přibyly příklady s běžnými domácími předměty, přesuny a chybějícím
+pozorováním. Audit nenašel chyby ani překryv se stávajícími sadami.
+
+Zkoušel jsem, zda širší procvičování stejné otázky pomůže přenosu
+mezi předměty. Po 96 krocích na celé sadě měl kandidát
+dbacd70c1bdb4dcdaedb2f168f1258be na tréninkových scénách 66/156
+oproti 58/156 u výchozího modelu. Validace klesla z 3/7 na 2/7 a
+parafráze ze 2/2 na 1/2. Nová data ponechávám, pro další trénink
+zůstává výchozí ověřený checkpoint e2ae791647024a1598ce77da5fc967cc.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
