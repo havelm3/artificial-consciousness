@@ -3195,6 +3195,37 @@ Krabice zůstala na 7/16, časové scény na 4/8
 a lekce hrnku na 120/160 známých a 2/3 oddělených
 scén. Výchozí checkpoint ponechávám. Test se nepoužil.
 
+### Cílené procvičení poloh kolem židle
+
+Přidal jsem šest původních scén s různými předměty,
+tři s polohou na židli a tři pod židlí. Audit proti
+1051 záznamům nenašel chyby, varování ani přesné
+překryvy. Sada má 867 tréninkových a 155 validačních
+scén. Všechny slovní tvary jsou známé.
+
+Lokální výběr `mixed-chair-focus-2250` měl šest
+nových, 25 starších scén s odpovědí „Na židli.“ nebo
+„Pod židlí.“ a 200 ostatních vzorkovaných se seedem 23.
+CUDA běh `2dcbac0343c54707b26d06e60792ee4b` vycházel z
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Použil
+verzi dat 17411742982700247486, 450 kroků, okno 128,
+dávku 2, rychlost 0,00002, seed 23 a 78 oken z 95
+scén. Validační ztráta klesla z 0,440076 na 0,241216.
+
+Reference dosáhla 78/155, kandidát 72/155. Novější
+scény s jedním předmětem zůstaly na 0/4 a dřívější
+se židlí na 1/4. Kandidát v žádné z osmi scén
+neodpověděl nejprve „Na židli.“ a u ručníku
+volil známější polohy v koupelně. Miska a kelímek
+stouply z 2/12 na 3/12 a zásuvka z 1/4 na 2/4.
+Krabice zůstala na 7/16 a časové scény klesly
+ze 4/8 na 3/8. Oddělená lekce hrnku měla 2/3,
+známé scény stouply ze 120/160 na 122/160.
+
+Výchozí checkpoint ponechávám. Příště přímo porovnám
+obvyklé polohy daného předmětu s různými polohami
+výslovně řečenými v pozorování. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
