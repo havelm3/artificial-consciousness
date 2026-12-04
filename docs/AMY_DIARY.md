@@ -3113,6 +3113,34 @@ Výchozí checkpoint ponechávám. Příští srovnání
 oddělí změnu rychlosti učení od změny dat a počtu
 kroků. Test se nepoužil.
 
+### Dvě rychlosti při stejných datech a krocích
+
+Přidal jsem šest původních scén s rozdílem mezi
+zamýšleným a skutečným přesunem. Audit proti 1025
+starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 849 tréninkových a 147
+validačních scén, všechny nové tvary jsou známé.
+
+Oba CUDA běhy použily celý výběr `mixed-full-rate-2235`,
+verzi dat 13315951463726235980 a počáteční
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly seed 23, 450 kroků, okno 128, dávka 2 a 78
+oken z 95 starších validačních scén. Lišila se
+rychlost učení. Z výchozí ztráty 0,440076 klesl
+běh `53e5640470ab45718fbf0bd74cfb4623` při 0,000008
+na 0,303590 a běh `d58800413c0c489cb82e485c2f8369c5`
+při 0,000024 na 0,224158.
+
+Oba kandidáti dosáhli 75/147 oproti výchozím 77/147,
+122/160 na známých scénách hrnku oproti výchozím
+120/160 a 2/3 ve starší oddělené lekci. V pomalejším
+a rychlejším běhu měla krabice shodně 7/16 a zásuvka
+2/4. Miska a kelímek měly 3/12 a 2/12, časové scény
+5/8 a 4/8 a skutečné přesuny po změně záměru 3/4 a 2/4.
+Nižší ztráta rychlejšího běhu se v tomto srovnání
+neprojevila vyšším počtem správných odpovědí.
+Výchozí checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
