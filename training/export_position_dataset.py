@@ -4,7 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from home_position import POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES, position_prompt
+from czech_words import word_forms
+from home_position import (
+    POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES, position_prompt,
+)
 
 
 DATASET = Path(__file__).resolve().parents[1] / "datasets" / "amy-czech"
@@ -15,6 +18,8 @@ def export():
     files = {}
     seen = set()
     splits = {**POSITION_CASES, "paraphrase": POSITION_PARAPHRASES}
+    original_training = POSITION_CASES["train"][:POSITION_CONTRAST_RANGES["train"].start]
+    original_forms = set().union(*(word_forms(" ".join(case)) for case in original_training))
     for split, cases in splits.items():
         for index, (scene, question, answer) in enumerate(cases):
             user = position_prompt(scene, question, question_first=True)
@@ -31,6 +36,12 @@ def export():
                 difficulty = ("intro" if index < original_count else
                               "context" if index < original_count + 12 else "multi-object")
             skills = ["answer_unknown" if answer == "Nevím." else "locate_from_context"]
+            if index in POSITION_CONTRAST_RANGES.get(split, ()):
+                new_forms = word_forms(f"{user} {answer}") - original_forms
+                if new_forms:
+                    raise ValueError(f"New word forms in contrast case {split}:{index}: {sorted(new_forms)}")
+                difficulty = "context"
+                skills.append("contrast_locations")
             if split == "train" and 174 <= index < 184:
                 skills.append("instruction_vs_outcome")
             if difficulty == "multi-object":

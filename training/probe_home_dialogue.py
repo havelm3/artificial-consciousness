@@ -16,7 +16,7 @@ from uuid import uuid4
 from czech_words import word_forms
 
 from home_position import (
-    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
+    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
     position_chat_prompt, position_prompt,
 )
 from position_dataset import load_position_split
@@ -184,6 +184,11 @@ def main():
         report["position_gate_total"] = len(gate_rows)
         print(f"Position test gate passed: {passed} ({gate_matches}/{len(gate_rows)})")
     if args.suite == "position":
+        if args.split in POSITION_CONTRAST_RANGES:
+            contrast_rows = [rows[index] for index in POSITION_CONTRAST_RANGES[args.split]]
+            report["contrast_locations"] = {
+                "correct": sum(row["target_present"] for row in contrast_rows), "total": len(contrast_rows)
+            }
         by_answer = {}
         train_forms = set().union(*(word_forms(" ".join(case)) for case in POSITION_CASES["train"]))
         by_prompt_vocabulary = {

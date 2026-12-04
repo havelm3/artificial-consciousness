@@ -42,6 +42,7 @@ samostatně a počítá je jako nezodpovězené případy v celkovém skóre.
 | Amy `home-location` | 778 | 160 | 150 | 14 | 843 |
 | Starší české kurikulum | 339 | 149 | 127 | | 491 |
 
+Tabulka uvádí výchozí měření před přidáním kontrastního bloku.
 Počítáme různé slovní tvary z textu obou tahů Amy a z pole `text`
 staršího kurikula. Text normalizujeme do NFC a sjednotíme velikost
 písmen. Počítáme souvislé úseky písmen bez číslic a interpunkce
@@ -57,6 +58,12 @@ Sonda polohy ukládá `by_prompt_vocabulary` se skóre podle přítomnosti
 tvarů mimo tréninkovou sadu. U každé scény uvede tyto tvary zvlášť pro
 vstup a očekávanou odpověď. Srovnávací slovník vychází z celého
 tréninkového splitu domény.
+
+Pro cílený běh na vyvážených scénách použij `--position-skill contrast_locations`.
+Tréninkový blok má dvě scény pro každou kombinaci předmětu a odpovědi.
+Validační a testový blok mají po jedné oddělené scéně. Sonda vykazuje
+skóre kontrastního bloku v poli `contrast_locations`. Pro ověření efektu
+vyvážení sleduj také výsledky u obou známých poloh a chybějícího údaje.
 
 ## Hugging Face
 

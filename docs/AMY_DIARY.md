@@ -379,6 +379,18 @@ Ověřil jsem tak, že chyby přetrvávají i mezi scénami se známými tvary.
 Při dalším rozšiřování vytvořím oddělené situace ze stávající slovní
 zásoby, aby šlo tento druh přenosu měřit na větší sadě.
 
+Přidal jsem vyvážený blok kontrastů pro kostku, hrnek a ručník.
+Každý předmět má dvě polohy a možnost „Nevím“, každou se stejnou
+četností v tréninku i v každém odděleném splitu. Blok přidává 18
+tréninkových, 9 validačních a 9 testovacích scén bez nových slovních
+tvarů. Audit nenašel duplicity ani přesný překryv.
+
+Výchozí checkpoint dosáhl 2/9 na devíti validačních kontrastech
+a 8/34 na celé validaci. Po 32 krocích na kontrastním bloku vzrostla
+validační ztráta z 2,452 na 2,601. Cognia kandidáta neuložila, takže
+změnu jeho přesnosti zatím nemáme změřenou. Parametry běhu jsou
+v manifestu c97c8f2db78045ce91aaa8724d02866b. Test zůstal oddělený.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

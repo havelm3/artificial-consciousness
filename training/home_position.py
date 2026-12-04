@@ -1,6 +1,12 @@
 """Short, individually written scenes for the question 'Kde je…?'."""
 
 # Each entry contains an observation, a question, and the expected short answer.
+POSITION_CONTRAST_RANGES = {
+    "train": range(223, 241),
+    "validation": range(25, 34),
+    "test": range(24, 33),
+}
+
 POSITION_CASES = {
     "train": [
         ("Na stole stojí hrnek s čajem.", "Kde je hrnek?", "Na stole."),
@@ -231,6 +237,25 @@ POSITION_CASES = {
         ("Na rohožce byly boty i bačkora. Bačkoru jsem strčil pod židli. Boty jsem nechal u dveří na rohožce.", "Kde jsou boty?", "Na rohožce."),
         ("Pod hrncem v zásuvce jsem našla vařečku. Hrnec jsem dala na linku, vařečku jsem v zásuvce nechala.", "Kde je vařečka?", "V zásuvce."),
         ("Na lince ležela vařečka a stála tam i miska. Vařečku jsem přenesl na stůl a misku pak odnesl bratr. Neviděl jsem, kam ji dal.", "Kde je miska?", "Nevím."),
+        # Balanced contrast block with vocabulary from the preceding training scenes.
+        ("Kostka mi spadla pod stůl. Pastelku jsem položila na stůl.", "Kde je kostka?", "Pod stolem."),
+        ("Papír leží na stole. Kostka mi zůstala pod stolem u židle.", "Kde je kostka?", "Pod stolem."),
+        ("Zpod stolu jsem sebrala pastelku. Kostku jsem nechala na stole.", "Kde je kostka?", "Na stole."),
+        ("Kostku jsem položil doprostřed stolu. Pod stolem zůstala krabice.", "Kde je kostka?", "Na stole."),
+        ("Na stole jsou nůžky a pod stolem vidím papír. Kostku zatím hledám.", "Kde je kostka?", "Nevím."),
+        ("Kostka už na stole není. Kdo ji odnesl, jsem neviděla.", "Kde je kostka?", "Nevím."),
+        ("Hrnek jsem dal do dřezu. Na stole jsem nechal misku.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stole je talíř. Hrnek jsem po snídani odložila do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ručník jsem vzala ze dřezu. Hrnek už stojí na stole u chleba.", "Kde je hrnek?", "Na stole."),
+        ("Dřez je prázdný. Hrnek jsem položila na stůl mezi talíře.", "Kde je hrnek?", "Na stole."),
+        ("Na stole jsem našel misku a v dřezu vidím lžičku.", "Kde je hrnek?", "Nevím."),
+        ("Ze stolu někdo odnesl hrnek. Ve dřezu je jen prkénko.", "Kde je hrnek?", "Nevím."),
+        ("Ručník jsem sundal z pračky. Teď visí vedle umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Na pračce leží deka. Ručník jsem pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("U umyvadla je kelímek. Ručník zůstal na pračce.", "Kde je ručník?", "Na pračce."),
+        ("Vedle umyvadla mám jen kartáček. Ručník jsem dal na pračku.", "Kde je ručník?", "Na pračce."),
+        ("Pračku jsem otevřela. U umyvadla leží kartáček.", "Kde je ručník?", "Nevím."),
+        ("Ručník už na pračce není. K umyvadlu z chodby nevidím.", "Kde je ručník?", "Nevím."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -258,6 +283,15 @@ POSITION_CASES = {
         ("Ponožky zůstaly na pračce. Ručník jsem sundala a pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
         ("Žínka visela u umyvadla. Ručník jsem položil na pračku, protože háček už byl obsazený.", "Kde je ručník?", "Na pračce."),
         ("Na pračku jsem dala svetr. Sestru s ručníkem jsem potkala na chodbě. Nevím, kam ho nesla.", "Kde je ručník?", "Nevím."),
+        ("Kostku jsem nechal pod stolem. Na stůl jsem položil obrázek.", "Kde je kostka?", "Pod stolem."),
+        ("Pod stolem leží pastelky. Kostka zůstala na stole vedle misky.", "Kde je kostka?", "Na stole."),
+        ("Na stole vidím talíř. Pod stolem leží jen pastelka.", "Kde je kostka?", "Nevím."),
+        ("Ze stolu jsem odnesl hrnek a položil ho do dřezu. Talíř zůstal nahoře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Misku jsem nechala ve dřezu. Hrnek jsem postavila na kraj stolu.", "Kde je hrnek?", "Na stole."),
+        ("Ve dřezu leží talíř. Na stůl jsem odložila klíče.", "Kde je hrnek?", "Nevím."),
+        ("Ručník visí u umyvadla. Na pračku jsem položila ponožky.", "Kde je ručník?", "U umyvadla."),
+        ("Ručník leží na pračce. U umyvadla zůstala žínka.", "Kde je ručník?", "Na pračce."),
+        ("U umyvadla stojí kelímek. Na pračce leží jen tričko.", "Kde je ručník?", "Nevím."),
     ],
     "test": [
         # The first six cases form the original progression gate.
@@ -285,6 +319,15 @@ POSITION_CASES = {
         ("Pouzdro a brýle byly na komodě. Pouzdro jsem přenesl na lavici, brýle zůstaly na komodě.", "Kde jsou brýle?", "Na komodě."),
         ("Brýle jsem zasunula do pouzdra. Čisticí hadřík jsem nechala na komodě.", "Kde jsou brýle?", "V pouzdře."),
         ("Na komodě jsem našel čistý hadřík. Brýle si ráno vzala babička a od té doby jsem je neviděl.", "Kde jsou brýle?", "Nevím."),
+        ("Na stole mám papír. Kostka zůstala pod stolem.", "Kde je kostka?", "Pod stolem."),
+        ("Zpod stolu jsem zvedl kostku a odložil ji na stůl. Pod stolem leží nůžky.", "Kde je kostka?", "Na stole."),
+        ("Pod stolem je deka a na stole zůstala krabice. Kostku jsem dnes neviděl.", "Kde je kostka?", "Nevím."),
+        ("Na stůl jsem postavila misku. Hrnek jsem nechala ve dřezu vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ve dřezu stojí miska. Hrnek jsem položila na ubrus vedle lžíce.", "Kde je hrnek?", "Na stole."),
+        ("Na stole vidím sklenici. Dřez je prázdný a hrnek nemám v ruce.", "Kde je hrnek?", "Nevím."),
+        ("Na pračce leží tričko. Ručník jsem pověsil na háček u umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("U umyvadla visí žínka a ručník jsem rozložila na pračce.", "Kde je ručník?", "Na pračce."),
+        ("Na pračce mám čisté ponožky. Háček u umyvadla je prázdný.", "Kde je ručník?", "Nevím."),
     ],
 }
 
