@@ -947,6 +947,43 @@ se nepoužil. Referenční checkpoint ponechávám. Další pokus má zkoumat,
 zda se skóre prvních tokenů obou odpovědí s polohou mění při záměně
 polohy ve vstupu, a zaměřit příklady podle výsledku.
 
+### 4. prosince 2026 Citlivost prvního tokenu na záměnu polohy
+
+Prověřil jsem, zda Amy reaguje na záměnu polohy hrnku, i když ještě
+nedokončí správnou odpověď. Lokální sonda `starter-location-logits-1718`
+používá šest ručně napsaných dvojic popisů mimo trénink. Každá dvojice
+mění očekávanou polohu mezi stolem a dřezem. Sonda měří rozdíl skóre
+prvních tokenů obou odpovědí a sleduje, zda správný token předběhne
+i „Nevím“. Formát vstupu odpovídá běžnému generování.
+
+Na výchozím checkpointu 55ea6159f225432f8660f6d8724d1e1f se rozdíl
+posunul očekávaným směrem ve 4/6 dvojic, ale pořadí obou poloh se
+správně neobrátilo v žádné. Nejvýše byl očekávaný první token v 1/12
+scén. U kontrolního i diagnostického kandidáta z předchozího zápisu
+byl nejvýše token „Nevím“ ve všech 12 scénách. Kontrola správně
+obrátila pořadí obou poloh v jedné dvojici, diagnostický kandidát
+v žádné.
+
+Přidal jsem tři původní scény. Audit nenašel chyby, varování ani
+překryv. Lekce má 79 scén a stále 111 slovních tvarů. Celý tréninkový
+split má 314 scén. Pro cílený běh jsem z lekce vybral 39 scén,
+které zmiňují stůl i dřez. Výběr `starter-location-contrast-1718`
+obsahuje pro každou odpověď 13 nejnovějších způsobilých scén
+podle zdrojového indexu. Tím nemůže samotná zmínka o jednom místě
+rozlišit správnou odpověď. Šest dvojic sondy je mimo tento výběr.
+
+Běh bc942db73d994f3191f6a93fc837bccd vyšel z checkpointu
+55ea6159f225432f8660f6d8724d1e1f. Manifest uvádí 10 kroků, okno 112,
+dávku 2, rychlost 0,001 a seed 23. Verze dat je 15048964070274542191.
+Validační ztráta klesla z 2,836 na 2,400. Přesné první odpovědi
+klesly z 22/79 na 0/79 na celé lekci, z 1/3 na 0/3 na oddělené
+validaci lekce a z 6/34 na 0/34 v širší validaci. U všech 12 scén
+diagnostické sondy měl kandidát nejvýše token „Na“, takže skóre 6/12
+znamená jednostrannou preferenci. Pořadí poloh se správně neobrátilo
+v žádné dvojici. Test se nepoužil. Referenční checkpoint ponechávám.
+Další kapacitní pokus má cílit přímo na správný první token a měřit
+jeho volbu podle kontextu odděleně od dokončení odpovědi.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
