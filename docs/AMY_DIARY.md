@@ -625,6 +625,21 @@ všechny správné odpovědi byly „Nevím“. Na známých polohách má
 lepší určování polohy. Kandidáta ponechávám pro srovnání a navážu
 z referenčního checkpointu.
 
+### 4. prosince 2026 Navázání po delším okně
+
+Zkoušel jsem, zda navázání na kandidáta s delším oknem přinese
+první konkrétní polohu. Přidal jsem tři původní krátké příklady,
+po jednom na odpověď. Audit nenašel chyby ani přesný překryv.
+Lekce má 40 scén a zůstala na 90 slovních tvarech.
+
+Z checkpointu d965688a13f946c09dbcf96a675b4de6 jsem spustil 10 kroků
+s oknem 80, rychlostí 0,0007 a seedem 41. Manifest je v adresáři
+dbfb5ecb6a9d4e52882ff77b3fe943f4 a verze dat je 12633697413969675524.
+Výchozí i nový kandidát dosáhli 12/40 na tréninkových scénách,
+1/3 na oddělené validaci lekce a 11/34 na širší validaci.
+Všech 11 správných odpovědí v širší validaci je „Nevím“.
+Referenční checkpoint 55ea6159f225432f8660f6d8724d1e1f ponechávám.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
