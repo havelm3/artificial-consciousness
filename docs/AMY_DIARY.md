@@ -2026,6 +2026,36 @@ má ověřit, zda se správnost polohy zlepší při procvičování
 domácích přesunů v dosavadním formátu krátkých odpovědí.
 Test se nepoužil.
 
+### 4. prosince 2026 Přesuny s krátkou odpovědí
+
+Zkoušel jsem, zda Amy lépe určí současnou polohu po přesunu
+při zachování dosavadních krátkých odpovědí. Do sady přibylo
+šest původních scén s hrnkem, ručníkem a kostkou. Všechny
+slovní tvary už byly ve slovníku. Kontrola všech šesti scén
+a audit proti 735 starším záznamům nenašly chyby, varování
+ani přesné překryvy. Tréninková sada má 639 scén.
+
+Lokální výběr `mixed-moves-1959` přidal šest scén k 329
+z `mixed-time-1939`. Běh `d2bb7aae42de48e1a17d1a35c27d098f`
+(verze dat 4592342513093194347) navázal na
+`mixed-time-1929/export-0.00018/language.ctm`. Použil CUDA,
+750 kroků, okno 128, dávku 2, rychlost 0,0001 a seed 23.
+Validační ztráta klesla z 0,948 na 0,883.
+
+Přesná první odpověď na původních známých scénách hrnku
+stoupla z 95/133 na 101/133. Obě nové scény s hrnkem
+kandidát zodpověděl správně. Na oddělené validaci první
+lekce zůstalo 2/3. V širší validaci výsledek klesl z 35/67
+na 30/67. Ve starší části stoupl ručník z 6/12 na 7/12,
+hrnek klesl z 5/12 na 4/12 a kostka ze 4/7 na 2/7.
+Časové scény klesly ze 4/8 na 3/8, poslední známá
+poloha zůstala na 0/4. Test se nepoužil.
+
+Checkpoint ponechávám. Ani po návratu ke krátkým odpovědím
+se zlepšení na známých scénách nepřeneslo do širší validace.
+Další běh má změnit výběr starších příkladů a porovnat
+vyvážené zastoupení předmětů a poloh se stávajícím výběrem.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
