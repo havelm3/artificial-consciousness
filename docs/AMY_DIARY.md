@@ -2396,6 +2396,45 @@ Checkpoint ponechávám. Další pokus má zkusit výslovné
 otázky na současný i dřívější okamžik, aby volbu
 polohy určoval také čas v otázce. Test se nepoužil.
 
+### 4. prosince 2026 Otázka na ráno a na současnost
+
+Přidal jsem čtyři původní tréninkové a dva samostatné
+validační popisy s hrnkem a ručníkem. Každý má dvě otázky,
+na ráno a na současnost. Úmyslně se tedy opakuje pozorování,
+ale otázka a správná odpověď se liší. Obsahová kontrola
+a audit všech dvanácti záznamů proti 825 starším nenašly
+chyby, varování ani přesné překryvy. Sada má 707
+tréninkových a 95 validačních záznamů.
+
+Lokální výběr `mixed-time-question-2054` přidal osm
+záznamů k 387. Všechny CUDA běhy vycházely z
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Shodné
+byly verze dat 6834075161971963039, okno 128, dávka 2,
+rychlost 0,000015 a seed 23. Trenér použil předchozích
+91 validačních scén. Výchozí ztráta na této sadě byla
+0,423429. Běh `81fe024269e7416690397e5e87753622` se 100
+kroky skončil na 0,441987 a běh
+`8c2741547407478db482d55e3eee73bf` s 220 kroky na 0,423849.
+Cognia oba kandidáty odmítla. Běh
+`0ef6368208e240c4819e2e68ef4d7fcd` se 400 kroky uložil
+checkpoint při ztrátě 0,421684.
+
+Reference i kandidát dosáhli 53/95 a na nové čtveřici
+2/4. Ani u hrnku, ani u ručníku se jejich odpověď
+nezměnila podle otázky na jiný čas. Kandidát měl
+2/3 ve starší oddělené lekci hrnku a 111/152 na
+známých scénách, z toho 102/138 na nejstarší části
+oproti výchozím 101/138. V širší validaci získal
+jednu správnou odpověď navíc u přesunů mezi
+místnostmi a jednu ve dvojicích s jiným pořadím
+vyprávění. Jinde ztratil jednu u původních otázek
+na hrnek a jednu u návratů. Časové scény zůstaly
+na 5/8 a původní ručník na 7/12.
+
+Výchozí checkpoint ponechávám. Dál rozšířím domácí
+prostředí o odkládání předmětů v předsíni a ponechám
+obě sady časových otázek v měření. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
