@@ -844,6 +844,48 @@ má smysl porovnat tokeny na hranici vstupu a odpovědi při tréninku
 a při generování, protože pokles ztráty nepřinesl ani zapamatování
 konkrétních odpovědí na opakované šestici.
 
+### 4. prosince 2026 Tokeny na hranici odpovědi
+
+Prověřil jsem, zda trénink a generování dostávají stejný začátek
+dialogu. Artefakt BPE i deklarace mají slovník 320 tokenů. Cognia
+proto aktivuje základní BPE bez atomických značek chatu. Značka
+`<|end|>` se skládá ze sedmi běžných tokenů a trenér je všechny
+zahrnuje do ztráty. V aktuální lekci je to 490 z 824 cílových
+pozic před omezením oknem. „Nevím.“ používá jediný BPE token,
+„Na stole.“ pět a „Ve dřezu.“ osm.
+
+Trenér vkládá před každý dialog token začátku sekvence 318.
+Lokální HTTP sonda na checkpointu 55ea6159f225432f8660f6d8724d1e1f
+vykázala pro vstupy o 69, 69 a 87 tokenech po jednom kroku pozice 70,
+70 a 88. Generátor tedy u těchto vstupů začátek sekvence nevložil.
+Rekonstrukce BPE na těchto třech příkladech nenašla spojení tokenů
+přes hranici mezi značkou asistenta a prvním slovem odpovědi.
+Report je v `starter-1650-http-boundary.json`. Tento rozbor
+nevyhodnocuje přenos ani nezjišťuje, která z odlišností způsobila
+pozorované chyby.
+
+U 45 ze 70 scén přesahuje počet predikovaných pozic okno 80 tokenů.
+Okno 112 pokrývá každou scénu lekce včetně koncové značky. Pro další
+ověření je potřeba srovnat generování s tokenem začátku sekvence
+a bez něj na stejném checkpointu.
+
+### 4. prosince 2026 Trénink s oknem pro celé dialogy
+
+Zkoušel jsem, zda okno 112 tokenů pomůže po zahrnutí celých scén.
+Přidal jsem tři původní příklady. Audit nenašel chyby, varování ani
+překryv. Lekce má 70 scén a nadále 108 slovních tvarů. Celý tréninkový
+split má 305 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+c73e36174a0a4f5b965dc466c5318833. Manifest uvádí 7 kroků, okno 112,
+dávku 2, rychlost 0,0001 a seed 23. Verze dat je 14505415525675697066.
+Validační ztráta klesla z 2,836 na 2,765. Přesné první odpovědi
+stouply z 19/70 na 22/70 na celé lekci, zůstaly 1/3 na oddělené
+validaci lekce a stouply z 6/34 na 11/34 v širší validaci.
+Všechny správné odpovědi kandidáta byly „Nevím“. Test se nepoužil.
+Referenční checkpoint ponechávám. Další krok je kontrolované srovnání
+vstupu při generování s tokenem začátku sekvence a bez něj.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
