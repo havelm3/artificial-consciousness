@@ -45,7 +45,7 @@ POSITION_CONTAINER_RANGES = {
     "validation": range(111, 127),
 }
 POSITION_OTHER_CONTAINER_RANGES = {
-    "train": range(789, 795),
+    "train": range(789, 801),
     "validation": range(127, 131),
 }
 
@@ -852,6 +852,12 @@ POSITION_CASES = {
         ("Misku jsem postavila na lavici. Kostku jsem z ní vzala a nechala pod stolem.", "Kde je kostka?", "Pod stolem."),
         ("Na komodě byla miska. Klíče jsem odložil do misky a brýle na lavici.", "Kde jsou klíče?", "V misce."),
         ("Klíče byly v misce. Táta je vzal a nechal v zámku, misku dal na komodu.", "Kde jsou klíče?", "V zámku."),
+        ("Na stole stojí miska. Kostku jsem dala do ní a misku pak odnesla na komodu.", "Kde je kostka?", "V misce."),
+        ("Kartáček stojí v kelímku. Táta kelímek vzal z pračky a položil tam, kde u umyvadla visí ručník.", "Kde je kartáček?", "V kelímku."),
+        ("Brýle leží v misce. Misku jsem dala ze stolu na lavici a klíče nechala na stole.", "Kde jsou brýle?", "V misce."),
+        ("Brýle jsem vzal z misky a položil na komodu. Misku jsem nechal na stole.", "Kde jsou brýle?", "Na komodě."),
+        ("Kelímek jsem nechala u umyvadla. Kartáček jsem z něj vzala a dala na pračku, kde leží žínka.", "Kde je kartáček?", "Na pračce."),
+        ("Z misky jsem vzal kostku a položil ji k hrnku na stole. Miska zůstala na lavici.", "Kde je kostka?", "Na stole."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

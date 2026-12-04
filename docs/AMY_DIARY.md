@@ -2901,6 +2901,35 @@ Test se nepoužil. Pro další běh ponechávám výchozí
 checkpoint a zkusím menší výběr, v němž budou přesun
 nádoby a vyjmutí obsahu zastoupeny vyrovnaněji.
 
+### 4. prosince 2026 Vyvážený výběr scén s miskou a kelímkem
+
+Přidal jsem šest původních tréninkových scén, tři
+s předmětem uvnitř a tři po vyjmutí. Audit proti
+961 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 801 tréninkových a 131
+validačních scén. Slovní zásoba se nerozšířila.
+
+Lokální výběr `mixed-container-focus` obsahoval 12
+scén s miskou a kelímkem a 120 starších vzorkovaných
+se seedem 23. Tři CUDA běhy z
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm` použily
+verzi dat 5917681439188542102, okno 128, dávku 2,
+rychlost 0,00002, seed 23 a 78 oken z 95 scén.
+Výchozí ztráta byla 0,440076. Běh se 150 kroky
+(`1b11e43d8ad0420e8a20e4e15e9f8b53`) měl 0,447240,
+po 300 krocích (`5f6acfa889614c348bee9296338c873f`)
+byla 0,440918. Běh se 450 kroky
+(`8bec518119f94ebab5b9eebbf17c7f5e`) uložil
+checkpoint při ztrátě 0,435376.
+
+Kandidát nově našel kartáček v kelímku a v této
+čtveřici stoupl z 0/4 na 1/4. Širší validace klesla
+ze 70/131 na 67/131, krabice ze 7/16 na 6/16
+a časové scény zůstaly na 4/8. Oddělená lekce
+hrnku zůstala na 2/3, kandidát měl 118/160 na
+známých scénách. Výchozí checkpoint ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
