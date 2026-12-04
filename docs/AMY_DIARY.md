@@ -1924,6 +1924,44 @@ Referencí pro další výuku zůstává
 Další pokus má použít pestřejší dvojice se stejnou otázkou a stejným
 místem, ale odlišnou časovou informací. Test se nepoužil.
 
+### 4. prosince 2026 Stejná poloha s různou časovou jistotou
+
+Zkoušel jsem, zda Amy rozliší současnou a poslední známou polohu,
+když je v obou případech zmíněno stejné místo. Přidal jsem 12
+původních scén, po dvou pro hrnek, ručník, klíče, čepici, brýle
+a kostku. Každá dvojice obsahuje jedno současné a jedno poslední
+známé pozorování. Audit nenašel chyby, varování ani překryv.
+Všechny tvary jsou z dosavadního slovníku. Sada má 619
+tréninkových a 67 validačních scén.
+
+Lokální výběr `mixed-time-1939` přidal všech 12 nových scén
+k předchozím 317. Oba CUDA běhy vycházejí z checkpointu
+`mixed-time-1929/export-0.00018/language.ctm`. Použily okno 128,
+dávku 2, rychlost 0,00012 a seed 23. Lišily se rozpočtem 520
+a 1000 kroků a tomu odpovídajícím plánem učení.
+
+Verze dat je 10463590551654585089. Výchozí ztráta byla 0,948
+a skóre 95/133 na známé lekci, 2/3 na oddělené validaci hrnku
+a 35/67 v celé validaci. Běh 520 kroků
+`c13872dd477644e3b2b0602d8b28244a` měl ztrátu 0,866 a skóre
+94/133, 2/3 a 30/67. Běh 1000 kroků
+`412c464d16bc4c07ab1bae25f9c5b567` měl ztrátu 0,858 a skóre
+96/133, 2/3 a 34/67.
+
+V osmi časových scénách měla reference 4/8, kratší běh 3/8
+a delší také 4/8. U poslední známé polohy měla reference 0/4.
+Kratší kandidát správně odpověděl „Naposledy byla na věšáku“
+a delší „Naposledy byl ve dřezu“. Oba měli v této skupině 1/4,
+ale ztratili některé odpovědi o současné poloze. V původních
+59 scénách měl delší běh 30 správných odpovědí oproti výchozím
+31. Zlepšil hrnek, ručník a kelímek, zhoršil kostku a kapesník.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-time-1929/export-0.00018/language.ctm`.
+Další výběr má projít situace, v nichž se Amy může doptat,
+a zachovat měření současných i posledních známých poloh.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

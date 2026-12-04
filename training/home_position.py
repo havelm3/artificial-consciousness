@@ -2,14 +2,14 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 607),
+    "train": range(223, 619),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
 POSITION_INFERENCE_TRAIN_RANGE = range(317, 327)
 POSITION_BATHROOM_TRAIN_RANGE = range(327, 335)
 POSITION_TIME_RANGES = {
-    "train": range(583, 603),
+    "train": range(583, 619),
     "validation": range(59, 67),
 }
 
@@ -628,6 +628,18 @@ POSITION_CASES = {
         ("Kelímek jsem dala na pračku, kde leží tričko. Ručník jsem pověsila u umyvadla.", "Kde je kelímek?", "Na pračce."),
         ("Kelímek stojí na pračce. Ručník jsem po sprše pověsila tam, kde u umyvadla visí žínka.", "Kde je ručník?", "U umyvadla."),
         ("Čepici jsem nechala na lavici. Ručník jsem složila a položila na pračku.", "Kde je ručník?", "Na pračce."),
+        ("Hrnek jsem ráno dala do dřezu. Teď tam pořád stojí vedle talíře.", "Kde je hrnek?", "Ve dřezu."),
+        ("Hrnek byl ve dřezu, když jsem ráno odnesla misku. Od té doby jsem ho neviděla.", "Kde je hrnek?", "Naposledy byl ve dřezu."),
+        ("Ráno jsem měla ručník na pračce. Po sprše jsem ho pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Ručník jsem viděla u umyvadla, když jsem tam odložila kelímek. Pak jsem šla do pokoje a ručník už neviděla.", "Kde je ručník?", "Naposledy byl u umyvadla."),
+        ("Klíče byly v zámku, když jsem otevřela dveře. Pak jsem je položila na stůl vedle hrnku.", "Kde jsou klíče?", "Na stole."),
+        ("Na stole jsem ráno viděla hrnek a klíče. Hrnek jsem odnesla a klíče už jsem od té doby neviděla.", "Kde jsou klíče?", "Naposledy byly na stole."),
+        ("Čepici jsem vzala z lavice. Pověsila jsem ji na věšák a teď tam visí u kabátu.", "Kde je čepice?", "Na věšáku."),
+        ("Čepice byla na věšáku, když jsem vzala klíče. Pak jsem šla do kuchyně a už ji neviděla.", "Kde je čepice?", "Naposledy byla na věšáku."),
+        ("Brýle byly na komodě. Teď jsem je schovala do pouzdra, které leží na stole.", "Kde jsou brýle?", "V pouzdře."),
+        ("Brýle jsem ráno našla v pouzdře. Pak měl pouzdro děda a brýle jsem už neviděla.", "Kde jsou brýle?", "Naposledy byly v pouzdře."),
+        ("Kostka byla pod stolem. Po snídani jsem ji vzala a dala na stůl vedle hrnku.", "Kde je kostka?", "Na stole."),
+        ("Kostku jsem ráno viděla na stole. Po snídani jsem šla do pokoje a už ji neviděla.", "Kde je kostka?", "Naposledy byla na stole."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
