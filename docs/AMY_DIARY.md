@@ -1143,6 +1143,40 @@ Rychlejší kandidát slouží pro srovnání, protože už odpovídal i
 Další výběr má procvičit také ručník u umyvadla a pokračovat
 v kombinaci nových scén se staršími tématy.
 
+### 4. prosince 2026 Brýle a ručník u umyvadla
+
+Zkoušel jsem rozšířit učení na brýle na komodě a v pouzdře,
+současně procvičit ručník u umyvadla a zachovat hrnek a kostku.
+Přidal jsem 12 původních scén. Pět se ptá na ručník, pět na brýle,
+jedna na hrnek a jedna na kostku. Při chybějící stopě k brýlím
+je v jednom příkladu cílová otázka „Kde byly naposledy?“.
+Audit nenašel chyby, varování ani překryv. Všechny slovní tvary
+jsou z dosavadního tréninkového slovníku. Sada má 367 tréninkových scén.
+
+Lokální výběr `mixed-glasses-1754` zachoval 62 scén z předchozího
+výběru, přidal 12 nových a šest starších scén s určenou polohou
+brýlí. Obsahuje 33 scén s hrnkem, 28 s ručníkem, 11 s brýlemi
+a osm s kostkou. Oba CUDA běhy vycházejí z checkpointu
+`09124a2487344939ab66430217931ee5` a použily 360 kroků, okno 112,
+dávku 2 a seed 23.
+
+Verze dat je 9387187195763225688. Při rychlosti 0,00008 měl běh
+`dfe7e45fa9d24799b3a08752f32992d8` validační ztrátu 0,462
+a skóre 67/99 na aktuální lekci, kde výchozí checkpoint dosáhl 66/99.
+Oddělená validace hrnku
+zůstala 2/3. Rychlejší běh `8994f66d9f1146e29722c26c1c3118d0`
+při rychlosti 0,00015 měl ztrátu 0,433 a skóre 64/99 a 1/3.
+Oba měly 12/34 v širší validaci oproti výchozím 11/34.
+
+Pomalejší měl v širší validaci hrnek 5/12, ručník 5/12, kostku 2/7
+a brýle 0/3. Rychlejší měl 4/12, 6/12, 2/7 a 0/3. Výchozí skóre
+bylo 6/12, 3/12, 2/7 a 0/3. Pomalejší kandidát už správně našel
+ručník u umyvadla a zachoval obě odpovědi v oddělené lekci hrnku,
+proto pro další výuku volím `dfe7e45fa9d24799b3a08752f32992d8`.
+Na otázky o brýlích zatím odpovídal „Na pračce“. Další výběr má
+přidat více přirozených situací s brýlemi vedle hrnku a ručníku.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
