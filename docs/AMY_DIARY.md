@@ -1177,6 +1177,37 @@ Na otázky o brýlích zatím odpovídal „Na pračce“. Další výběr má
 přidat více přirozených situací s brýlemi vedle hrnku a ručníku.
 Test se nepoužil.
 
+### 4. prosince 2026 Brýle mezi známými předměty
+
+Zkoušel jsem, zda Amy najde brýle na komodě a v pouzdře, když se
+ve scéně zároveň objeví hrnek nebo ručník. Přidal jsem 12 původních
+scén. Osm se ptá na brýle, dvě na ručník a po jedné na hrnek a kostku.
+Audit nenašel chyby, varování ani překryv. Všechny slovní tvary jsou
+z dosavadního tréninkového slovníku. Sada má 379 tréninkových scén.
+
+Lokální výběr `mixed-glasses-1759` přidal všech 12 nových scén
+k předchozím 80. Obsahuje 34 scén s hrnkem, 30 s ručníkem, 19
+s brýlemi a devět s kostkou. Oba CUDA běhy vycházejí z checkpointu
+`dfe7e45fa9d24799b3a08752f32992d8` a použily 480 kroků, okno 112,
+dávku 2 a seed 23.
+
+Verze dat je 17904509978494310174. Běh s rychlostí 0,00012
+`8367502daf8a4ed694dc3c6654b09a5e` měl validační ztrátu 0,436
+a skóre 65/100 na známé lekci, 2/3 na oddělené validaci hrnku
+a 14/34 v širší validaci. Běh s rychlostí 0,00023
+`e08938c18a9c414da76f50b8163e6f07` měl ztrátu 0,448 a skóre
+62/100, 1/3 a 14/34. Výchozí ztráta byla 0,462 a skóre 67/100,
+2/3 a 12/34.
+
+Pomalejší měl v širší validaci hrnek 5/12, ručník 6/12, kostku 2/7
+a brýle 1/3. Rychlejší měl 4/12, 7/12, 2/7 a 1/3. Výchozí skóre
+bylo 5/12, 5/12, 2/7 a 0/3. Oba kandidáti poprvé správně uvedli
+komodu. Odpověď „V pouzdře“ zatím na oddělené scéně nezvládli.
+Pro další výuku volím `8367502daf8a4ed694dc3c6654b09a5e`,
+který zachoval obě odpovědi v oddělené lekci hrnku. Při dalším
+rozšíření procvičíme pouzdro i vedle dalších předmětů. Test
+se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

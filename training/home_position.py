@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 367),
+    "train": range(223, 379),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -384,6 +384,18 @@ POSITION_CASES = {
         ("Na komodě je jen kapesník. Pouzdro je otevřené a prázdné.", "Kde jsou brýle?", "Kde byly naposledy?"),
         ("Na stole jsou klíče a hrnek. Klíče jsem odnesla do předsíně.", "Kde je hrnek?", "Na stole."),
         ("Kostku jsem vzala zpod židle a dala vedle hrnku na stůl.", "Kde je kostka?", "Na stole."),
+        ("Na komodě mám brýle a klíče. Klíče jsem si vzala do kuchyně.", "Kde jsou brýle?", "Na komodě."),
+        ("Do pouzdra jsem dala brýle. Hrnek jsem odnesla do dřezu.", "Kde jsou brýle?", "V pouzdře."),
+        ("Pouzdro jsem nechala na stole. Brýle leží na komodě u lampy.", "Kde jsou brýle?", "Na komodě."),
+        ("Po snídani jsem dala brýle do pouzdra. Talíř jsem odnesla do dřezu.", "Kde jsou brýle?", "V pouzdře."),
+        ("Ručník jsem složila na pračce. Brýle jsem ráno položila na komodu.", "Kde jsou brýle?", "Na komodě."),
+        ("U umyvadla visí ručník. Brýle jsem schovala do pouzdra a nechala ho na komodě.", "Kde jsou brýle?", "V pouzdře."),
+        ("Děda nechal brýle na komodě vedle lampy. Do pokoje si vzal jen klíče.", "Kde jsou brýle?", "Na komodě."),
+        ("Pouzdro jsem nechala otevřené. Když jsem si sundala brýle, dala jsem je do něj.", "Kde jsou brýle?", "V pouzdře."),
+        ("Misku jsem odnesla do dřezu. Ručník jsem pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Brýle jsou v pouzdře. Ručník jsem po sprše položila na pračku a tričko jsem odnesla.", "Kde je ručník?", "Na pračce."),
+        ("Brýle leží na komodě. Hrnek jsem z kuchyně odnesla do dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kostka mi spadla pod židli. Na stole u hrnku leží klíče.", "Kde je kostka?", "Pod židlí."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
