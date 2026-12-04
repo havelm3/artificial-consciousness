@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--position-phase", choices=("all", "stated", "cup"), default="all",
                         help="Start with training scenes that specify a contrasting location.")
     parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--cuda", action="store_true", help="Use the Cognia CUDA trainer.")
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--sequence-length", type=int, choices=range(2, 129), metavar="2..128")
@@ -98,7 +99,8 @@ def main():
         except (OSError, ValueError, KeyError) as error:
             parser.error(str(error))
     sequence_length = args.sequence_length or (8, 24, 32, 48, 64, 64)[args.stage]
-    trainer = (args.bin_dir / "cognia_transformer_train.exe").resolve(strict=True)
+    trainer_name = "cognia_transformer_train_cuda.exe" if args.cuda else "cognia_transformer_train.exe"
+    trainer = (args.bin_dir / trainer_name).resolve(strict=True)
     model_name = "amy_language_percept.cognia" if args.percept_model else "amy_language.cognia"
     if bpe:
         model_name = POSITION_BPE_MODELS[args.position_width]

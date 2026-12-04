@@ -1066,6 +1066,48 @@ a hrnek ze 2/12 na 0/12. Test se nepoužil. Referenční checkpoint
 ponechávám. Další lekce má kombinovat scénky z kuchyně a koupelny,
 aby Amy při učení o ručníku dál procvičovala i dřívější vztahy.
 
+### 4. prosince 2026 Delší výuka na společných scénách
+
+Zkoušel jsem, zda menší aktualizace vah při delším tréninku pomohou
+udržet starší dovednosti a přidat nové. Přidal jsem deset původních
+scén s hrnkem, ručníkem a kostkou. Audit nenašel chyby, varování ani
+překryv. Všechny slovní tvary jsou z dosavadního tréninkového slovníku.
+Celý tréninkový split má 345 scén.
+
+Lokální výběr `mixed-home-rate-1744` obsahuje 92 tréninkových scén
+se značkou `contrast_locations` a s konkrétní stopou k poloze.
+Z toho je 71 scén s hrnkem, 15 s ručníkem a 6 s kostkou. Širší
+validace zůstala celá. Obě rychlosti používají stejný výchozí
+checkpoint 55ea6159f225432f8660f6d8724d1e1f, CUDA, okno 112,
+dávku 2, seed 23 a verzi dat 12251417222480491287.
+
+Po 96 krocích měl pomalejší běh s rychlostí 0,00005
+(`ccf98998a4534b9596ad11bcf591621f`) validační ztrátu 2,499
+a skóre 0/97 na známé lekci, 0/3 na oddělené validaci lekce
+a 0/34 v širší validaci. Běh s rychlostí 0,00025
+(`085e14845049414098fd1e6707c80e99`) měl ztrátu 1,672 a skóre
+34/97, 1/3 a 5/34. Výchozí ztráta byla 2,836 a skóre
+23/97, 1/3 a 6/34. Správné odpovědi rychlejšího běhu byly
+„Na stole“. V širší validaci měl hrnek 3/12 oproti 2/12, kostka
+2/7 oproti 0/7 a ručník 0/12 oproti 4/12. Test se nepoužil.
+
+Při 384 krocích měl pomalejší běh
+`49f18ed13eec49aeba900746335e92c3` ztrátu 1,825 a skóre
+28/97, 0/3 a 4/34. Rychlejší běh
+`593b8c7fcb1c4089af0ff16ce26a9b0f` měl ztrátu 0,707 a skóre
+62/97, 2/3 a 7/34. Na oddělené validaci lekce správně uvedl obě
+polohy. V širší validaci měl hrnek 5/12, kostku 2/7, ručník 0/12
+a brýle 0/3. Sedm správných odpovědí bylo pětkrát „Na stole“
+a dvakrát „Ve dřezu“. Výchozích šest správných odpovědí byly
+případy „Nevím“. Změna rychlosti v tomto pokusu nepodpořila
+hypotézu, že pomalejší pokles ztráty pomáhá přesnosti.
+
+Pro další výuku volím ověřený checkpoint
+`593b8c7fcb1c4089af0ff16ce26a9b0f`, protože už určuje obě polohy
+hrnku na oddělených scénách. Starší checkpoint zůstává srovnávací.
+Příští výběr má zvýšit zastoupení ručníku a zachovat hrnek a kostku.
+Test se nepoužil ani při výběru checkpointu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

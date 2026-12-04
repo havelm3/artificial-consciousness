@@ -41,7 +41,8 @@ def utf8_server(runner, model, checkpoint, tokenizer):
         reservation.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
-    command = [str(runner.with_name("cognia_transformer_serve.exe")), str(model), str(checkpoint),
+    server_name = runner.name.replace("_run", "_serve")
+    command = [str(runner.with_name(server_name)), str(model), str(checkpoint),
                "--network", "AmyLanguage", "--host", "127.0.0.1", "--port", str(port)]
     if tokenizer:
         command.extend(["--tokenizer", str(tokenizer)])
@@ -110,6 +111,7 @@ def main():
     parser.add_argument("--position-width", type=int, choices=POSITION_BPE_MODELS, default=32)
     parser.add_argument("--known-count", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--transport", choices=("http", "cli"), default="http")
+    parser.add_argument("--cuda", action="store_true", help="Use the Cognia CUDA generator.")
     args = parser.parse_args()
     if args.compact_chat and not args.chat_format:
         parser.error("--compact-chat requires --chat-format")
@@ -120,7 +122,8 @@ def main():
     if args.suite == "home" and args.split != "test":
         parser.error("Only --suite position supports custom splits.")
     checkpoint = args.checkpoint.resolve(strict=True)
-    runner = (args.bin_dir / "cognia_transformer_run.exe").resolve(strict=True)
+    runner_name = "cognia_transformer_run_cuda.exe" if args.cuda else "cognia_transformer_run.exe"
+    runner = (args.bin_dir / runner_name).resolve(strict=True)
     if args.position_width != 32 and not args.position_tokenizer:
         parser.error("--position-width 64 requires a position tokenizer")
     if args.position_tokenizer:
