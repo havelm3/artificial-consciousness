@@ -608,6 +608,23 @@ scénách lekce, 0/3 na oddělené validaci lekce a 0/34 na širší
 validaci. Pro další výuku ponechávám kompaktní formát s původním
 checkpointem a výsledek plného formátu uchovávám pro srovnání.
 
+### 4. prosince 2026 Delší okno v kompaktním dialogu
+
+Zkoušel jsem, zda okno 80 tokenů pomůže spojit příslušnou scénu
+s dokončením celé krátké odpovědi. Přidal jsem tři původní příklady,
+po jednom na odpověď, bez nových slovních tvarů v lekci. Audit
+nenašel chyby ani přesný překryv. Lekce má 37 scén a 90 tvarů.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 10 kroků
+s rychlostí 0,0007 a seedem 23. Manifest je v adresáři
+d965688a13f946c09dbcf96a675b4de6 a verze dat je 14990917847916469363.
+Oba modely měly 11/37 na známých scénách a 1/3 na oddělené validaci
+lekce. Na širší validaci získal kandidát 11/34 oproti 6/34, ale
+všechny správné odpovědi byly „Nevím“. Na známých polohách má
+0/26 v lekci a 0/23 na širší validaci. Vyšší součet tedy neprokazuje
+lepší určování polohy. Kandidáta ponechávám pro srovnání a navážu
+z referenčního checkpointu.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
