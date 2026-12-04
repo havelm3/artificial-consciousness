@@ -3035,6 +3035,31 @@ ze 4/8 na 3/8, oddělená lekce hrnku ze 2/3 na 1/3.
 Kandidát měl 116/160 na známých scénách hrnku.
 Výchozí checkpoint ponechávám. Test se nepoužil.
 
+### Záměr, skutečný přesun a plná tréninková sada
+
+Přidal jsem šest scén, v nichž se skutečný přesun liší
+od původního záměru. Propojují zásuvku a krabici
+s hrnkem, ručníkem a předměty z předsíně. Audit proti
+1003 záznamům nenašel chyby, varování ani přesné
+překryvy. Sada má 831 tréninkových a 143 validačních scén.
+
+Lokální výběr `mixed-full-home-2220` použil všech 831
+tréninkových scén. CUDA běh `7a43d35ca6544195a2c446b9d8bb59e1`
+navázal na `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Použil verzi dat 7736593999407351875, 450 kroků, okno 128,
+dávku 2, rychlost 0,000012, seed 23 a 78 oken z 95
+starších validačních scén. Ztráta klesla z 0,440076
+na 0,268880.
+
+Reference dosáhla 73/143, kandidát 71/143. U zásuvky
+skóre stouplo z 1/4 na 2/4, kandidát navíc správně
+našel nůžky po vyjmutí na stole. Miska a kelímek
+stouply z 2/12 na 3/12, časové scény ze 4/8 na 5/8
+a krabice zůstala na 7/16. Oddělená lekce hrnku měla
+2/3, na známých scénách kandidát dosáhl 121/160.
+Výchozí checkpoint ponechávám podle širší validace.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
