@@ -1574,6 +1574,49 @@ Referencí pro další výuku zůstává
 Další výběr má spojit procvičování věšáku s opakováním kapesníku
 a hrnku. Test se nepoužil.
 
+### 4. prosince 2026 Věšák a opakování starších odpovědí
+
+Zkoušel jsem rozšířit znalost věšáku při opakování kapesníku
+a hrnku. Přidal jsem 12 původních scén. Šest se ptá na čepici,
+po dvou na hrnek a kapesník a po jedné na klíče a ručník.
+Audit nenašel chyby, varování ani překryv. Všechny slovní tvary
+jsou z dosavadního slovníku. Sada má 511 tréninkových scén.
+
+Lokální výběr `mixed-hat-review-1854` přidal všech 12 nových
+scén k předchozím 235. Obsahuje 64 scén s hrnkem, 44 s ručníkem,
+37 s brýlemi, 36 s klíči, 24 s kostkou, 22 s čepicí a 20
+s kapesníkem. Oba CUDA běhy vycházejí z ověřeného checkpointu
+`mixed-review-1839/export-0.00012/language.ctm`. Použily
+880 kroků, okno 128, dávku 2 a seed 23.
+
+U sondy jsem doplnil opakování greedy generování s kratším limitem,
+pokud HTTP server odmítne výstup s neúplným znakem UTF-8. Při
+neplatné sekvenci uvnitř výstupu použije sonda místní CLI.
+Obě odchylky jsou označené v reportu. Předchozí odmítnutý běh
+`fc4923cb3b834f0c8e99457696746f93` nyní dokončil širší validaci
+s 22/47, včetně jedné přesné první věty při limitu 31. Výchozí
+checkpoint na stejné sadě potvrdil 25/47.
+
+Verze dat je 13743507815452637662. Výchozí ztráta byla 0,715
+a skóre 88/118, 2/3 a 25/47. Běh
+`014bfdc87885415c83e87441f4f2e18e` s rychlostí 0,00009 měl
+ztrátu 0,443 a skóre 88/118 na známé lekci, 2/3 na oddělené
+validaci hrnku a 25/47 v celé validaci. U jedné otázky na čepici
+přešla sonda na CLI a odpověď byla chybná. Běh
+`e516a568741b4e5893864344b4767d67` s rychlostí 0,00014 měl
+ztrátu 0,444 a skóre 88/118, 2/3 a 24/47. Dvě odpovědi o věšáku
+byly správné po zkrácení limitu na 31.
+
+Pomalejší měl v celé validaci hrnek 6/12, ručník 7/12, kostku 3/7,
+brýle 1/3, klíče 4/5, kapesník 3/4 a čepici 1/4. Rychlejší měl
+5/12, 6/12, 2/7, 1/3, 3/5, 3/4 a 4/4. Reference měla 5/12, 8/12,
+3/7, 1/3, 4/5, 3/4 a 1/4. Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-review-1839/export-0.00012/language.ctm`.
+Rychlejší kandidát slouží ke srovnání, protože zvládl obě polohy
+čepice, ale ztratil některé odpovědi o ručníku, kostce a klíčích.
+Další výběr má připomenout starší úlohy v situacích s čepicí.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

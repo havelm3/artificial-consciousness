@@ -66,19 +66,30 @@ def utf8_server(runner, model, checkpoint, tokenizer):
 
 
 def generate(prompt, runner, model, checkpoint, tokenizer, url):
+    utf8_fallback = False
     if url:
-        data = json.dumps({"prompt": prompt, "max_new_tokens": 32, "mode": "greedy"}).encode("utf-8")
-        request = urllib.request.Request(url + "/generate", data=data,
-                                         headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(request, timeout=15) as response:
-                result = json.load(response)
-        except urllib.error.HTTPError as error:
-            # Cognia uses 409 for model context overflow.
-            if error.code == 409:
-                return "", "context_overflow"
-            raise
-        return result["text"].strip(), result["stop_reason"]
+        for limit in range(32, 28, -1):
+            data = json.dumps({"prompt": prompt, "max_new_tokens": limit, "mode": "greedy"}).encode("utf-8")
+            request = urllib.request.Request(url + "/generate", data=data,
+                                             headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(request, timeout=15) as response:
+                    result = json.load(response)
+            except urllib.error.HTTPError as error:
+                if error.code == 409:
+                    return "", "context_overflow"
+                if error.code == 400:
+                    details = error.read()
+                    incomplete = b"incomplete UTF-8 string" in details
+                    if incomplete and limit > 29:
+                        # Stop before the partial character to preserve the greedy prefix.
+                        continue
+                    if incomplete or b"invalid UTF-8 byte" in details:
+                        utf8_fallback = True
+                        break
+                raise
+            status = result["stop_reason"] if limit == 32 else f"utf8_retry_{limit}"
+            return result["text"].strip(), status
     command = [str(runner), prompt, "32", "--model", str(model),
                "--network", "AmyLanguage", "--artifact", str(checkpoint)]
     if tokenizer:
@@ -92,7 +103,7 @@ def generate(prompt, runner, model, checkpoint, tokenizer, url):
     lines = result.stdout.decode("utf-8", errors="replace").splitlines()
     if not lines or not lines[-1].startswith("stop="):
         raise RuntimeError("Unexpected output from Cognia generation.")
-    return "\n".join(lines[:-1]).strip(), lines[-1]
+    return "\n".join(lines[:-1]).strip(), "utf8_cli_fallback" if utf8_fallback else lines[-1]
 
 
 def main():
