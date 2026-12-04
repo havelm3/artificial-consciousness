@@ -1,4 +1,4 @@
-# Vývojový deník Amy
+# Laboratorní deník Amy
 
 Amy se učí rozeznávat jednoduché situace a odpovídat česky. Její vývoj
 sledujeme od prvních senzorických pokusů po schopnost použít naučenou
@@ -503,11 +503,14 @@ měření pro další výuku s novými vahami. Další iterace začíná z tohot
 checkpointu a zůstává u hrnku. Při pozdějším přechodu k další doméně
 budu měřit i dříve procvičené dovednosti.
 
-## Co zachycovat při dalším pokusu
+## Co zachycovat při každém pokusu
 
-U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
-výsledek a rozhodnutí pro další běh. Uvést, zda scénu model znal, potkal
-v jiném znění, nebo ji viděl poprvé. Pokud se změní způsob měření,
-zopakovat srovnání na stejném checkpointu a zachovat oba záznamy.
+Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
+výchozí checkpoint, verzi a velikost dat a identifikátor manifestu
+s parametry běhu. Výsledky uvést zvlášť pro známé a oddělené scény
+i dříve vyučované domény. Zaznamenat také regresi, neúspěšný výsledek
+nebo běh bez uloženého checkpointu a rozhodnutí pro další iteraci.
+Pokud se změní způsob měření, zopakovat srovnání na stejném checkpointu
+a zachovat oba záznamy. Samotná kontrola stavu běhu patří do technického logu.
 Technické parametry a podmínka pro přechod k další doméně jsou
 v [implementačním plánu](IMPLEMENTATION_PLAN.md).
