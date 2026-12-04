@@ -74,6 +74,11 @@ kde údaj chyběl. Na nové scéně bez údaje stále minula správnou odpověď
 Potvrdilo se, že v tomto formátu si dokáže nejistotu zapamatovat. Zbývá
 ověřit její použití při jiném znění a zlepšit odpovědi pro dřez.
 
+V dalším běhu se poprvé podařilo přenést „Nevím“ i na oddělenou scénu.
+Amy zvládla dvě ze tří validačních odpovědí a na známých scénách odpověděla
+správně častěji i u dřezu. Zároveň minula obě dříve používané parafráze.
+Při výběru dalšího checkpointu proto budeme sledovat obě sady společně.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

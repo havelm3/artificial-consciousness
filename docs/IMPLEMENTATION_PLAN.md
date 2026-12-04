@@ -196,6 +196,9 @@ z 0/7 na 1/7. Jde o známé tréninkové scény.
 Dalších 40 kroků ve stejném formátu zvýšilo známé odpovědi na 13/19.
 „Na stole“ zůstalo 6/6, „Ve dřezu“ 1/6 a „Nevím“ stouplo na 6/7.
 Na oddělené validaci zůstalo 1/3 a na parafrázích 1/2.
+Po dalších 40 krocích se známé scény zlepšily na 15/19 (stůl 6/6,
+dřez 3/6, „Nevím“ 6/7). Validace se zlepšila na 2/3 včetně „Nevím“.
+Parafráze naopak klesly na 0/2. Oddělený test domény zatím čeká.
 Diagnostika `probe_position_choices.py --cup --compact-chat` s odpovídajícím
 tokenizérem a šířkou 64 dala 1/3 při přímém pořadí odpovědí a 2/3 po odečtení
 skóre otázky bez scény. Korekce vrátila „Nevím“ u chybějícího údaje.
