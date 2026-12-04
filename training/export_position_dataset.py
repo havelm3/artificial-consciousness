@@ -8,7 +8,7 @@ from czech_words import word_forms
 from home_position import (
     CUP_QUESTION, POSITION_CASES, POSITION_CONTRAST_RANGES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
     POSITION_BATHROOM_TRAIN_RANGE, POSITION_INFERENCE_TRAIN_RANGE, POSITION_TIME_RANGES, position_prompt,
-    POSITION_ROOM_MOVE_RANGES,
+    POSITION_ROOM_MOVE_RANGES, POSITION_RETURN_RANGES,
 )
 
 
@@ -58,6 +58,8 @@ def export():
                 skills.append("track_location_over_time")
             if index in POSITION_ROOM_MOVE_RANGES.get(split, ()):
                 skills.append("track_move_between_rooms")
+            if index in POSITION_RETURN_RANGES.get(split, ()):
+                skills.append("track_return_to_previous_location")
             if difficulty == "multi-object":
                 skills.append("track_multiple_objects")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split

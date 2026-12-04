@@ -2263,6 +2263,37 @@ Výchozí checkpoint ponechávám. Další pokus má zkusit
 scény s návratem předmětu zpět na dřívější místo
 a cíleně přeměřit, zda Amy sleduje pořadí změn.
 
+### 4. prosince 2026 Návrat na dřívější místo
+
+Přidal jsem šest původních tréninkových scén s hrnkem,
+ručníkem a kostkou a čtyři samostatné validační
+s hrnkem a ručníkem. Předmět se po přesunu vrací zpět.
+Všechny tvary jsou známé. Kontrola všech deseti scén
+a audit proti 783 starším záznamům nenašly chyby, varování
+ani přesné překryvy. Sada má 679 tréninkových a 79
+validačních scén.
+
+Lokální výběr `mixed-return-2034` přidal šest scén k 361.
+CUDA běh `9389c7a22469464fb5a9bb24f7ed8277` navázal na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Použil
+verzi dat 4674376254870634687, 220 kroků, okno 128,
+dávku 2, rychlost 0,000015 a seed 23. Validační ztráta
+na původních 67 scénách klesla z 0,853 na 0,842.
+
+Reference měla 46/79, kandidát 44/79. Oba zvládli
+4/4 u nových návratů, 2/4 u starších přesunů mezi
+místnostmi a 2/3 v oddělené lekci hrnku. Na 138 nejstarších
+známých scénách hrnku stoupl počet zásahů ze 101 na 104.
+Na šesti pozdějších měl kandidát 4/6. Ve starší části
+klesl ručník ze 7/12 na 6/12 a časové scény z 5/8
+na 4/8. Hrnek zůstal na 6/12, kostka na 2/7 a starší
+scény se žínkou na 0/4. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Při návratu mohlo stačit
+vybrat první zmíněnou polohu. Další ověření má porovnat
+scény se stejnou výchozí polohou, které skončí na
+různých místech podle pořadí přesunů.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
