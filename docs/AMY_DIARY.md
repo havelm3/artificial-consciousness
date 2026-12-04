@@ -984,6 +984,42 @@ v žádné dvojici. Test se nepoužil. Referenční checkpoint ponechávám.
 Další kapacitní pokus má cílit přímo na správný první token a měřit
 jeho volbu podle kontextu odděleně od dokončení odpovědi.
 
+### 4. prosince 2026 Trénink pouze prvního tokenu odpovědi
+
+Zkoušel jsem, zda Amy rozliší uvedené polohy, když se tréninková
+ztráta soustředí na výběr prvního tokenu. Přidal jsem tři původní
+scény. Audit nenašel chyby, varování ani překryv. Lekce má 82 scén
+a 112 slovních tvarů. Přibylo „děda“, známé z širších dat. Celý
+tréninkový split má 317 scén.
+
+Lokálně sestavený trenér `starter-first-target-1725` při nastavení
+`AMY_FIRST_ANSWER_TARGET_ONLY=1` ponechal celou sekvenci v kontextu.
+Tréninkovou ztrátu počítal jen na prvním tokenu odpovědi každé scény.
+Validační ztrátu počítal z celé odpovědi včetně koncové značky.
+Použil stejných 39 scén z výběru `starter-location-contrast-1718`
+jako předchozí pokus, aby šlo srovnat masku ztráty při stejných
+datech. Nové scény byly součástí rozšířené sondy lekce.
+
+Běh 9b2d8f72b4a5407da9e7a03743dd5911 vyšel z checkpointu
+55ea6159f225432f8660f6d8724d1e1f. Manifest uvádí 10 kroků, okno 112,
+dávku 2, rychlost 0,001 a seed 23. Verze dat je 15048964070274542191.
+Validační ztráta vzrostla z 2,836 na 3,325 a trenér kandidáta odmítl.
+Diagnostický export vah umožnil skóre změřit. Přesné první odpovědi
+klesly z 23/82 na 0/82 na celé lekci, z 1/3 na 0/3 na oddělené
+validaci a z 6/34 na 0/34 v širší validaci. Kontrola s celou
+odpovědí na stejné 39členné sadě předtím měla 0/79, 0/3 a 0/34.
+V diagnostické sondě 12 scén měl kandidát ve všech případech
+nejvýše „Na“, stejně jako kontrola. Žádná dvojice neobrátila
+pořadí obou poloh ve správném směru. Test se nepoužil.
+
+Na samotných 39 tréninkových scénách první token odpovídal cíli
+v 19 případech u reference a ve 13 u kandidáta. Kandidát zvolil
+„Na“ ve všech 39 případech. Referenční checkpoint ponechávám.
+Po krátkých pokusech dává smysl jeden delší běh na malé vyvážené
+skupině s jednoduchým popisem. Nejdřív má ukázat, zda lze naučit
+výběr správné odpovědi na opakovaných příkladech, a potom se změří
+přenos na stávající oddělené validaci.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
