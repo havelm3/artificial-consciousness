@@ -229,6 +229,15 @@ referenční checkpoint e2ae791647024a1598ce77da5fc967cc vybraly správně
 měření. Výsledek souhlasí s volnou odpovědí. Pro další výuku tak
 zůstává cílem lepší rozlišení polohy od chybějícího údaje.
 
+Zkusil jsem také 72 kroků od náhodné inicializace na 56 scénách
+s hrnkem se stávajícím tokenizerem a šířkou 64. Otázkou bylo,
+zda lze na rozšířené sadě rychle získat použitelné odpovědi bez
+starších vah. Po tomto rozpočtu měl kandidát
+622a69c8712649ba8d23d4f23e17d71d přesnost 0/56 v tréninkové sondě,
+0/7 na validaci a 0/2 u parafrází, i když ztráta klesla.
+Pro další krátké běhy ponechávám trénink z ověřeného checkpointu.
+Delší trénink od nuly tento pokus neověřil.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
