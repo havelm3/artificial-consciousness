@@ -1501,6 +1501,42 @@ Zachoval kapesník a obnovil přesnost hrnku a klíčů. Další lekce
 může přidat čepici a propojit ji s těmito známými předměty.
 Test se nepoužil.
 
+### 4. prosince 2026 Čepice na lavici a na věšáku
+
+Zkoušel jsem rozšířit učení na polohu čepice a přitom zachovat
+starší předměty. Přidal jsem 12 původních tréninkových scén.
+Osm se ptá na čepici, po čtyřech na lavici a věšák. Zbývající
+čtyři připomínají klíče, kapesník, hrnek a ručník. Čtyři nové
+scény s čepicí slouží pouze k validaci. Audit 16 nových příkladů
+nenašel chyby, varování ani překryv. Všechny slovní tvary jsou
+z dosavadního slovníku. Sada má 487 tréninkových a 47 validačních scén.
+
+Lokální výběr `mixed-hat-1844` přidal všech 12 nových tréninkových
+scén k předchozím 211. Obsahuje 61 scén s hrnkem, 42 s ručníkem,
+36 s brýlemi, 34 s klíči, 24 s kostkou, 18 s kapesníkem a osm
+s čepicí. Oba CUDA běhy vycházejí z ověřeného checkpointu
+`mixed-review-1839/export-0.00012/language.ctm`. Použily
+650 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 9315126715713972281. Výchozí ztráta na rozšířené
+validaci byla 0,715. Výchozí checkpoint měl 85/115 na známém hrnku,
+2/3 na oddělené validaci lekce a 25/47 v celé validaci. Běh
+`aabe6b8073834340810f3fa512515a7c` s rychlostí 0,0001 měl
+ztrátu 0,539 a skóre 88/115, 1/3 a 23/47. Běh
+`7a38d1f300484ec6894d6b87c9adff83` s rychlostí 0,00015 měl
+ztrátu 0,546 a skóre 84/115, 1/3 a 20/47.
+
+V celé validaci měla reference hrnek 5/12, ručník 8/12, kostku 3/7,
+brýle 1/3, klíče 4/5, kapesník 3/4 a čepici 1/4. Pomalejší měl
+4/12, 7/12, 3/7, 1/3, 3/5, 3/4 a 2/4. Rychlejší měl 4/12, 6/12,
+2/7, 1/3, 2/5, 3/4 a 2/4. Oba kandidáti našli čepici v obou
+scénách na lavici. Ani jeden ji zatím nenašel na věšáku.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-review-1839/export-0.00012/language.ctm`.
+Další výběr má zvýšit zastoupení čepice na věšáku a zachovat
+opakování hrnku, ručníku a klíčů. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
