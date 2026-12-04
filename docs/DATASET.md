@@ -91,11 +91,12 @@ Začni kombinováním známých slov. Nové slovo přidej, když má jasnou
 roli v dané lekci, a procvič ho v několika různých situacích.
 Chroma slouží jako inspirace pro styl krátkých výměn.
 
-Postup k další doméně zvaž, až Amy prokáže přenos ve stávající doméně
-a několik dalších iterací už nepřinese měřitelný posun. Při výběru
-další lekce zohledni i chyby u starších úloh. Na stejných validačních
-sadách měř případné zlepšení i propad. Test použij až na vybraný
-checkpoint. Původní šestice zůstává historickou sondou pro srovnání.
+Pravidelně zařazuj blízká domácí témata i při chybách. Lekce
+`--position-skill bathroom_towel` přidává polohu ručníku u umyvadla
+a na pračce a vrací hrnek do společných scén. Při dalších lekcích
+opakuj starší vztahy v nových situacích. Na stejných oddělených
+validačních scénách měř nové i starší dovednosti. Test použij až
+na vybraný checkpoint. Původní šestice slouží historickému srovnání.
 
 ## Hugging Face
 

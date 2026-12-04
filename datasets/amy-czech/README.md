@@ -31,9 +31,9 @@ Současná doména je `home-location`.
 | Úroveň | Trénink | Validace | Test | Parafráze |
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
-| `context` | 232 | 21 | 21 | 0 |
+| `context` | 240 | 21 | 21 | 0 |
 | `multi-object` | 39 | 6 | 6 | 0 |
-| **Celkem** | **327** | **34** | **33** | **2** |
+| **Celkem** | **335** | **34** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
@@ -60,6 +60,8 @@ Všechny tvary v tomto bloku už byly v původním tréninkovém splitu.
 `starter_cup` označuje část tohoto bloku pro první lekci s hrnkem.
 `infer_cup_location` označuje tematické tréninkové scény, v nichž
 Amy odvozuje polohu hrnku nebo uvede jeho poslední známou polohu.
+`bathroom_towel` označuje tréninkové scény s ručníkem v koupelně
+a propojení s dříve procvičovaným hrnkem.
 Odpovědi na známé tréninkové příklady měří vybavení naučené odpovědi.
 Přenos měříme na oddělených situacích nebo formulacích. Samotná shoda
 odpovědi nedokládá interní postup modelu.

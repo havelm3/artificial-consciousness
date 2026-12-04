@@ -65,7 +65,7 @@ lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
 
 V prvním měření měla lekce `poloha-doma` 41 tréninkových, 7 validačních
-a 6 testovacích scén. Aktuální sada má 327 tréninkových, 34 validačních
+a 6 testovacích scén. Aktuální sada má 335 tréninkových, 34 validačních
 a 33 testovacích scén. Sonda při testu uvádí skóre celé sady a zvlášť
 vyhodnocuje bránu na původních šesti scénách.
 Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
@@ -91,8 +91,8 @@ průběžné volby při tréninku používat validační sadu. Samotný pokles z
 bránu nesplňuje.
 
 Nová řada má vlastní postup od náhodných vah popsaný v [datovém plánu](DATASET.md).
-Přechod k další doméně vychází z prokázaného přenosu a následné stagnace.
-Po přechodu se průběžně ověřují i dříve vyučované domény.
+V nové řadě pravidelně přidáváme blízká témata i při chybách.
+Nová témata propojujeme s dříve vyučovanými a průběžně měříme obojí.
 
 Po přidání 12 jednotlivě psaných scén proběhlo 32 kroků s tréninkem
 úseků odpovědí. Na čtyřech validačních scénách zůstala přesnost 0/4.

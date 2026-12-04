@@ -1045,6 +1045,27 @@ ve všech šesti generoval opakovaný fragment „Ve d“. Test se
 nepoužil. Referenční checkpoint ponechávám. Další tematický pokus
 má zkusit kratší scény s jedinou stopou a doptání, když stopa chybí.
 
+### 4. prosince 2026 Rozšíření témat na koupelnu
+
+Výuka se rozšířila na ručník u umyvadla a na pračce. Šest původních
+scén procvičuje nové vztahy a dvě vracejí do hry hrnek. Audit osmi
+scén nenašel chyby, varování ani překryv. Všechny slovní tvary jsou
+z dosavadní tréninkové slovní zásoby. Celý tréninkový split má 335 scén.
+
+Běh 5519108c80a249a4879ce21f4e610cb6 vyšel z checkpointu
+55ea6159f225432f8660f6d8724d1e1f. Manifest uvádí výběr
+`bathroom_towel`, 7 kroků, okno 112, dávku 2, rychlost 0,0005
+a seed 23. Témata budeme přidávat průběžně a chyby z dřívějších
+lekcí použijeme při tvorbě dalších scén.
+
+Verze dat je 1108023995735194199. Validační ztráta klesla z 2,836
+na 2,583. Přesné odpovědi klesly z 23/94 na 0/94 na známých scénách
+s hrnkem, z 1/3 na 0/3 na oddělené validaci lekce a z 6/34 na 0/34
+v širší validaci. V širší validaci ručník klesl ze 4/12 na 0/12
+a hrnek ze 2/12 na 0/12. Test se nepoužil. Referenční checkpoint
+ponechávám. Další lekce má kombinovat scénky z kuchyně a koupelny,
+aby Amy při učení o ručníku dál procvičovala i dřívější vztahy.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

@@ -11,8 +11,8 @@ checkpointu. Pro srovnání použij stejný tokenizer, formát a validační son
 
 V nové řadě Amy začni s lekcí `starter_cup` a navazuj jen na její
 nové checkpointy. Přidávej v každé iteraci malé ověřené várky vlastních
-scén. Při doloženém přenosu a opakované stagnaci zkus další podobnou
-doménu. Před změnou i po ní přeměř předchozí domény na stejných
+scén. Pravidelně přidávej podobná domácí témata i při chybách.
+Před změnou i po ní přeměř předchozí domény na stejných
 validačních scénách. Dosavadní šestici z původní řady zachovej pro
 historické srovnání. Přehled experimentu je v `docs/DATASET.md`.
 
@@ -27,7 +27,7 @@ historické srovnání. Přehled experimentu je v `docs/DATASET.md`.
    slovosledem a okolními detaily. Ověř překryv se všemi oddělenými sadami
    a pročti každý nový příklad. Pro audit JSONL použij dostupný skill
    `validate-cognia-datasets`.
-3. V aktuální lekci upřednostni tematický blok `infer_cup_location`.
+3. Propoj nový blok `bathroom_towel` s dosavadní lekcí o hrnku.
    U otázky „Kde je hrnek?“ procvič odvození polohy ze zájmen, přesunů
    a toho, které předměty zůstaly na místě. Pokud známe jen poslední
    polohu, odpověď může uvést „Naposledy byl…“. Když chybí i použitelná
