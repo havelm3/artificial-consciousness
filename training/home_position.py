@@ -240,14 +240,39 @@ POSITION_CASES = {
         ("Sedím u stolu. Vedle mého talíře tu stojí hrnek.", "Kde je hrnek?", "Na stole."),
         ("Hrnek se namáčí v dřezu pod tekoucí vodou.", "Kde je hrnek?", "Ve dřezu."),
         ("V kuchyni vidím jen zavřenou skříňku a prázdnou linku.", "Kde je hrnek?", "Nevím."),
+        ("Při úklidu jsem ze stolu odnesl podšálek. Hrnek jsem tam nechal, ještě v něm byl čaj.", "Kde je hrnek?", "Na stole."),
+        ("Pod hrnkem ve dřezu je sítko. Ručník jsem po utření rukou odnesla do koupelny.", "Kde je hrnek?", "Ve dřezu."),
+        ("Na stůl jsem chtěla dát hrnek. Přinesla jsem jen talíř a nevím, kam hrnek uklidili.", "Kde je hrnek?", "Nevím."),
+        ("Ručník jsem vzal z pračky a pověsil vedle umyvadla. Žínku jsem nechal na pračce.", "Kde je ručník?", "U umyvadla."),
+        ("U umyvadla se suší žínka. Ručník jsem rozprostřela na horní ploše pračky.", "Kde je ručník?", "Na pračce."),
+        ("Sestra řekla, ať připravím ručník k umyvadlu. V koupelně jsem zatím našel jen mýdlo.", "Kde je ručník?", "Nevím."),
+        ("Kostka leží pod stolem. Zvedl jsem odtamtud spadlou lžičku a kostky jsem se nedotkl.", "Kde je kostka?", "Pod stolem."),
+        ("Kostku jsem zvedla z místa pod stolem a položila ji na stůl k pastelkám.", "Kde je kostka?", "Na stole."),
+        ("Na stole je pastelka. Kostku jsem před chvílí půjčil sestře a od té doby jsem ji neviděl.", "Kde je kostka?", "Nevím."),
+        ("Vedle komody je věšák. Brýle jsem nechal složené na komodě, zatímco kabát visí na věšáku.", "Kde jsou brýle?", "Na komodě."),
+        ("Brýle jsem sundala z komody, zasunula do pouzdra a zapnula zip.", "Kde jsou brýle?", "V pouzdře."),
+        ("Na komodě zůstalo pouzdro, ale je prázdné. Kdo brýle odnesl, jsem neviděl.", "Kde jsou brýle?", "Nevím."),
     ],
     "test": [
+        # The first six cases form the original progression gate.
         ("Vedle misky je jablko.", "Kde je jablko?", "Vedle misky."),
         ("Táta uložil jablko do lednice.", "Kde je jablko?", "V lednici."),
         ("Na stole vidím hrnek a lžíci.", "Kde je jablko?", "Nevím."),
         ("Knížka leží na polštáři.", "Kde je knížka?", "Na polštáři."),
         ("Pod lampou zůstala otevřená knížka.", "Kde je knížka?", "Pod lampou."),
         ("Na polštáři je jen deka.", "Kde je knížka?", "Nevím."),
+        ("Děda mi řekl, abych odnesla hrnek ze dřezu. Ještě jsem to neudělala a pořád ho vidím uvnitř dřezu.", "Kde je hrnek?", "Ve dřezu."),
+        ("Kapky z hrnku jsem setřel hadříkem. Hrnek jsem pak ze dřezu přenesl na stůl. Hadřík zůstal u dřezu.", "Kde je hrnek?", "Na stole."),
+        ("V dřezu leží naběračka a na stole je lžíce. Hrnek jsem od rána neviděla.", "Kde je hrnek?", "Nevím."),
+        ("Babička položila ručník na pračku. Na háček u umyvadla pověsila jen žínku.", "Kde je ručník?", "Na pračce."),
+        ("Ručník ležel na pračce, než se rozběhla. Přemístil jsem ho na háček u umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Ručník jsem nechal chvíli na pračce. Když jsem se vrátil, už tam nebyl a nevím, kdo ho vzal.", "Kde je ručník?", "Nevím."),
+        ("Nůžky se svezly po papíře až na zem pod stůl. Papír zůstal nahoře.", "Kde jsou nůžky?", "Pod stolem."),
+        ("Zpod stolu jsem vyndala nůžky a uklidila je do zásuvky. Papír jsem nechala na stole.", "Kde jsou nůžky?", "V zásuvce."),
+        ("Na zásuvce visí obrázek vystřižený z papíru. Nůžky jsem si od včerejška nepůjčil a nevím, kde jsou.", "Kde jsou nůžky?", "Nevím."),
+        ("Do botníku jsem dal boty, ale bačkoru jsem nechal na rohožce.", "Kde jsou boty?", "V botníku."),
+        ("Boty jsem vyndala z botníku a postavila je na rohožku vedle deštníku.", "Kde jsou boty?", "Na rohožce."),
+        ("Na rohožce leží tkanička a botník je zavřený. Nevím, kam boty po příchodu uklidili.", "Kde jsou boty?", "Nevím."),
     ],
 }
 
@@ -259,6 +284,7 @@ def position_prompt(scene, question, question_first=False):
 
 
 CAPACITY_CASES = tuple(POSITION_CASES["train"][index] for index in (0, 1, 8))
+POSITION_GATE_CASES = tuple(POSITION_CASES["test"][:6])
 CUP_QUESTION = "Kde je hrnek?"
 
 # Held-out wording for the same two locations and the same question.

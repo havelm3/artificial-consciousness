@@ -13,7 +13,8 @@ from contextlib import contextmanager, nullcontext
 from uuid import uuid4
 
 from home_position import (
-    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_PARAPHRASES, position_chat_prompt, position_prompt,
+    CAPACITY_CASES, CUP_QUESTION, POSITION_CASES, POSITION_GATE_CASES, POSITION_PARAPHRASES,
+    position_chat_prompt, position_prompt,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,16 +151,20 @@ def main():
     if args.suite == "position" and args.split == "test":
         unknown = []
         by_question = {}
-        for (_, question, answer), row in zip(POSITION_CASES["test"], rows):
+        gate_rows = rows[:len(POSITION_GATE_CASES)]
+        for (_, question, answer), row in zip(POSITION_GATE_CASES, gate_rows):
             if answer == "Nevím.":
                 unknown.append(row["target_present"])
             else:
                 by_question.setdefault(question, []).append(row["target_present"])
-        passed = matches >= 5 and len(unknown) == 2 and all(unknown) and any(
+        gate_matches = sum(row["target_present"] for row in gate_rows)
+        passed = gate_matches >= 5 and len(unknown) == 2 and all(unknown) and any(
             len(pair) == 2 and all(pair) for pair in by_question.values()
         )
         report["position_gate_passed"] = passed
-        print(f"Position test gate passed: {passed}")
+        report["position_gate_matches"] = gate_matches
+        report["position_gate_total"] = len(gate_rows)
+        print(f"Position test gate passed: {passed} ({gate_matches}/{len(gate_rows)})")
     if args.suite == "position":
         by_answer = {}
         for row in rows:

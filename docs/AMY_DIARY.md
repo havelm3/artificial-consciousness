@@ -326,6 +326,18 @@ do dvou skupin zaměřených na sledování více předmětů. Audit nenašel
 chyby, duplicity ani přesný překryv se stávajícími sadami. Dopad na
 odpovědi Amy tato iterace zatím neměřila.
 
+Rozšířil jsem oddělené měření o 12 validačních a 12 testovacích scén.
+Každá nová sada má čtyři skupiny po třech scénách. V každé má hledaný
+předmět dvě různé známé polohy a jeden případ bez známé polohy.
+Příklady zahrnují přesuny, nedokončené pokyny a další předměty v popisu.
+Audit nenašel chyby, duplicity ani přesný překryv mezi sadami.
+
+Referenční checkpoint e2ae791647024a1598ce77da5fc967cc dosáhl 5/19
+na validaci a 1/18 na testu. Při chybějícím údaji měl 4/6 na validaci
+a 1/6 na testu. Při známé poloze měl 1/13 na validaci a 0/12 na testu.
+Původní šestice pro postup dala 1/6. Při dalších volbách v tréninku
+používám validaci. Test zůstává oddělený pro ověření výsledku.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný

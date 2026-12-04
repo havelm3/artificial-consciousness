@@ -64,7 +64,10 @@ Aktuální revize má 289 příkladů. Věty a dialogy v dětských a domácích
 lekcích jsou psané jednotlivě. Generátor je řadí do lekcí, kontroluje
 duplicity a zapisuje hashe. Měření níže pocházejí ze starších revizí dat.
 
-Lekce `poloha-doma` má 41 tréninkových, 7 validačních a 6 testovacích scén.
+V prvním měření měla lekce `poloha-doma` 41 tréninkových, 7 validačních
+a 6 testovacích scén. Aktuální sada má 223 tréninkových, 19 validačních
+a 18 testovacích scén. Sonda při testu uvádí skóre celé sady a zvlášť
+vyhodnocuje bránu na původních šesti scénách.
 Otázka se u testovacích předmětů opakuje při jiné poloze i při chybějícím
 pozorování. Scény jsou zatím popsané textem. Při 100 krocích, rychlosti
 0,001 a okně 48 klesla validační ztráta z 5,556 na 3,927. Sonda
