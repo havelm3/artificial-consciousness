@@ -2,7 +2,7 @@
 
 # Each entry contains an observation, a question, and the expected short answer.
 POSITION_CONTRAST_RANGES = {
-    "train": range(223, 535),
+    "train": range(223, 547),
     "validation": range(25, 34),
     "test": range(24, 33),
 }
@@ -552,6 +552,18 @@ POSITION_CASES = {
         ("Žínka se suší na pračce. Ručník visí na háčku vedle umyvadla.", "Kde je ručník?", "U umyvadla."),
         ("V koupelně zůstala žínka na pračce. Hrnek je ve dřezu v kuchyni.", "Kde je hrnek?", "Ve dřezu."),
         ("Žínka je u umyvadla. Čepici jsem nechala na věšáku vedle kabátu.", "Kde je čepice?", "Na věšáku."),
+        ("Po sprše zůstala žínka u umyvadla. Ručník jsem složila na pračce.", "Kde je žínka?", "U umyvadla."),
+        ("Žínka se suší na pračce. U umyvadla jsem nechala jen kelímek.", "Kde je žínka?", "Na pračce."),
+        ("Na pračce leží ručník. Žínka visí u umyvadla vedle kelímku.", "Kde je žínka?", "U umyvadla."),
+        ("Žínka byla u umyvadla. Teď leží na pračce, kde je ručník.", "Kde je žínka?", "Na pračce."),
+        ("U umyvadla je ručník. Žínka, která tam byla ráno, je teď na pračce.", "Kde je žínka?", "Na pračce."),
+        ("Žínka visí tam, kde stojí kelímek. Kelímek stojí u umyvadla.", "Kde je žínka?", "U umyvadla."),
+        ("Z pračky jsem vzala ručník. Žínka je ještě tam.", "Kde je žínka?", "Na pračce."),
+        ("Ručník je na pračce. Žínka už se suší u umyvadla.", "Kde je žínka?", "U umyvadla."),
+        ("Žínka je u umyvadla. Hrnek jsem po snídani postavila na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Na pračce leží žínka. Ručník jsem pověsila k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Žínka zůstala v koupelně. Čepici jsem z lavice pověsila na věšák.", "Kde je čepice?", "Na věšáku."),
+        ("Brýle jsou na komodě vedle klíčů. Ručník i žínka jsou na pračce.", "Kde jsou brýle?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

@@ -1698,6 +1698,44 @@ Pro další výuku volím `8cd2661af15142a08bb0f69cfa3996f8` kvůli
 procvičovat určení polohy, s krátkou a větnou odpovědí měřenou
 zvlášť. Test se nepoužil.
 
+### 4. prosince 2026 Rozlišení žínky a ručníku
+
+Zkoušel jsem, zda Amy určí obě polohy žínky, když každou potká
+ve více různých situacích. Přidal jsem 12 původních scén. Osm
+se ptá na žínku a po jedné na hrnek, ručník, čepici a brýle.
+Audit nenašel chyby, varování ani překryv. Všechny slovní tvary
+jsou z dosavadního slovníku. Sada má 547 tréninkových scén.
+
+Lokální výběry `mixed-washcloth-1909-full` a
+`mixed-washcloth-1909-short` obsahují stejných 241 scén.
+U 16 odpovědí se žínkou se liší pouze forma: celá věta nebo
+samostatná poloha. Validační text zůstal stejný. U žínky měřím
+zvlášť přesnou větu a správnou polohu, kterou může vyjádřit
+i krátká odpověď. Oba CUDA běhy vycházejí z checkpointu
+`8cd2661af15142a08bb0f69cfa3996f8`. Použily 900 kroků, okno 128,
+rychlost 0,00012, dávku 2 a seed 23.
+
+Výchozí ztráta byla 0,523 a skóre 89/120 na známém hrnku, 2/3
+na oddělené validaci lekce a 26/51 v celé validaci. Větný běh
+`7fe6eb560eaf4884809bcc210ce8a6a2` měl verzi dat
+15241861179691153825, ztrátu 0,452 a skóre 88/120, 1/3 a 25/51.
+Krátký běh `8275ba55bd9548afa29d0c98b5f5a59d` měl verzi dat
+10158128372239391387 a ztrátu 0,628. Trenér jeho checkpoint
+odmítl, takže jsem pro diagnostický export zopakoval stejné
+nastavení s vyhodnocením na tréninkovém textu. Na oddělených
+datech měl 91/120, 2/3 a 24/51.
+
+Větný kandidát měl žínku 0/4 podle věty i polohy. Krátký měl
+0/4 podle celé věty a 1/4 podle polohy. Výchozí checkpoint měl
+u žínky 0/4 podle obou měření. V širší validaci větný kandidát
+získal jednu správnou odpověď o ručníku a ztratil po jedné
+odpovědi o kostce a klíčích. Krátký získal jednu odpověď
+o ručníku a ztratil po jedné odpovědi o kostce a hrnku.
+
+Referencí pro další výuku zůstává `8cd2661af15142a08bb0f69cfa3996f8`.
+U žínky ponechám krátké odpovědi jako samostatnou variantu při
+dalším rozšiřování o běžné situace v koupelně. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
