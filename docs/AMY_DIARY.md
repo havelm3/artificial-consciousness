@@ -2874,6 +2874,33 @@ analogické situace s jinou známou nádobou a budu
 nadále měřit odpovědi o krabici odděleně.
 Test se nepoužil.
 
+### 4. prosince 2026 Přenos z krabice na kelímek a misku
+
+Přidal jsem šest původních tréninkových a čtyři oddělené
+validační scény. Procvičují sledování obsahu při přesunu
+nádoby a po vyjmutí. Nový je jediný slovní tvar „misce“.
+Obsahová kontrola a audit deseti scén proti 951 záznamům
+nenašly chyby, varování ani přesné překryvy. Sada má 795
+tréninkových a 131 validačních scén.
+
+Lokální výběr `mixed-containers-2159` přidal šest scén k 475.
+Oba CUDA běhy navázaly na
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné byly
+verze dat 2950778953931826982, okno 128, dávka 2, seed 23
+a 78 validačních oken z 95 původních scén. Výchozí ztráta
+0,440076 stoupla na 0,445359 v běhu
+`ff1238586eba48088aea34241eeb02a4` (220 kroků, 0,00001)
+a na 0,444215 v běhu `2d75252b8b274b22a211d741ae22af61`
+(100 kroků, 0,000006). Cognia kandidáty neuložila.
+
+Výchozí checkpoint dosáhl 70/131 a v nové čtveřici 0/4.
+Krabice měla 7/16 celkem a 0/8 pro odpověď „V krabici.“.
+Z předchozího měření má výchozí checkpoint 118/158 na
+známých scénách hrnku a 2/3 ve starší oddělené lekci.
+Test se nepoužil. Pro další běh ponechávám výchozí
+checkpoint a zkusím menší výběr, v němž budou přesun
+nádoby a vyjmutí obsahu zastoupeny vyrovnaněji.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

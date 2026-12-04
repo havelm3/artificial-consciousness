@@ -32,8 +32,8 @@ Současná doména je `home-location`.
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
 | `context` | 694 | 21 | 21 | 0 |
-| `multi-object` | 39 | 99 | 6 | 0 |
-| **Celkem** | **789** | **127** | **33** | **2** |
+| `multi-object` | 45 | 103 | 6 | 0 |
+| **Celkem** | **795** | **131** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
@@ -82,6 +82,8 @@ předmětu, na který popis odkazuje.
 Některé dvojice procvičují stejný vztah s názvem předmětu a se zájmenem.
 `distinguish_container_from_surface` označuje rozlišení polohy uvnitř
 krabice a na ploše vedle ní.
+`track_container_contents` označuje sledování obsahu kelímku nebo misky
+při přesunu nádoby nebo vyjmutí předmětu. Blok přidává slovní tvar „misce“.
 Odpovědi na známé tréninkové příklady měří vybavení naučené odpovědi.
 Přenos měříme na oddělených situacích nebo formulacích. Samotná shoda
 odpovědi nedokládá interní postup modelu.

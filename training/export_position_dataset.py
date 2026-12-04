@@ -10,7 +10,7 @@ from home_position import (
     POSITION_BATHROOM_TRAIN_RANGE, POSITION_INFERENCE_TRAIN_RANGE, POSITION_TIME_RANGES, position_prompt,
     POSITION_ROOM_MOVE_RANGES, POSITION_RETURN_RANGES, POSITION_MOVE_ORDER_RANGES, POSITION_TIME_QUESTION_RANGES,
     POSITION_ENTRYWAY_RANGES, POSITION_OBJECT_QUESTION_RANGES, POSITION_SHARED_LOCATION_RANGES,
-    POSITION_CONTAINER_RANGES,
+    POSITION_CONTAINER_RANGES, POSITION_OTHER_CONTAINER_RANGES,
 )
 
 
@@ -74,6 +74,11 @@ def export():
                 skills.append("infer_shared_location")
             if index in POSITION_CONTAINER_RANGES.get(split, ()):
                 skills.append("distinguish_container_from_surface")
+            if index in POSITION_OTHER_CONTAINER_RANGES.get(split, ()):
+                new_forms = word_forms(f"{user} {answer}") - original_forms - {"misce"}
+                if new_forms:
+                    raise ValueError(f"New word forms in container case {split}:{index}: {sorted(new_forms)}")
+                skills.append("track_container_contents")
             if difficulty == "multi-object":
                 skills.append("track_multiple_objects")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
