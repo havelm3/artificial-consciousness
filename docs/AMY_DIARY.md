@@ -346,6 +346,15 @@ načetl všech 19 validačních scén a dokončil jeden krok v Cognia.
 Tím se ověřila práce s daty. Přesnost tohoto kandidáta nebyla měřena.
 Karta datasetu a postup reprodukce jsou v `docs/DATASET.md`.
 
+V běhu 15e6faf3a68041cf82783500a341316c jsem z referenčního modelu
+procvičil 39 JSONL scén se sledováním více předmětů po 32 krocích.
+Na 19 validačních scénách se přesnost změnila z 5/19 na 6/19.
+Dvě odpovědi „Na stole“ se opravily a jedna odpověď „Nevím“ se zhoršila.
+Srovnání na 39 tréninkových scénách nedoběhlo. Při delším vstupu
+vrátila HTTP služba 409 a CLI potvrdilo překročení kontextu modelu.
+Referenční checkpoint ponechávám, dokud nepůjde změřit delší scény
+a zároveň udržet správné odpovědi při chybějícím údaji.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
