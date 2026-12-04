@@ -1391,6 +1391,42 @@ Rozšířil odpovědi o lavici a polohu kostky pod stolem, udržel
 odpověď více. Další příklady vrátí do směsi klíče na stole i v zámku.
 Test se nepoužil.
 
+### 4. prosince 2026 Tři možné polohy klíčů
+
+Zkoušel jsem, zda Amy přidá klíče na stole a v zámku k odpovědím
+o lavici. Přidal jsem 12 původních scén. Osm se ptá na klíče,
+po čtyřech na stůl a zámek. Zbývající čtyři vracejí hrnek, ručník,
+brýle a kostku do společných situací. Audit nenašel chyby, varování
+ani překryv. Všechny slovní tvary jsou z dosavadního slovníku.
+Sada má 451 tréninkových a 39 validačních scén.
+
+Lokální výběr `mixed-keys-1829` přidal všech 12 nových scén
+k předchozím 156. Obsahuje 43 scén s hrnkem, 39 s ručníkem,
+34 s brýlemi, 28 s klíči a 24 s kostkou. Oba CUDA běhy vycházejí
+z checkpointu `d61c067d8f5d43129a6612aba246993d`. Použily
+okno 128, dávku 2, rychlost 0,00012 a seed 23. Lišily se
+rozpočtem 480 a 840 kroků a tomu odpovídajícím plánem učení.
+
+Verze dat je 10313596764660035975. Výchozí ztráta byla 0,491
+a skóre 73/109 na známé lekci, 2/3 na oddělené validaci hrnku
+a 17/39 v širší validaci. Běh 480 kroků
+`9469953586b44a1ab6f94d47de59238d` měl ztrátu 0,440 a skóre
+72/109, 2/3 a 18/39. Běh 840 kroků
+`48705e9dd601496d9a5717f061bcbee5` měl ztrátu 0,443 a skóre
+72/109, 2/3 a 17/39.
+
+V širší validaci měl kratší běh hrnek 5/12, ručník 6/12, kostku 2/7,
+brýle 1/3 a klíče 4/5. Delší měl 4/12, 7/12, 1/7, 1/3 a 4/5.
+Reference měla 5/12, 7/12, 2/7, 1/3 a 2/5. Oba kandidáti
+zachovali obě odpovědi o lavici, obnovili jednu správnou odpověď
+o stole a poprvé uvedli klíče v zámku.
+
+Pro další výuku volím `9469953586b44a1ab6f94d47de59238d`.
+U klíčů přidal obě konkrétní odpovědi a na hrnku zachoval
+výchozí skóre. U ručníku ztratil jednu správnou odpověď.
+Při dalším rozšiřování budu vracet ručník a brýle do nových
+situací v předsíni. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
