@@ -87,6 +87,20 @@ Amy správně řekla „Nevím“, když údaj chyběl, ale stejnou odpověď po
 i v nové scéně, kde byl hrnek výslovně v dřezu. Další běh proto zůstává
 u polohy hrnku. Model je uložen v `snapshots/transformer/1b8cb230b7ea40debb21d841c87e99d6`.
 
+Čtyři samostatně napsané příklady zmiňují dřez, ale odpověď se řídí
+tím, zda je hrnek ve dřezu, na stole, nebo jeho polohu neznáme. Čekal jsem,
+že to pomůže odlišit polohu od pouhé zmínky o dřezu. Kontrola příkladů
+nenašla chyby ani překryv se stávajícími sadami. Po 60 krocích z checkpointu
+384f6830d6ce46c0901ddf257e721f17 se validační ztráta zhoršila a Cognia
+kandidáta neuložila.
+
+Z dřívějšího checkpointu po 40 krocích vznikl kandidát
+c7739e1d1df44d27ab519392bae17991. Na rozšířeném tréninkovém souboru dal
+21/23 oproti 20/23 u dosavadního checkpointu, ale na původních 19 scénách
+klesl z 19/19 na 18/19. Oba modely měly 2/3 ve validaci a 1/2 u parafrází.
+V obou případech Amy odpověděla „Nevím“ na validační scénu s hrnkem ve dřezu.
+Pro další pokusy ponechávám dosavadní checkpoint jako výchozí.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
