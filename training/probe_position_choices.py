@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--subtract-question-only", action="store_true")
     parser.add_argument("--cup", action="store_true")
     parser.add_argument("--compact-chat", action="store_true")
+    parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-tokenizer", type=Path)
     parser.add_argument("--position-width", type=int, choices=(32, 64), default=32)
     args = parser.parse_args()
@@ -64,7 +65,7 @@ def main():
     question_only = {}
     for index, (scene, question, expected) in enumerate(cases):
         choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
-        prompt = position_prompt(scene, question)
+        prompt = position_prompt(scene, question, args.question_first)
         losses = {
             answer: score(f"{index}-{choice}", position_chat_record(prompt, answer, args.compact_chat))
             for choice, answer in enumerate(choices)
@@ -84,7 +85,7 @@ def main():
                      "predicted": predicted, "answer_losses": losses, "ranking_scores": ranking})
     correct = sum(row["expected"] == row["predicted"] for row in rows)
     report = {"schema": "amy-position-choice-probe-v1", "split": "validation",
-              "cup": args.cup, "compact_chat": args.compact_chat,
+              "cup": args.cup, "compact_chat": args.compact_chat, "question_first": args.question_first,
               "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
               "subtract_question_only": args.subtract_question_only, "question_only_losses": question_only,
               "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),

@@ -220,6 +220,15 @@ Validace zůstala 3/7 a parafráze 2/2. Novou scénu s dřezem Amy
 stále minula. Ponechávám dosavadní referenční checkpoint a kandidáta
 ukládám pro další srovnání.
 
+Do sondy nabízených odpovědí jsem přidal pořadí s otázkou vpředu,
+aby odpovídalo aktuálnímu tréninku. Zkoušel jsem, zda Amy pro chybnou
+scénu s dřezem přiřadí správné odpovědi nejnižší ztrátu, když porovnáme
+celé krátké odpovědi. Kandidát dcc3ff5b465f49fe8fe0727ec7630749 i
+referenční checkpoint e2ae791647024a1598ce77da5fc967cc vybraly správně
+2/3 ve validaci hrnku. U dřezu kandidát upřednostnil „Nevím“ i v tomto
+měření. Výsledek souhlasí s volnou odpovědí. Pro další výuku tak
+zůstává cílem lepší rozlišení polohy od chybějícího údaje.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
