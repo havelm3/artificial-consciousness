@@ -69,6 +69,13 @@ Po změně scén obnov JSONL a manifest podle `docs/DATASET.md`.
 Pro cílený běh lze vybrat obtížnost a dovednost z JSONL. Porovnávej
 výsledky na celé validaci a zaznamenej výběr tréninkových příkladů.
 
+V současné etapě procvičuj stávající slovní zásobu českého tréninkového
+splitu `home-location`. Nové situace skládej z dostupných slovních tvarů,
+bez přidávání názvů, jmen nebo sloves. Před zařazením nových scén porovnej
+jejich slovní tvary s tréninkovým splitem před úpravou. Pro kontrolní běhy
+zachovej stejný tokenizer. Při měření přenosu rozliš scény složené ze
+známých tvarů od případů, které obsahují tvary mimo trénink.
+
 Jsme v počáteční fázi. Dokumentuj přechod od nekonzistentních odpovědí
 k odpovědím opřeným o pozorování i v nových scénách. Tento přenos je
 první ověřitelný krok k souvislému uvažování a základ pro pozdější

@@ -35,6 +35,25 @@ Sonda `probe_home_dialogue.py --suite position --split multi-object-train`
 měří 39 scén z příslušného JSONL bloku. Překročení kontextu vykazuje
 samostatně a počítá je jako nezodpovězené případy v celkovém skóre.
 
+## Slovní zásoba v současné etapě
+
+| Sada | Trénink | Validace | Test | Parafráze | Sjednocení |
+|---|---:|---:|---:|---:|---:|
+| Amy `home-location` | 778 | 160 | 150 | 14 | 843 |
+| Starší české kurikulum | 339 | 149 | 127 | | 491 |
+
+Počítáme různé slovní tvary z textu obou tahů Amy a z pole `text`
+staršího kurikula. Text normalizujeme do NFC a sjednotíme velikost
+písmen. Počítáme souvislé úseky písmen bez číslic a interpunkce
+a zachováváme diakritiku. Například „hrnek“ a „hrnku“ jsou dva tvary.
+Výchozí tréninková sada Amy má 223 scén a 476 tvarů se v ní vyskytuje
+jednou. Její validace obsahuje 36 tvarů mimo trénink, test 32 a parafráze 1.
+
+V této etapě se nové tréninkové scény skládají ze slovních tvarů, které
+už jsou v tréninkovém splitu Amy. Před přidáním scén porovnej jejich
+tvary se sadou před úpravou. Pozorování a děj se mohou měnit při
+zachování slovní zásoby. Pro srovnání běhů použij stejný tokenizer.
+
 ## Hugging Face
 
 Po výběru cílového repozitáře a licence nahraj obsah `datasets/amy-czech`
