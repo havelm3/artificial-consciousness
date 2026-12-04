@@ -79,6 +79,14 @@ Amy zvládla dvě ze tří validačních odpovědí a na známých scénách odp
 správně častěji i u dřezu. Zároveň minula obě dříve používané parafráze.
 Při výběru dalšího checkpointu proto budeme sledovat obě sady společně.
 
+Po běhu bez změny skóre jsem zkusil 80 kroků s rychlostí učení 0,0005
+a seedem 23 na stejných scénách. Cílem bylo lépe upevnit odpovědi a zjistit,
+zda se zlepší i přenos. Přesná první odpověď stoupla z 15/19 na 19/19
+na známých scénách a z 0/2 na 1/2 u parafrází. Validace zůstala 2/3.
+Amy správně řekla „Nevím“, když údaj chyběl, ale stejnou odpověď použila
+i v nové scéně, kde byl hrnek výslovně v dřezu. Další běh proto zůstává
+u polohy hrnku. Model je uložen v `snapshots/transformer/1b8cb230b7ea40debb21d841c87e99d6`.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
