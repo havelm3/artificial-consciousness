@@ -140,6 +140,19 @@ u dřezu. Tréninkové skóre kleslo z 22/23 na 21/23, validace zůstala
 a v dalším pokusu dám přednost novým situacím před dalším opakováním
 těchto tří scén.
 
+Po neúspěšném opakování týchž scén jsem rozšířil sadu o devět původních
+situací s hrnkem. Každá ze tří odpovědí dostala tři nové příklady.
+Hypotéza byla, že různé způsoby vyjádření polohy pomohou přenosu a
+rovnoměrné zastoupení odpovědí udrží správné „Nevím“. Sada pro hrnek
+má 32 tréninkových scén, celá doména 54. Audit devíti příkladů
+nenašel chyby ani překryv se stávajícími sadami.
+
+Po 32 krocích z checkpointu e2ae791647024a1598ce77da5fc967cc
+se validační ztráta zhoršila z 0,2488 na 0,2685. Cognia kandidáta
+neuložila, takže přesnost jeho odpovědí neznáme. Ponechávám výchozí
+checkpoint i rozšířená data pro další pokus. Parametry a verze dat
+jsou v manifestu běhu 557bb34328354edd850c7f74b425e87c.
+
 ## Co zachycovat při dalším pokusu
 
 U významné změny zapsat původní očekávání, změněnou podmínku, pozorovaný
