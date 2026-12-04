@@ -735,6 +735,26 @@ se opakoval fragment „Ve d“. Test jsem nepoužil. Referenční checkpoint
 ponechávám. Další pokus má ověřit, zda trénink s delším oknem lépe
 zachytí souvislost mezi celým pozorováním a odpovědí.
 
+### 4. prosince 2026 Delší okno pro celou scénu
+
+Zkoušel jsem, zda okno 80 tokenů pomůže spojit celé pozorování
+s odpovědí. Přidal jsem tři původní scény se změnou polohy hrnku
+nebo misky. Audit nenašel chyby, varování ani překryv. Lekce má
+55 scén a stále 102 slovních tvarů. Celý tréninkový split má 290 scén.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil běh
+ce74dacaedb14e40b73821781b7e751d. Manifest uvádí 10 kroků, okno 80,
+dávku 2, rychlost 0,0001 a seed 41. Verze dat je 13879729162963707568.
+Validační ztráta při tomto okně klesla z 2,580 na 2,519. Přesné první
+odpovědi stouply z 16/55 na 17/55 na známých scénách, zůstaly 1/3
+na validaci lekce a stouply z 6/34 na 7/34 v širší validaci.
+Všech sedm správných odpovědí na širší validaci bylo „Nevím“.
+Přírůstek je ve scéně s hrnkem a ručníkem po přesunu, u které konečná
+poloha hrnku není známá. Na oddělených scénách se známou polohou
+se zlepšení neprojevilo. Test se nepoužil. Kandidáta ponechávám
+pro srovnání, referenční checkpoint má počkat na potvrzení výsledku
+s delším oknem a jiným seedem.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
