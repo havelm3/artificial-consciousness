@@ -3226,6 +3226,38 @@ Výchozí checkpoint ponechávám. Příště přímo porovnám
 obvyklé polohy daného předmětu s různými polohami
 výslovně řečenými v pozorování. Test se nepoužil.
 
+### Obvyklá poloha předmětu a poloha podle popisu
+
+Přidal jsem šest tréninkových a čtyři oddělené
+validační scény, které střídají obvyklé a méně
+obvyklé polohy hrnku, ručníku a kostky. Audit proti
+1057 starším záznamům nenašel chyby, varování ani
+přesné překryvy. Sada má 873 tréninkových a 159
+validačních scén. Všechny slovní tvary jsou známé.
+
+CUDA běh `e8c86a169d4a4d9ba39fc404029d7b05` použil
+celý výběr `mixed-location-contrast-2255` a výchozí
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Použil
+verzi dat 878247631929632485, 450 kroků, okno 128,
+dávku 2, rychlost 0,000008, seed 23 a 78 oken z 95
+starších validačních scén. Ztráta klesla z 0,440076
+na 0,308540.
+
+Reference dosáhla 79/159 a kandidát 75/159. Oba
+měli v nové čtveřici 1/4: ručník na pračce našli,
+ručník na židli umístili k umyvadlu. U hrnku na
+lavici odpověděli „Na stole.“ a u hrnku ve dřezu
+zvolili lavici z věty o čepici. Tato poslední chyba
+odpovídá záměně předmětů. Židle zůstala na 1/8,
+krabice na 7/16 a časové scény na 4/8. Miska a
+kelímek stouply z 2/12 na 3/12 a zásuvka z 1/4
+na 2/4. Oddělená lekce hrnku zůstala na 2/3,
+známé scény stouply ze 120/160 na 122/160.
+
+Výchozí checkpoint ponechávám. Další měření má
+rozlišit záměnu polohy jiného předmětu a odpověď
+podle obvyklé polohy. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
