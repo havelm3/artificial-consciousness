@@ -2329,6 +2329,37 @@ změnila preferovaná odpověď. Příště zkusím výrazněji
 odlišit pořadí děje od pořadí vět v popisu a použít
 oddělené dvojice pro oba směry. Test se nepoužil.
 
+### 4. prosince 2026 Současná poloha před zmínkou o minulosti
+
+Přidal jsem šest původních tréninkových a čtyři
+validační scény. Popis nejprve uvádí současnou polohu,
+teprve potom dřívější. Validační dvojice mají pro hrnek
+i ručník opačné správné odpovědi. Všechny slovní tvary
+jsou známé. Kontrola deseti scén a audit proti 803
+starším záznamům nenašly chyby, varování ani přesné
+překryvy. Sada má 691 tréninkových a 87 validačních scén.
+
+Lokální výběr `mixed-retold-2044` přidal šest scén k 373
+z předchozího pokusu. Oba běhy CUDA navázaly na
+`03a1d78836bb40e78708073718ea52bf/language.ctm`. Shodné
+byly verze dat 2549101235531779090, okno 128, dávka 2,
+rychlost 0,000015 a seed 23. Validační ztráta na původních
+67 scénách při 220 krocích v běhu
+`a799c89602b24dd1a61cba96e3c8724b` stoupla z 0,853 na 0,883.
+Běh `98cda595a736483ba80e3abb6ddae6cb` se 100 kroky
+skončil na 0,869. Cognia kandidáty neuložila.
+
+Výchozí checkpoint dosáhl 49/87. Ve všech čtyřech
+nových scénách odpověděl starší polohou, zmíněnou
+jako poslední. U posledního ověření dříve vyučované
+lekce hrnku měl 101/138 známých a 2/3 oddělených scén.
+Kandidáty nebylo z čeho přeměřit.
+
+Checkpoint ponechávám. Příště zařadím více rozmanitých
+scén s časovými signály a srovnám je s chronologickými
+popisy stejných typů událostí. Nová validace zůstane
+oddělená. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
