@@ -556,6 +556,26 @@ výsledek nelze připsat samotné rychlosti. Výchozí checkpoint ponechávám.
 Příště nejdřív porovnám skutečné dokončení odpovědi a pořadí celých
 odpovědí ve validačních scénách.
 
+### 4. prosince 2026 Porovnání celých odpovědí
+
+Zkoušel jsem, zda Amy zná správnou polohu, ale při tvorbě odpovědi
+ji nedokončí. Zmrazená sonda na 12 oddělených scénách s hrnkem dala
+referenčnímu modelu i poslednímu kandidátovi 4/12. V obou případech
+mělo nejnižší ztrátu „Nevím“ ve všech 12 scénách. Reporty jsou v
+`position-choices-a26e9574e7cd474e88cd9e9ab2850012` a
+`position-choices-2d894f5eed3049038a81d8bbf9c4a0a2`.
+
+Přidal jsem tři původní kontrasty, po jednom na odpověď. Lekce má
+27 scén a 78 tvarů. „Lžička“ a „nehledala“ jsou pro lekci nové,
+ale už byly v širším datasetu. Audit nenašel chyby ani přesný překryv.
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 12 kroků
+s oknem 48, rychlostí 0,0007 a seedem 23. Verze dat je
+10934675174078765228 a manifest je v běhu cccf67f288bd4ca09c39362067b3aa99.
+Na 27 scénách klesla přesnost z 9/27 na 3/27, na validaci lekce
+z 1/3 na 0/3 a na širší validaci z 6/34 na 4/34. Referenční model
+ponechávám. Další pokus má cíleně procvičit známé polohy a ověřit,
+zda se změní pořadí odpovědí při zachování správného „Nevím“.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
