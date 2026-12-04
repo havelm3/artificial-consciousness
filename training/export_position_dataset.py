@@ -37,6 +37,8 @@ def export():
                 difficulty = ("intro" if index < original_count else
                               "context" if index < original_count + 12 else "multi-object")
             skills = ["answer_unknown" if answer == "Nevím." else "locate_from_context"]
+            if answer.endswith("?"):
+                skills = ["ask_for_location_clue"]
             if index in POSITION_CONTRAST_RANGES.get(split, ()):
                 new_forms = word_forms(f"{user} {answer}") - original_forms
                 if new_forms:

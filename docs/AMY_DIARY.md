@@ -1962,6 +1962,35 @@ Další výběr má projít situace, v nichž se Amy může doptat,
 a zachovat měření současných i posledních známých poloh.
 Test se nepoužil.
 
+### 4. prosince 2026 Doplňující otázky a celé věty
+
+Přidal jsem osm původních domácích scén. Čtyři procvičují otázku
+na poslední známou polohu, když chybí vodítko. Čtyři uvádějí
+známou polohu celou větou. Všechny slovní tvary už byly
+v tréninkových datech. Audit přečetl všech osm příkladů a při
+porovnání se 721 staršími scénami našel nula chyb, varování
+a přesných překryvů. Sada má 627 tréninkových scén.
+
+Lokální výběr `mixed-clarify-1949` má 337 scén, z nichž 329
+pochází z předchozího výběru. CUDA běh
+`b7aafd0e05b742008186e80fdab51b14` (verze dat 4368613083551056228)
+navázal na `mixed-time-1929/export-0.00018/language.ctm`.
+Použil 750 kroků, okno 128, dávku 2, rychlost 0,0001 a seed 23.
+Validační ztráta klesla z 0,948 na 0,803.
+
+Přesná první odpověď klesla z 35/67 na 30/67 v širší validaci
+a z 2/3 na 1/3 na oddělených scénách první lekce o hrnku.
+Na 133 původních známých scénách této lekce stoupla z 95 na 96,
+na dvou nových byla 0/2. U ručníku se v původní širší validaci
+výsledek zvedl z 6/12 na 7/12, u hrnku zůstal 5/12 a u kostky
+klesl ze 4/7 na 2/7. Časové scény zůstaly na 4/8, z toho
+poslední známé polohy přibyly z 0/4 na 1/4. Test se nepoužil.
+
+Výchozí checkpoint ponechávám. Příště změřím správnost polohy
+a celou větu zvlášť. V tomto běhu se společně změnila data pro
+doptávání i pro celé věty, takže dopad jednotlivých změn z něj
+nelze určit.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

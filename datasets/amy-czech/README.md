@@ -31,9 +31,9 @@ Současná doména je `home-location`.
 | Úroveň | Trénink | Validace | Test | Parafráze |
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
-| `context` | 524 | 21 | 21 | 0 |
+| `context` | 532 | 21 | 21 | 0 |
 | `multi-object` | 39 | 39 | 6 | 0 |
-| **Celkem** | **619** | **67** | **33** | **2** |
+| **Celkem** | **627** | **67** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje
@@ -54,6 +54,7 @@ sledování více předmětů. Obtížnost položek zatím nebyla empiricky kali
 `locate_from_context` označuje určení známé polohy, `answer_unknown`
 chybějící údaj, `instruction_vs_outcome` blok pokynů a jejich výsledků
 a `track_multiple_objects` bloky s více předměty. Značky popisují úlohu.
+`ask_for_location_clue` označuje doplňující otázku na poslední známou polohu.
 `contrast_locations` označuje vyvážený blok pro kostku, hrnek a ručník.
 Každý předmět má dvě možné polohy a jednu odpověď při chybějícím údaji.
 Všechny tvary v tomto bloku už byly v původním tréninkovém splitu.
