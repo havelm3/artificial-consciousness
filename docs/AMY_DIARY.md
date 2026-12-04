@@ -657,6 +657,22 @@ na validaci lekce a z 6/34 na 0/34 v širší validaci. Referenční
 checkpoint ponechávám. Další pokus by měl ponechat všechny tři
 odpovědi v tréninku a změnit délku navazující výuky.
 
+### 4. prosince 2026 Delší běh se třemi odpověďmi
+
+Zkoušel jsem, zda dvacet kroků se všemi třemi odpověďmi přinese
+přesné určení polohy. Přidal jsem tři původní scény a audit nenašel
+chyby ani přesný překryv. Lekce má 46 scén a 95 slovních tvarů.
+Přibyly „byl“, „ni“, „odložil“ a „za“, známé z širšího datasetu.
+
+Z checkpointu 55ea6159f225432f8660f6d8724d1e1f jsem spustil 20 kroků
+s oknem 48, rychlostí 0,001 a seedem 41. Manifest je v adresáři
+29451833d2ff4e6fb3a6c71cf69a796f a verze dat je 1793252264778545548.
+Přesnost klesla z 13/46 na 0/46 na známých scénách, z 1/3 na 0/3
+na validaci lekce a z 6/34 na 0/34 v širší validaci. Ztráta klesla
+z 2,971 na 2,551. Referenční checkpoint ponechávám. Při dalším
+pokusu prověřím, zda měření ztráty zahrnuje i závěrečné značky
+a nakolik tyto značky ovlivňují výstup.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
