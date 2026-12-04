@@ -1537,6 +1537,43 @@ Referencí pro další výuku zůstává
 Další výběr má zvýšit zastoupení čepice na věšáku a zachovat
 opakování hrnku, ručníku a klíčů. Test se nepoužil.
 
+### 4. prosince 2026 Čepice na věšáku vedle známých předmětů
+
+Zkoušel jsem, zda Amy najde čepici na věšáku i v nové formulaci.
+Přidal jsem 12 původních scén. Šest se ptá na čepici na věšáku,
+dvě na lavici a čtyři připomínají hrnek, ručník, klíče a brýle.
+Audit nenašel chyby, varování ani překryv. Všechny slovní tvary
+jsou z dosavadního slovníku. Sada má 499 tréninkových scén.
+
+Lokální výběr `mixed-hat-1849` přidal všech 12 nových scén
+k předchozím 223. Obsahuje 62 scén s hrnkem, 43 s ručníkem,
+37 s brýlemi, 35 s klíči, 24 s kostkou, 18 s kapesníkem a 16
+s čepicí. Oba CUDA běhy vycházejí z ověřeného checkpointu
+`mixed-review-1839/export-0.00012/language.ctm`. Použily
+780 kroků, okno 128, dávku 2 a seed 23.
+
+Verze dat je 11224485552447546997. Výchozí validační ztráta
+byla 0,715. Pomalejší běh `36226e009adb494a8920b83624c97ccd`
+při rychlosti 0,00007 měl ztrátu 0,471 a skóre 88/116 na známých
+scénách, 2/3 na oddělené validaci hrnku a 24/47 v celé validaci.
+Výchozí checkpoint měl 86/116, 2/3 a 25/47. V celé validaci měl
+pomalejší hrnek 4/12, ručník 8/12, kostku 3/7, brýle 1/3, klíče
+4/5, kapesník 2/4 a čepici 2/4. Reference měla 5/12, 8/12, 3/7,
+1/3, 4/5, 3/4 a 1/4. Pomalejší poprvé uvedl čepici na věšáku
+v jedné oddělené scéně.
+
+Rychlejší běh `fc4923cb3b834f0c8e99457696746f93` při rychlosti
+0,00011 měl ztrátu 0,427 a skóre 85/116 a 1/3. V celé validaci
+vrátil CUDA server 46 odpovědí, z nich 21 přesných. Jednu scénu
+s klíči odmítl kvůli neúplnému UTF-8 na konci výstupu. Diagnostické
+generování na CPU ukázalo, že první věta odmítnutého výstupu byla
+přesná. I při jejím započtení má kandidát 22/47.
+
+Referencí pro další výuku zůstává
+`snapshots/transformer/mixed-review-1839/export-0.00012/language.ctm`.
+Další výběr má spojit procvičování věšáku s opakováním kapesníku
+a hrnku. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
