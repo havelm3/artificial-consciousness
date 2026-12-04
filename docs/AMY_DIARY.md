@@ -1427,6 +1427,42 @@ výchozí skóre. U ručníku ztratil jednu správnou odpověď.
 Při dalším rozšiřování budu vracet ručník a brýle do nových
 situací v předsíni. Test se nepoužil.
 
+### 4. prosince 2026 Kapesník na lavici a v kapse kabátu
+
+Zkoušel jsem rozšířit učení na uložení kapesníku v předsíni.
+Přidal jsem 12 původních tréninkových scén. Osm se ptá na kapesník,
+po čtyřech na lavici a kapsu kabátu. Zbývající čtyři připomínají
+klíče, brýle, ručník a hrnek. Přidal jsem i čtyři oddělené validační
+scény s kapesníkem. Audit 16 nových příkladů nenašel chyby, varování
+ani překryv. Všechny slovní tvary jsou z dosavadního slovníku.
+Sada má 463 tréninkových a 43 validačních scén.
+
+Lokální výběr `mixed-pocket-1834` přidal k předchozím 168 scénám
+12 nových a sedm starších s určenou polohou kapesníku. Obsahuje
+44 scén s hrnkem, 40 s ručníkem, 35 s brýlemi, 29 s klíči,
+24 s kostkou a 15 s kapesníkem. Oba CUDA běhy vycházejí z checkpointu
+`9469953586b44a1ab6f94d47de59238d`. Použily 720 kroků, okno 128,
+dávku 2 a seed 23.
+
+Verze dat je 13675677896895832349. Po přidání validace kapesníku
+byla výchozí ztráta 1,307 a výchozí skóre 73/110 na známém hrnku,
+2/3 na oddělené validaci lekce a 18/43 v širší validaci.
+Běh `ee4b8cec943542719f9d8ea96620082d` při rychlosti 0,0001 měl
+ztrátu 1,291 a skóre 74/110, 2/3 a 16/43. Běh
+`802d550dfa92447782386c52b5144793` při rychlosti 0,00016 měl
+ztrátu 1,293 a skóre 75/110, 1/3 a 20/43.
+
+Pomalejší měl v širší validaci hrnek 4/12, ručník 6/12, kostku 2/7,
+brýle 1/3, klíče 1/5 a kapesník 2/4. Rychlejší měl 3/12, 7/12,
+3/7, 1/3, 3/5 a 3/4. Výchozí skóre bylo 5/12, 6/12, 2/7, 1/3,
+4/5 a 0/4. U kapesníku oba kandidáti určili lavici i kapsu kabátu.
+
+Pro další výuku volím `802d550dfa92447782386c52b5144793` kvůli
+širšímu rozsahu správných odpovědí. Předchozí checkpoint slouží
+ke kontrole propadu hrnku a klíčů. Další výběr má více procvičit
+obě známé polohy hrnku a všechny tři polohy klíčů ve společných
+scénách s kapesníkem. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
