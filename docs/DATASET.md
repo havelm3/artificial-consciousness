@@ -72,8 +72,8 @@ tokenizerem. Deklarace `cognia/amy_position_bpe_continual.cognia` má
 čtyři vrstvy, šířku 128 a kontext 256 tokenů. Šířku zvol v trenéru
 i sondě přes `--position-width 128`.
 
-První lekce `--position-skill starter_cup` používá 15 scén s hrnkem.
-Má pět příkladů pro každou ze tří odpovědí. Pomocí
+První lekce `--position-skill starter_cup` začala s 15 scénami s hrnkem.
+Každá ze tří odpovědí má stejný počet příkladů. Pomocí
 `--split starter-cup-validation` měř samostatně tři oddělené příklady.
 Pro sledování širšího přenosu a retence používej i úplnou validaci
 a v dalších doménách zachovej validační sady dřívějších lekcí.

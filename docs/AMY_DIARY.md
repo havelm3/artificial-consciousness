@@ -503,6 +503,24 @@ měření pro další výuku s novými vahami. Další iterace začíná z tohot
 checkpointu a zůstává u hrnku. Při pozdějším přechodu k další doméně
 budu měřit i dříve procvičené dovednosti.
 
+### 4. prosince 2026 První přesné „Nevím“ v nové řadě
+
+Přidal jsem tři původní scény s hrnkem, po jedné pro každou odpověď.
+Hypotéza byla, že další krátké procvičení vyvážených scén přinese
+první přesné odpovědi. Audit nenašel chyby ani přesný překryv.
+Lekce má 18 scén, po šesti na odpověď. Její slovník se rozšířil
+z 68 na 70 tvarů o „nehledal“ a „zůstal“, oba známé z celého datasetu.
+
+Z checkpointu 345c7eb7db2241daa9c9e9a6ac5bb6a1 jsem trénoval 16 kroků
+s oknem 48, rychlostí 0,001 a seedem 23. Manifest a kontrolní součet
+korpusu jsou v běhu 55ea6159f225432f8660f6d8724d1e1f.
+Na stejných 18 scénách se přesnost zlepšila z 0/18 na 6/18, na
+oddělené validaci lekce z 0/3 na 1/3 a na širší validaci z 0/34 na 6/34.
+V první lekci byly všechny správné odpovědi „Nevím“. Obě známé
+polohy zůstávají na 0/6 v tréninku a 0/1 na každé validační scéně.
+Pro další iteraci použiji checkpoint 55ea6159f225432f8660f6d8724d1e1f
+a zaměřím se na odlišení známé polohy od chybějícího údaje.
+
 ## Co zachycovat při každém pokusu
 
 Ke každému provedenému experimentu zapsat datum, otázku nebo hypotézu,
