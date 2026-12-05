@@ -3577,6 +3577,36 @@ Výchozí checkpoint ponechávám. Dál zkusím dvojice
 s jednoznačnou polohou a nezávislou změnou pořadí,
 v němž se oba předměty v popisu objeví. Test se nepoužil.
 
+### 5. prosince 2026 Obrácení pořadí vět při stejné poloze
+
+Přidal jsem čtyři tréninkové a čtyři validační scény.
+Dvojice mění pořadí vět a zachovávají význam.
+Audit nenašel chyby, varování ani přesné překryvy.
+Sada má 929 tréninkových a 183 validačních scén.
+
+Běh `7ecd46f280324c6d9df24d57dd3697bc` použil všech
+929 tréninkových scén z `mixed-sentence-order-0833`
+(verze 195590085292947626) a checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,360939.
+
+Oba modely dosáhly 89/183 a v nové čtveřici 4/4.
+Zvládly obě pořadí vět, když byl hrnek ve dřezu a
+ručník u umyvadla. Stejné skóre v této čtveřici mohl
+přinést i výběr obvyklé polohy. V předchozích dvojicích
+s prohozenými polohami měl kandidát 2/4 u běžných i
+vzácnějších míst, žádnou z dvojic správně celou.
+Miska a kelímek stouply z 2/12 na 3/12 a zásuvka z
+1/4 na 2/4. Krabice zůstala 7/16, časové scény klesly
+ze 4/8 na 3/8. Oddělená lekce hrnku měla 2/3,
+známé scény klesly ze 120/160 na 119/160.
+
+Výchozí checkpoint ponechávám. Další ověření má
+zkřížit pořadí vět s polohou, aby správné odpovědi
+nešlo získat opakováním obvyklého místa. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
