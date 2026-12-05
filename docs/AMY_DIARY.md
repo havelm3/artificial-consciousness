@@ -3463,6 +3463,32 @@ Výchozí checkpoint ponechávám. Příště ponechám i
 časté odpovědi a vyzkouším kontrasty s místy, která
 mají více různorodých příkladů. Test se nepoužil.
 
+### 5. prosince 2026 Kontrasty mezi běžnějšími polohami
+
+Přidal jsem čtyři tréninkové scény s hrnkem na stole
+nebo ve dřezu a ručníkem na pračce nebo u umyvadla.
+Vždy je zmíněn další předmět na opačném místě. Audit
+nenašel chyby, varování ani přesné překryvy. Sada má
+913 tréninkových a 167 validačních scén.
+
+CUDA běh `abd680fa5f6940b59062dff9c7737fab` použil
+celý tréninkový split (verze 8308899541953262785) a
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Použil 450 kroků, okno 128, dávku 2, rychlost 0,000008,
+seed 23 a 140 validačních oken. Ztráta klesla
+z 0,451888 na 0,361657.
+
+Kandidát dosáhl 80/167 oproti referenci 82/167.
+Prohozené polohy zůstaly na 1/4 jednotlivých a 0/2
+celých dvojicích. Miska a kelímek stouply z 2/12
+na 3/12, zásuvka z 1/4 na 2/4, krabice zůstala 7/16
+a časové scény klesly ze 4/8 na 3/8. Lekce hrnku měla
+120/160 známých a 2/3 oddělených scén v obou případech.
+Výchozí checkpoint ponechávám. Příště změřím dvojice
+s prohozenými běžnými polohami i v oddělené sadě,
+aby šlo srovnat přenos na časté a vzácné odpovědi.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
