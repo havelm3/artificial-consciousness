@@ -32,8 +32,8 @@ Současná doména je `home-location`.
 |---|---:|---:|---:|---:|
 | `intro` | 56 | 7 | 6 | 2 |
 | `context` | 694 | 21 | 21 | 0 |
-| `multi-object` | 1085 | 451 | 6 | 0 |
-| **Celkem** | **1835** | **479** | **33** | **2** |
+| `multi-object` | 1095 | 459 | 6 | 0 |
+| **Celkem** | **1845** | **487** | **33** | **2** |
 
 Úrovně označují bloky výuky. `intro` začíná základními odpověďmi na
 polohu, `context` rozšiřuje situace a vztahy a `multi-object` procvičuje

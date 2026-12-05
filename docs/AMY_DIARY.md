@@ -6925,6 +6925,46 @@ rozhoduje mezi odpovědí a doptáním, a přimíchat více dřívějších
 scén s doloženou polohou. Opravy dál odvozovat ze skutečných
 srozumitelných chyb.
 
+
+### 2026-12-05 — Dvojice rozhovorů s chybějící a uvedenou polohou
+
+V pěti dvojicích rozhodovala o odpovědi jediná informace o cíli
+přesunu. Vedle hrnku se objevily ručník, žínka a kelímek.
+Referenční Amy odpověděla správně ve 2/5 přímých scén s uvedenou
+polohou a v 0/5 scén bez ní. V osmi zbývajících rozhovorech
+dostala věcnou opravu nebo připomenutí, že místo nebylo uvedeno.
+Po opravě se v žádném z nich netrefila do očekávané odpovědi.
+
+Do tréninku přibylo šest přímých scén a čtyři skutečné opravy.
+Do validace přibyly čtyři přímé scény ze dvou samostatných dvojic
+a jejich čtyři opravy. Audit prošel bez chyb a varování.
+Tréninkový slovník se nerozšířil. Dataset má 1845 tréninkových,
+487 validačních a 33 testovacích scén.
+
+Ve výběru pro CUDA trénink bylo 121 scén, z toho deset nových,
+80 dřívějších scén s hrnkem a 31 dalších starších scén. Výchozí
+checkpoint byl `2f3bc27725b5468bb646bcb6717b4ef4`. Běh
+`ef33ee8a887a4033b9503f7856f4f620` použil revizi
+11752419648267592122, 400 kroků, rychlost 0,000012, seed 41,
+dávku 2, kontext 256 a stejných 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,369971 a checkpoint se uložil.
+
+Na deseti nových známých scénách kandidát získal 4/10 proti 2/10.
+U známého hrnku měl 123/160 proti 120/160, na oddělených
+scénách s hrnkem oba 2/3 a u parafrází oba 2/2.
+
+Na dvou nových oddělených dvojicích získaly oba modely 0/4
+u doptání a 0/4 u doložené polohy, včetně opravných variant.
+Celková validace klesla ze 130/487 na 123/487. Podle předmětu
+byl výsledek kandidáta a reference u ručníku 30/90 a 35/90,
+žínky 6/31 a 3/31, kelímku oba 9/38 a hrnku 27/68 a 31/68.
+Test se nepoužil. Ponechávám referenční checkpoint.
+
+V dalším živém rozhovoru zkusím na chybný tip reagovat otázkou
+na konkrétní stopu a pak ukázat, čemu patří zmíněné místo.
+Na nových příbězích zvlášť změřím správnou polohu, odlišení
+předmětů a doptání při chybějící stopě.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
