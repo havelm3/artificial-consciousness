@@ -6395,6 +6395,42 @@ se zpočátku měnil jen předmět v poslední větě a bylo
 možné porovnat, kdy má odpověď zůstat a kdy se změnit.
 Test se nepoužil.
 
+## 2026-12-05 — v poslední větě se mění jen předmět
+
+V 16 nových rozhovorech referenční Amy odpověděla třikrát
+správně a třináctkrát uvedla srozumitelné chybné místo.
+U chyby jsem jí sdělil správnou polohu a pak nabídl
+dvě pokračování. Přesun v nich má stejný cíl a liší
+se předmětem, kterého se týká. Jedna odpověď má proto
+zopakovat opravené místo a druhá uvést nové.
+Místní přepis je v `snapshots/transformer/position-live-minimal/rollout.json`.
+Osm dvojic je v tréninku a pět oddělených ve validaci.
+Přibyl tvar „trička“. Audity nenašly chyby ani varování.
+Dataset má 1611 tréninkových, 323 validačních a 33 testovacích scén.
+
+Běh `4514cebfd048458ca522dbc7a4e0a8d3` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1611 scén z JSONL (revize 12379481285585591521).
+V lokálním výběru dostalo všech 16 nových tréninkových
+scén uživatelský značkovač před opravou. CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256 a 140
+oken. Ztráta klesla z 1,017600 na 0,803256.
+
+Ve formátu se značkovačem kandidát na známých scénách
+udržel polohu při přesunu jiného předmětu v 1/8 proti
+0/8 u reference. Při přesunu cílového předmětu ji správně
+změnil ve 4/8 proti 3/8. Na oddělených scénách oba
+udrželi polohu v 0/5. Správnou změnu měl kandidát
+v 1/5 proti 2/5 a celé dvojice měly oba 0/5.
+
+Na celé validaci v běžném formátu získal kandidát
+111/323 proti 116/323 a v novém bloku 0/10 proti 2/10.
+Známý hrnek měl u obou 120/160, oddělený hrnek 2/3
+a parafráze 2/2. Ponechávám referenci.
+V další iteraci procvičit obdobné dvojice nejdřív
+bez chybné repliky v historii a dál sbírat skutečné
+chyby z rozhovorů. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
