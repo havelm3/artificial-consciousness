@@ -4073,6 +4073,38 @@ ze 2/3 na 1/3. Referenci ponechávám. Příště vyzkouším
 mezilehlé zastoupení dvojic v pestřejším výběru.
 Test se nepoužil.
 
+### 5. prosince 2026 Dočasné vyřazení části starších dat
+
+V prvních 223 tréninkových scénách bylo 67 odpovědí „Nevím.“
+(30 %), v dalších 776 jich bylo 30 (4 %). Audit 67 starších
+scén nenašel strukturální chyby, varování ani přesné duplicity.
+Obsahově zahrnují oprávněnou nejistotu i jednoduché situace
+bez stopy. Vyřazení testuje zastoupení tohoto typu scén,
+nikoli opravu všech jejich anotací.
+
+Z reference `2f3bc27725b5468bb646bcb6717b4ef4` jsem porovnal
+plných 999 scén, variantu bez 67 starších odpovědí „Nevím.“
+a variantu bez 67 náhodně vybraných starších scén (seed výběru
+23, z nich 17 mělo odpověď „Nevím.“). Všechny běhy použily
+600 kroků CUDA, rychlost 0,00002, seed 23, dávku 2, okno 256
+a 140 oken z původních 167 validačních scén. Výchozí ztráta
+byla 0,451159. Přesné výběry a reporty jsou v
+`snapshots/transformer/position-legacy-pruning`.
+
+| Varianta | Běh | Revize dat | Ztráta | Celá validace | Známý hrnek | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|---:|
+| Plná | `495c1465196e4517b5f07ed35e9d30fb` | 4495486532608562250 | 0,275206 | 91/207 | 122/160 | 2/3 |
+| Bez starého „Nevím.“ | `984fb82429bd46eeadf85f6b5d078182` | 15851940847122832728 | 0,285440 | 94/207 | 122/160 | 2/3 |
+| Náhodné vyřazení | `d338bb004f964cb7b7b379ce5d4d8e9f` | 10452560210718675463 | 0,271639 | 92/207 | 123/160 | 2/3 |
+| Výchozí checkpoint | | | | 97/207 | 120/160 | 2/3 |
+
+Ve všech trénovaných variantách bylo správných 18/32 scén
+o čase a přesunech, reference měla 20/32. Na prostředí
+bez použitelné stopy měla reference i všechny varianty 0/11.
+Úspěšnost celých kontrastních dvojic zůstala 1/8.
+Ořez pomohl jen ve srovnání s plným pokračováním. Dataset
+i referenční checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
