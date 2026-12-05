@@ -5896,6 +5896,40 @@ Ponechávám referenci. Příště vyzkoušet krátkou lekci
 se stejnou situací pro „Kdy“ i „Kde“, aby se model
 učil změnit druh odpovědi podle otázky. Test se nepoužil.
 
+## 2026-12-05 — stejný děj, otázky „Kdy“ a „Kde“
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+Ke stejnému ději patří otázka na čas a otázka na místo.
+Nepřibyl žádný slovní tvar. Audit proti 1689 ostatním
+záznamům nenašel chyby ani varování. Dataset má 1407
+tréninkových, 263 validačních a 33 testovacích scén.
+
+Běh `b792e26351534c1893768442a07b7627` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil 32 scén z obou lekcí „Kdy“ a 80 starších scén
+vybraných z obtížností context a multi-object (seed 23),
+celkem 112 scén z JSONL (revize 3900212941403525330).
+CUDA, 600 kroků, rychlost 0,000035, seed 41, dávka 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,339740.
+
+Na známých dvojicích se kandidát zlepšil u „Kde“
+na 7/8 proti 1/8, zatímco u „Kdy“ měly oba 0/8.
+Žádná celá dvojice nebyla správně. Na oddělených
+otázkách „Kdy“ zůstaly oba na 0/8. U dřívějších
+scén s obráceným pořadím vyprávění měly oba 3/8.
+Kandidát získal na celé validaci 88/263 proti
+107/263, u pořadí přesunů 5/12 proti 7/12, u
+časových otázek na polohu 1/4 proti 2/4, u původního
+ručníku 28/70 proti 34/70, u známého hrnku 111/160
+proti 120/160 a u odděleného hrnku 1/3 proti 2/3.
+Parafráze vyšly oběma 2/2.
+
+Ponechávám referenci. Příští pokus cíleně ověří,
+zda se Amy může naučit časové odpovědi v samostatné
+krátké lekci. Změří se oddělená validace i retence
+polohy. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
