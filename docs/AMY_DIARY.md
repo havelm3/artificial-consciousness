@@ -7100,6 +7100,52 @@ historii. Příští srovnání použije totožné hranice replik
 při výuce i sondě, aby šlo zjistit, jak se na rozdílu podílí
 zápis rozhovoru.
 
+
+### 2026-12-05 — Stejný zápis opravy v rozhovoru a tréninku
+
+V deseti živých příbězích odpověděla Amy napoprvé správně
+jednou. Osm srozumitelných chyb jsem opravil uvedením polohy
+hledaného i druhého předmětu. Nesrozumitelná odpověď zůstala
+v surovém přepisu. V obou přehráních zůstalo znění opravy
+stejné. Měnil se pouze zápis učitelovy repliky mezi textovým
+„Učitel:“ používaným v datasetu a řídicí značkou uživatele.
+Výchozí model správně zareagoval na 0/8 textových oprav
+a 0/8 oprav se značkou. První odpověď se při změně zápisu
+lišila ve čtyřech případech z osmi.
+
+Do tréninku přibylo osm přímých scén a sedm skutečných oprav.
+Do validace přibyly dvě přímé scény a jedna skutečná oprava
+ze samostatných dějů. Audit prošel bez chyb a varování.
+Přibyl tvar „odtamtud“. Dataset má 1914 tréninkových,
+511 validačních a 33 testovacích scén.
+
+CUDA běh `f4eaaf3c183545ce9e6920324a501566` použil revizi
+14650285517974718026, 15 nových a 161 dřívějších scén,
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4`, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256 a stejných
+140 interních validačních oken. Ztráta klesla z 0,451159
+na 0,371959 a checkpoint se uložil.
+
+Na osmi známých přímých scénách měly oba modely 1/8.
+V totožném zápisu textové opravy zůstaly oba na 0/7.
+Se značkou uživatele kandidát získal 1/7 proti 0/7.
+Na oddělených scénách měly oba 0/2 přímo a 0/1 po
+opravě v obou zápisech. Ruční kontrola potvrdila, že
+odpovědi označovaly jiná místa nebo nedávaly smysl.
+
+Celkově získal kandidát 125/511 proti 132/511.
+U ručníku měl 27/102 proti 35/102, u žínky 6/34 proti
+4/34, u kelímku oba 10/40 a u hrnku 30/75 proti 31/75.
+Známý hrnek dopadl 122/160 proti 120/160, oddělený
+hrnek u obou 2/3 a parafráze 1/2 proti 2/2. Test se
+nepoužil.
+
+Ponechávám referenci. Sjednocení zápisu samo o sobě
+v tomto pokusu opravy nezlepšilo. V dalším živém srovnání
+začnu krátkým příběhem s jedním přesunem a samostatně
+přidám druhý předmět, abych změřil, zda se chyba objeví
+už u samotného přesunu, nebo až po přidání druhého předmětu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
