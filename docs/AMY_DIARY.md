@@ -6532,6 +6532,39 @@ V další iteraci rozšířit otázky „Co“ o nové dvojice se
 stejným slovesem a jiným přesunutým předmětem.
 Test se nepoužil.
 
+## 2026-12-05 — stejná věta, jiný přesunutý předmět
+
+V 24 krátkých rozhovorech jsem dával Amy dvojice se stejnou
+otázkou i stejným cílem přesunu. Měnilo se jen jméno
+přesunutého předmětu. Referenční Amy 21krát uvedla místo
+a třikrát vygenerovala nesrozumitelnou repliku. Přepis je v
+`snapshots/transformer/position-live-what-contrast/rollout.json`.
+Čtyři dvojice s přímými otázkami a opravami jsou v tréninku
+a čtyři odlišné dvojice ve validaci. Nepřibyl slovní tvar.
+Audity nenašly chyby ani varování. Dataset má 1675
+tréninkových, 372 validačních a 33 testovacích scén.
+
+Běh `848a2da602854977873ee5633fe0cdeb` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+rozšířil předchozích 44 scén o 16 nových otázek „Co“
+a 16 starších otázek „Kde“ včetně osmi scén s hrnkem
+(revize 3787093814400579136). Použil 76 scén z JSONL,
+CUDA, 600 kroků, rychlost 0,000035, seed 41, dávku 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,383559.
+
+Na známých nových scénách kandidát získal 5/16 proti
+0/16. Na nových oddělených scénách měly oba modely
+0/8 u přímých otázek a 0/8 u oprav. Oba měly 0/4
+úplných přímých dvojic. Na celé validaci získal kandidát
+115/372 proti 124/372, u známého hrnku 112/160 proti
+120/160, u odděleného hrnku 1/3 proti 2/3 a u parafrází
+oba 2/2.
+
+Ponechávám referenci. Příště odděleně změřit, zda nové
+tvary odpovědí selhávají i při výběru ze dvou předmětů
+uvedených ve scéně. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
