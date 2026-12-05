@@ -4327,6 +4327,33 @@ Oddělené vysvětlující dialogy zůstaly na 1/4. Širší výběr
 pomohl udržet starší lekci hrnku. Kvůli regresi v časových
 scénách ponechávám referenci. Test se nepoužil.
 
+### 5. prosince 2026 Širší výběr se dvěma seedy
+
+Přidal jsem čtyři původní scény s časovými otázkami
+a známými předměty. Dataset má 1035 tréninkových scén.
+Přibyly dva slovní tvary. Audit proti zbývajícím 1277
+záznamům nenašel chyby, varování ani překryvy.
+
+Oba běhy použily stejný výběr 169 scén z JSONL (revize
+7068641366502064834), referenci `2f3bc27725b5468bb646bcb6717b4ef4`,
+600 kroků CUDA, rychlost 0,00002, dávku 2, okno 256
+a 140 validačních oken. Výchozí ztráta byla 0,451159.
+
+| Seed | Běh | Ztráta | Validace | Známý hrnek | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|
+| 41 | `66ad8f63eef54271ad892093bbe2dcf8` | 0,336547 | 97/211 | 122/160 | 1/3 |
+| 67 | `6b8ec7876f8641ad86e738937346b8b9` | 0,335797 | 95/211 | 122/160 | 1/3 |
+| Reference | | | 97/211 | 120/160 | 2/3 |
+
+Na čtyřech nových známých scénách měly oba běhy i reference
+2/4. Časové skupiny zůstaly na 18/32 proti referenčním
+20/32, poslední známá poloha na 0/4. Celé kontrastní
+dvojice měly 2/8 proti referenční 1/8. Předchozí širší
+výběr měl 100/211 a na oddělené lekci hrnku 2/3.
+Referenci ponechávám. Příště prověřím jednodušší přechod
+od jedné změny k dvojímu přesunu ve stejné scéně.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
