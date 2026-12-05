@@ -3357,6 +3357,31 @@ pravděpodobnosti vět. Výsledek u těchto dvojic
 ukazuje preferenci už při bodování doplněné odpovědi.
 Výchozí checkpoint ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Častější procvičování opačných poloh
+
+Přidal jsem šest scén s hrnkem, ručníkem a brýlemi.
+Audit proti 1091 starším záznamům nenašel chyby ani
+přesné překryvy. Sada má 895 tréninkových scén.
+`mixed-location-focus-0753` obsahoval 52 starších
+příkladů cílových dvojic, 160 scén s jinými otázkami
+vybraných se seedem 23 a šest nových. Běh
+`a26f9a6c1a8e4b6f8f1b04729d992430` použil checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`, CUDA,
+verzi dat 17270065565754323031, 450 kroků, okno 128,
+dávku 2, rychlost 0,00002, seed 23 a 78 validačních
+oken. Ztráta klesla z 0,440076 na 0,260240.
+
+Kandidát dosáhl 81/167 oproti referenci 82/167.
+Čtveřice s prohozenými polohami stoupla z 1/4 na 2/4,
+ale Amy v obou scénách každé dvojice dávala stejnou
+odpověď. U hrnku to byl stůl, u ručníku pračka.
+Časové scény stouply ze 4/8 na 5/8, miska a kelímek
+z 2/12 na 3/12 a zásuvka z 1/4 na 2/4. Krabice
+zůstala na 7/16, hrnek na 120/160 známých a 2/3
+oddělených scén. Výchozí checkpoint ponechávám.
+Pro další pokus má smysl sledovat počet celých správných
+dvojic, který zůstal na 0/2. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
