@@ -3852,6 +3852,31 @@ Největší rozdíl v cílové skupině byl u otázek na požadovaný
 Součet všech časových skupin zůstal pod referencí.
 Referenční checkpoint ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Koupelnové monology a dřívější poloha
+
+Přidal jsem čtyři původní monology o ručníku, hrnku a
+kelímku. Dvakrát se otázka ptá na dřívější a dvakrát na
+aktuální polohu. Dataset má 967 tréninkových scén. Přibylo
+šest slovních tvarů. Audit proti zbývajícím 1197 záznamům
+nenašel chyby, varování ani překryvy.
+
+Běh `9d5bf1b4481d47498e91bab3fcb586ac` začal z ověřené
+reference `2f3bc27725b5468bb646bcb6717b4ef4`. Použil JSONL
+z předchozího monologového pokusu doplněný o čtyři scény,
+celkem 126 scén, revize 8288709041974836803. Parametry byly
+CUDA, 600 kroků, rychlost 0,00002, seed 23, dávka 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,334585.
+
+Nové známé monology stouply z 1/4 na 3/4. Širší validace
+klesla z 95/199 na 93/199 a časové skupiny z 20/32 na 18/32.
+Předchozí pokus se šesti monology měl 96/199 a 19/32.
+Na oddělených scénách s prohozenými polohami zůstal hrnek
+i ručník na 2/4, skóre celých dvojic na 1/4.
+Starší známá lekce hrnku stoupla ze 120/160 na 121/160,
+oddělená zůstala 2/3. Referenci ponechávám. Další pokus může
+ke stejnému typu přesunu přidat krátké příklady bez průběžného
+pojmenování polohy. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
