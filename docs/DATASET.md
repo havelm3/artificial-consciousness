@@ -26,6 +26,12 @@ uplatní se pouze na trénink. Validace se načte celá. Bez `--position-data`
 trénink použije dosavadní vstup. Manifest běhu zaznamenává volbu dat,
 filtry a hashe výsledných korpusů.
 
+Dovednost `revise_location_after_correction` obsahuje rozhovory,
+ve kterých Amy uvede chybnou polohu a druhý mluvčí ji opraví.
+Obě repliky jsou ve vstupní scéně. Cílem je nová, opravená odpověď.
+Na validaci sleduj přesnou shodu, opakování původní chyby a obě
+odpovědi ve dvojici se stejným chybným tipem a různými opravami.
+
 Volba `--cuda` použije nainstalovaný CUDA trenér Cognia.
 Pro delší dialogy v řadě o šířce 128 lze použít `--sequence-length 256`.
 Volba `--eval-windows` umožňuje použít pevný počet validačních oken.

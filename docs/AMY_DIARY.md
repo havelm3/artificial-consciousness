@@ -4405,6 +4405,40 @@ Referenci ponechávám. Příště rozšířím výuku do blízkého
 domácího tématu a časové skupiny použiji jako kontrolu
 retence. Test se nepoužil.
 
+### 5. prosince 2026 Oprava vlastní chybné odpovědi
+
+Přidal jsem osm tréninkových a šest oddělených validačních
+rozhovorů. Amy ve scéně uvede nesprávnou polohu, člověk ji
+opraví a cílová odpověď má respektovat opravu. Dvě validační
+scény sdílejí chybný tip, ale oprava udává pokaždé jiné místo.
+Dataset má 1051 tréninkových a 217 validačních scén. Trénink
+přidal sedm slovních tvarů včetně jména Amy. Audit obou
+skupin nenašel chyby, varování ani překryvy.
+
+Oba běhy použily referenci `2f3bc27725b5468bb646bcb6717b4ef4`,
+600 kroků CUDA, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 oken z původních 167 validačních scén. Kontrola měla
+80 stejných scén opakování, běh s opravami k nim přidal osm
+nových dialogů. Výchozí ztráta byla 0,451159.
+
+| Varianta | Běh | Revize dat | Ztráta | Známé opravy | Oddělené opravy | Celá validace |
+|---|---|---:|---:|---:|---:|---:|
+| Reference | | | | 6/8 | 4/6 | 101/217 |
+| Kontrola | `9da6dbede93641b082fd0483be8a9f45` | 16391804676003180831 | 0,353060 | 3/8 | 2/6 | 96/217 |
+| S opravami | `126c421095384e5a8466d135f2c608ee` | 1835462645453394948 | 0,351676 | 7/8 | 3/6 | 102/217 |
+
+Na oddělených opravách zopakovala kontrola původní chybný
+tip dvakrát, kandidát a reference jednou. Žádný model
+nevyřešil obě scény v dvojici se stejnou chybou a různou
+opravou. Na původních 211 scénách měly reference, kontrola
+a kandidát 97, 94 a 99 správných odpovědí. Časové skupiny
+měly 20/32, 16/32 a 18/32, oddělená poslední poloha
+0/4, 1/4 a 2/4. Známá lekce hrnku měla 120/160, 117/160
+a 117/160. Oddělená lekce měla 2/3, 1/3 a 2/3.
+Referenci ponechávám. Příště lze rozšířit vyvážené dvojice,
+v nichž se při stejné chybné odpovědi mění pouze oprava.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

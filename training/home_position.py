@@ -48,6 +48,10 @@ POSITION_OTHER_CONTAINER_RANGES = {
     "train": range(789, 849),
     "validation": range(127, 147),
 }
+POSITION_CORRECTION_RANGES = {
+    "train": range(1043, 1051),
+    "validation": range(211, 217),
+}
 
 POSITION_CASES = {
     "train": [
@@ -1100,6 +1104,14 @@ POSITION_CASES = {
         ("Ručník visel u umyvadla. Dítě ho složilo na pračku, protože u umyvadla zůstalo tričko.", "Kde je teď ručník?", "Na pračce."),
         ("Kelímek jsem přenesla ze stolu k umyvadlu a potom ho dala na pračku. Kartáček jsem nechala u umyvadla.", "Kde je teď kelímek?", "Na pračce."),
         ("Brýle ležely na lavici. Pak jsem je položila na komodu a nakonec uklidila do zásuvky. Klíče zůstaly na komodě.", "Kde byly brýle, než jsem je uklidila do zásuvky?", "Na komodě."),
+        ("Amy: Hrnek je na stole. Máma: Ne, na stole je miska. Hrnek jsem po čaji dala do dřezu.", "Kde je hrnek po opravě?", "Ve dřezu."),
+        ("Amy řekla, že hrnek je ve dřezu. Táta ji opravil: Ve dřezu zůstal talíř, hrnek jsem postavil na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Amy: Ručník je na pračce. Dítě: Ne, na pračce leží tričko. Ručník visí u umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Amy: U umyvadla. Máma: Ptám se na ručník. U umyvadla je kartáček. Ručník jsem složila na pračku.", "Kde je ručník teď?", "Na pračce."),
+        ("Amy: Kelímek stojí na stole. Táta: To je hrnek. Kelímek jsem odnesl na lavici.", "Kde je kelímek?", "Na lavici."),
+        ("Amy si myslela, že brýle jsou v zásuvce. Děda řekl: V zásuvce jsou klíče, brýle leží na komodě.", "Kde jsou brýle?", "Na komodě."),
+        ("Amy: Kostka je v krabici. Dítě: Ne, krabici jsem zavřela prázdnou. Kostku jsem dala do misky.", "Kde je kostka?", "V misce."),
+        ("Amy: Klíče leží na lavici. Máma: Ne, tam leží čepice. Klíče jsem odnesla do zásuvky.", "Kde jsou klíče po opravě?", "V zásuvce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1313,6 +1325,12 @@ POSITION_CASES = {
         ("Před obědem jsem našel hrnek na stole. Bratr ho odnesl, když jsem nesl misku do kuchyně.", "Kde byl hrnek naposledy?", "Na stole."),
         ("U umyvadla stál kelímek vedle kartáčku. Sestra si kelímek vzala. Nevím, kam s ním šla.", "Kde byl kelímek naposledy?", "U umyvadla."),
         ("V zásuvce jsem odpoledne zahlédla klíče. Máma je vyndala, ale ze židle jsem pak už na klíče neviděla.", "Kde byly klíče naposledy?", "V zásuvce."),
+        ("Amy: Hrnek je na lavici. Dítě: Ne, na lavici jsem nechala čepici. Hrnek jsem postavila na pračku.", "Kde je hrnek po opravě?", "Na pračce."),
+        ("Amy: Hrnek je na lavici. Dítě: Ne, na lavici jsem nechala čepici. Hrnek jsem dala do dřezu.", "Kde je hrnek po opravě?", "Ve dřezu."),
+        ("Amy hledala ručník na židli. Táta jí řekl, že na židli leží jen tričko. Ručník pověsil k umyvadlu.", "Kde je ručník?", "U umyvadla."),
+        ("Amy: Ručník je u umyvadla. Máma: Tam býval ráno. Po sprše jsem ho přenesla na židli.", "Kde je ručník teď?", "Na židli."),
+        ("Amy odpověděla, že kelímek je ve dřezu. Dítě ji opravilo: Ve dřezu mám talíř, kelímek jsem položila na stůl.", "Kde je kelímek?", "Na stole."),
+        ("Amy: Klíče jsou v misce. Táta: Misku jsem vyprázdnil. Klíče jsem odložil na lavici.", "Kde jsou klíče?", "Na lavici."),
     ],
     "test": [
         # The first six cases form the original progression gate.
