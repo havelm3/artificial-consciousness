@@ -4548,6 +4548,33 @@ poloha 1/4 proti referenčním 0/4. Známá lekce hrnku stoupla
 ze 117/160 na 121/160, oddělená zůstala 1/3 proti
 referenčním 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Přesuny nádobí vedle hrnku
+
+Přidal jsem čtyři původní scény s talířem, miskou a
+hrnkem. Trénují určení správného předmětu, když se přesune
+jen některý z nich. Dataset má 1071 tréninkových scén.
+Slovní zásoba se nezměnila. Audit proti zbývajícím 1323
+záznamům nenašel chyby ani varování.
+
+Běh `1161a2a3b23b4049a2760d81b9655cf6` doplnil předchozí
+výběr o čtyři scény, celkem použil 116 scén z JSONL
+(revize 18089443508368164421). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA, 600 kroků,
+rychlost 0,00002, seed 41, dávku 2, okno 256 a 140 oken.
+Ztráta klesla z 0,451159 na 0,346157.
+
+Nové známé scény měly 4/4 proti 2/4 u reference i předchozího
+běhu. Celá validace měla 108/221 proti referenčním 103/221.
+Na 211 scénách mimo oddělené opravy to bylo 102 proti 97.
+Oddělené opravy měly 6/10 stejně jako reference, kandidát
+zopakoval jeden odmítnutý tip proti dvěma u reference
+a zvládl jednu celou dvojici ze tří proti referenčním 0/3.
+Časové skupiny měly 18/32 proti referenčním 20/32,
+poslední známá poloha 1/4 proti 0/4. Oddělená lekce hrnku
+se vrátila na referenční 2/3, známá měla 121/160 proti
+120/160. Kvůli regresi v časové skupině ponechávám
+referenci. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
