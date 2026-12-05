@@ -4774,6 +4774,31 @@ a 0/3 celých dvojic. Lekce hrnku měla 120/160 známých
 a 2/3 oddělených scén, stejně jako reference.
 Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Komoda, věšák a lavice
+
+Přidal jsem čtyři původní scény s polohami, které model
+zaměňoval na oddělených předsíňových otázkách. Dataset má
+1107 tréninkových scén. Přibyl jeden slovní tvar. Audit
+proti zbývajícím 1363 záznamům nenašel chyby ani varování.
+
+Běh `b63e06d3f08343c8bb0c1ac77f26e398` doplnil předchozí
+výběr o čtyři scény, celkem použil 228 scén z JSONL
+(revize 6130057145712246163). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,350823.
+
+Nové známé scény měly 1/4 proti 0/4 u reference a předchozího
+běhu. Oddělená předsíň zůstala 1/4 proti 0/4 u reference.
+Širší validace měla 99/225 proti referenčním 103/225.
+Časové skupiny měly 17/32 proti referenčním 20/32,
+poslední známá poloha i nádobí zůstaly na 0/4. Oddělené
+opravy měly 7/10, dvě zopakované chyby a 1/3 celých dvojic
+proti referenčním 6/10, dvěma chybám a 0/3 dvojic.
+Lekce hrnku měla 120/160 známých a 1/3 oddělených scén
+proti referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
