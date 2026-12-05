@@ -4875,6 +4875,32 @@ Lekce hrnku měla 119/160 známých a 2/3 oddělených scén
 proti referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Dvě rychlosti učení na předsíňových scénách
+
+Přidal jsem čtyři původní krátké scény, v nichž se poloha
+jednoho předmětu odlišuje od druhého. Dataset má 1123
+tréninkových scén. Přibyl jeden slovní tvar. Audit proti
+zbývajícím 1383 záznamům nenašel chyby ani varování.
+
+Oba běhy použily stejných 244 scén z JSONL (revize
+15920177909087481472), referenci `2f3bc27725b5468bb646bcb6717b4ef4`,
+600 kroků CUDA, seed 23, dávku 2, okno 256 a 140 validačních
+oken. Lišila se rychlost učení. Výchozí ztráta byla 0,451159.
+
+| Rychlost | Běh | Ztráta | Validace | Známé nové | Oddělená nová předsíň | Známý hrnek | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0,000012 | `57242803c159490e9e61916974fc9d22` | 0,350047 | 99/229 | 2/4 | 0/4 | 120/160 | 2/3 |
+| 0,00003 | `9fa8f57fbd9647699538b80eb39357be` | 0,309993 | 104/229 | 4/4 | 2/4 | 118/160 | 1/3 |
+| Reference | | | 103/229 | 0/4 | 0/4 | 120/160 | 2/3 |
+
+Na dřívější oddělené předsíni měly oba běhy 1/4 proti
+referenčním 0/4 a v časových skupinách 18/32 proti
+referenčním 20/32. Nádobí a poslední známá poloha zůstaly
+0/4. Oddělené opravy měly 6/10 a 7/10 proti referenčním
+6/10. Vyšší rychlost poprvé pomohla na nových oddělených
+předsíňových scénách, zhoršila ale oddělenou lekci hrnku.
+Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
