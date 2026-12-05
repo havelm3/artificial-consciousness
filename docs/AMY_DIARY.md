@@ -3987,6 +3987,35 @@ Referenci ponechávám. Příště prověřím, které odpovědi oba
 modely volí při prohození, a procvičím příslušné vazby
 na odlišných scénách. Test se nepoužil.
 
+### 5. prosince 2026 Vazba předmětu k jeho poloze
+
+V předchozím běhu Amy ve všech čtyřech scénách nových dvojic
+uvedla místo druhého předmětu, které bylo zmíněno nakonec.
+Reference to udělala ve třech případech. Přidal jsem čtyři
+odlišné tréninkové scény, v nichž další věty mění polohu
+vedlejšího předmětu. Dataset má 991 tréninkových scén.
+Přibylo pět slovních tvarů. Audit proti zbývajícím 1225
+záznamům nenašel chyby, varování ani překryvy.
+
+Běh `a79991245136405f98315a2b2519c5af` použil 150 scén
+z JSONL (revize 14264824745000843537). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,00002, seed 23, dávka 2, okno 256
+a 140 oken z původních 167 validačních scén. Ztráta klesla
+z 0,451159 na 0,340748.
+
+Nové známé scény zůstaly na 2/4. V nových validačních
+dvojicích kandidát opět uvedl čtyřikrát místo druhého
+předmětu a získal 0/4. Celá validace měla 94/203 proti
+95/203 u reference, časové skupiny 17/32 proti 20/32.
+Na starších kontrastech kandidát stoupl ze 4/8 na 5/8
+a z 1/4 na 2/4 celých dvojic. Oddělené vysvětlující dialogy
+zůstaly 1/4. Starší lekce hrnku měla 121/160 známých a
+2/3 oddělených scén proti referenčním 120/160 a 2/3.
+Referenci ponechávám. Další pokus může cílit na stejnou
+scénu se dvěma různými otázkami, jednou na každý předmět.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
