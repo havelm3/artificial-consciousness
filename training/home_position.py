@@ -53,8 +53,8 @@ POSITION_CORRECTION_RANGES = {
     "validation": range(211, 221),
 }
 POSITION_JUSTIFICATION_RANGES = {
-    "train": range(1167, 1179),
-    "validation": range(237, 243),
+    "train": range(1167, 1183),
+    "validation": range(237, 247),
 }
 POSITION_REJECTED_ANSWERS = {
     "train": (
@@ -1258,6 +1258,10 @@ POSITION_CASES = {
         ("Máma: Hrnek jsem ze dřezu dala na lavici. Amy: Ve dřezu.", "Proč ve dřezu?", "Na lavici, ze dřezu jsi ho vzala."),
         ("Táta: Ručník jsem ze židle přenesl k umyvadlu. Amy: U umyvadla.", "Proč u umyvadla?", "U umyvadla, tam jsi ho přenesl."),
         ("Táta: Ručník jsem ze židle přenesl k umyvadlu. Amy: Na židli.", "Proč na židli?", "U umyvadla, ze židle jsi ho vzal."),
+        ("Máma: Kelímek jsem vzala z pračky a postavila na stůl. Amy: Na stole.", "Proč na stole?", "Na stole, tam jsi ho postavila."),
+        ("Máma: Kelímek jsem vzala z pračky a postavila na stůl. Amy: Na pračce.", "Proč na pračce?", "Na stole, z pračky jsi ho vzala."),
+        ("Táta: Brýle jsem vzal z komody a schoval do zásuvky. Amy: V zásuvce.", "Proč v zásuvce?", "V zásuvce, tam jsi je schoval."),
+        ("Táta: Brýle jsem vzal z komody a schoval do zásuvky. Amy: Na komodě.", "Proč na komodě?", "V zásuvce, z komody jsi je vzal."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1503,6 +1507,10 @@ POSITION_CASES = {
         ("Máma: Ručník jsem vzala z pračky a po koupání ho pověsila k umyvadlu. Na pračce leží tričko. Amy: Ručník je na pračce.", "Proč si myslíš, že je ručník na pračce?", "Ručník je u umyvadla, protože jsi ho z pračky sundala a pověsila."),
         ("Táta: Brýle jsem vzal z lavice a odložil na komodu. Klíče jsem nechal na lavici. Amy: Brýle jsou na komodě.", "Proč myslíš, že jsou brýle na komodě?", "Brýle jsou na komodě, protože jsi je tam odložil."),
         ("Táta: Brýle jsem vzal z lavice a odložil na komodu. Klíče jsem nechal na lavici. Amy: Brýle jsou na lavici.", "Proč myslíš, že jsou brýle na lavici?", "Brýle jsou na komodě, protože jsi je z lavice odnesl a klíče tam nechal."),
+        ("Táta: Hrnek jsem sundal z lavice a nechal na stole. Amy: Na stole.", "Proč na stole?", "Na stole, tam jsi ho nechal."),
+        ("Táta: Hrnek jsem sundal z lavice a nechal na stole. Amy: Na lavici.", "Proč na lavici?", "Na stole, z lavice jsi ho sundal."),
+        ("Máma: Ručník jsem od umyvadla položila na židli. Amy: Na židli.", "Proč na židli?", "Na židli, tam jsi ho položila."),
+        ("Máma: Ručník jsem od umyvadla položila na židli. Amy: U umyvadla.", "Proč u umyvadla?", "Na židli, od umyvadla jsi ho vzala."),
     ],
     "test": [
         # The first six cases form the original progression gate.

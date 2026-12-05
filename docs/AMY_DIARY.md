@@ -5265,6 +5265,34 @@ na 104/160, oddělená zůstala 2/3. Referenci ponechávám.
 Pro další ověření lze přidat oddělené příklady se stejně
 krátkou odpovědí. Test se nepoužil.
 
+### 5. prosince 2026 Oddělené krátké otázky „proč“
+
+Přidal jsem dvě původní tréninkové a dvě oddělené
+validační dvojice s krátkým zdůvodněním. Dataset má
+1183 tréninkových a 247 validačních scén. Slovní zásoba
+se nezměnila. Audit obou skupin nenašel chyby ani varování.
+
+Běh `b2177bbc03ef4be193f1a6b29c8b4222` doplnil předchozí
+výběr o čtyři scény, celkem použil 64 scén z JSONL
+(revize 18122971928306175720). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 1000 kroků, rychlost 0,00004, seed 41, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,429291. Vůči předchozímu běhu se vedle
+dat snížila rychlost učení.
+
+Všechny tři měřené modely měly 0/4 přesných odpovědí
+na nových známých scénách, 0/4 na krátkých oddělených
+a 0/6 na delších oddělených otázkách „proč“. Na krátké
+validaci každý model jednou správně uvedl polohu při
+potvrzení, žádný neuvedl správnou polohu při opravě
+ani nedodal správné zdůvodnění. Širší validace měla
+78/247 proti předchozím 86/247 a referenčním 104/247.
+Časové skupiny měly 15/32 proti referenčním 20/32,
+lekce hrnku 109/160 známých a 2/3 oddělených scén proti
+referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
