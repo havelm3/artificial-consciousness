@@ -7371,6 +7371,53 @@ stejný cíl uveden jen jako součást přesunu. V živých
 rozhovorech ověřím, zda Amy dokáže výslovný výsledek
 použít k opravě prvního tipu.
 
+
+### 2026-12-05 — Výslovný výsledek přesunu a jeho využití při opravě
+
+V osmi původních dějích jsem porovnal popis přesunu a tentýž
+popis s krátkou větou o výsledné poloze. V obou variantách
+měla reference 2/8 správně, ale po doplnění věty uspěla
+u jiného příběhu. V šesti živých opravách stejnou větou
+správnou polohu použila jednou.
+
+Dataset dostal 12 přímých scén a čtyři skutečné opravy
+do tréninku a čtyři přímé scény a dvě opravy ze dvou
+samostatných příběhů do validace. Audit prošel bez chyb
+a varování. Počet slovních tvarů v tréninku se nezměnil.
+Dataset má 2016 tréninkových, 545 validačních a 33
+testovacích scén.
+
+Porovnal jsem dva CUDA běhy se stejnými 80 staršími
+scénami a čtyřmi opravami. V každém je také šest přímých
+scén ze stejných dějů. Jedna větev vidí pouze popis
+přesunu, druhá i výslovný výsledek. Každý běh začal
+z `2f3bc27725b5468bb646bcb6717b4ef4` a použil 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256
+a všech 545 scén pro interní validační ztrátu.
+
+Větev s přesunem `009d570b30d74faaad0d576174e61690` (revize
+10735239621602341628) snížila ztrátu z 1,418480 na 1,176700.
+Větev s výsledkem `1dbbed63384f463a854c8799d3293cf1` (revize
+13190541019224399590) ji snížila na 1,178700. Oba checkpointy
+se uložily. Na celém novém tréninkovém bloku měla reference
+5/16, větev s přesunem 7/16 a větev s výsledkem 5/16.
+Na čtyřech známých opravách měly všechny modely 1/4.
+
+Na čtyřech nových přímých otázkách měly všechny modely
+0/4. Na dvou nových opravách obě větve získaly 1/2
+proti referenčním 0/2. Po opravě obě uvedly, že kelímek
+je na komodě. Celková validace je u obou větví 129/545
+proti referenčním 136/545. U ručníku měly větve 26/106
+a 24/106 proti 35/106, u žínky obě 6/40 proti 5/40,
+u kelímku obě 14/47 proti 10/47 a u hrnku všechny 32/78.
+Známý hrnek skončil u všech 120/160, oddělený 2/3 a
+parafráze u obou kandidátů 1/2 proti 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště vyzkouším více živých oprav
+se stejnou první chybnou polohou a různou správnou
+polohou, aby šlo oddělit vliv učitelovy věty od opakování
+stejné odpovědi.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
