@@ -5657,6 +5657,39 @@ Ponechávám referenci. Příště procvičit na stejném ději
 otázky na místo po prvním přesunu a po druhém a zvýšit
 podíl scén s pořadím ve výběru pro trénink. Test se nepoužil.
 
+## 2026-12-05 — stejný děj, dvě otázky na čas
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+V každé dvojici se otázky ptají na místo téhož předmětu
+v různých časech. Přibyly tvary „koupáním“, „prvním“,
+„přesunu“, „sprchou“ a „úklidem“. Audit proti 1561
+ostatním záznamům nenašel chyby ani varování. Dataset má
+1295 tréninkových, 247 validačních a 33 testovacích scén.
+
+Běh `da8527e6724f4c208a824d9ca22fbeef` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr měl
+251 scén z JSONL (revize 12604752661370866803), včetně
+16 nových a 19 dalších starších scén o pořadí a čase,
+které v předchozím lokálním výběru chyběly.
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 validačních oken. Ztráta na interním
+validačním výběru klesla z 0,451159 na 0,385654.
+
+Na známých nových scénách kandidát získal 7/16 proti
+5/16 u reference. V otázkách na dřívější polohu měl
+3/8 proti 0/8 a obě otázky vyřešil v 1/8 dvojic
+proti 0/8. Na oddělených otázkách na konkrétní čas
+ale získal 0/4 proti 2/4, u pořadí přesunů 5/12
+proti 7/12, u návratu 3/4 proti 4/4 a u ručníku
+31/70 proti 34/70. V celé validaci měl 97/247 proti
+104/247, u poslední známé polohy oba 0/8, u známého
+hrnku oba 120/160 a u odděleného hrnku oba 2/3.
+Parafráze měl kandidát 1/2 proti 2/2.
+
+Ponechávám referenci. Příště vyzkoušet dvojice se stejnou
+otázkou a opačným pořadím dvou známých přesunů.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
