@@ -5690,6 +5690,39 @@ Ponechávám referenci. Příště vyzkoušet dvojice se stejnou
 otázkou a opačným pořadím dvou známých přesunů.
 Test se nepoužil.
 
+## 2026-12-05 — opačné pořadí při stejné otázce
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+V každé dvojici končí předmět na opačném z dvojice
+míst a otázka zůstává stejná. Přibyly tvary „myla“
+a „spaním“. Audit proti 1577 ostatním záznamům nenašel
+chyby ani varování. Dataset má 1311 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `420a73303ecd465caf7ce4a7205a8495` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil předchozích 251 a 16 nových scén z JSONL
+(revize 14788046345953951013). CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na
+0,388168.
+
+Kandidát získal na nových známých scénách 9/16 proti
+7/16 u reference. Obě otázky správně zodpověděl ve
+3/8 dvojic proti 2/8. Oba modely měnily odpověď v 7/8
+dvojic, správná změna ale vyšla méně často.
+Na oddělených scénách měl kandidát u pořadí 4/12 proti
+7/12, u otázky na konkrétní čas 1/4 proti 2/4, u návratu
+oba 4/4 a u ručníku 31/70 proti 34/70. V celé validaci
+měl 96/247 proti 104/247, u poslední známé polohy oba
+0/8, u známého hrnku oba 120/160 a u odděleného hrnku
+oba 2/3. Parafráze měl kandidát 1/2 proti 2/2.
+
+Ponechávám referenci. Příští dávku rozšířit o předsíň
+a spojit nové situace s koupelnou v krátkých dějích,
+v nichž se poloha mění při přechodu mezi místnostmi.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
