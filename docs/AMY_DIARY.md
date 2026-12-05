@@ -3321,6 +3321,42 @@ Výchozí checkpoint ponechávám. Příště zařadím i
 dvojice se stejnou vazbou, ale jiným pořadím vět,
 a změřím správnost celé dvojice. Test se nepoužil.
 
+### 5. prosince 2026 Skóre možných odpovědí při prohození poloh
+
+Přidal jsem čtyři tréninkové scény ve dvou dvojicích
+s opačným pořadím vět a stejnou správnou polohou.
+Audit nenašel chyby, varování ani přesný překryv.
+Sada má 889 tréninkových a 167 validačních scén.
+
+CUDA běh `e93d06797d424d63a9b833bdb2b85cae` použil
+`mixed-order-check-0748`, verzi dat 11788145923788028094
+a checkpoint `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Parametry byly 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 78 oken z 95 původních scén.
+Ztráta klesla z 0,440076 na 0,305339.
+
+Opravil jsem bodování koncové interpunkce u cíle
+a ukončovací značky v odpovědi. Přeměřená reference
+zůstala na 82/167. Kandidát měl 81/167, ve čtveřici
+s prohozenými polohami zůstal na 1/4. Miska a kelímek
+stouply z 2/12 na 3/12, zásuvka z 1/4 na 2/4, krabice
+zůstala na 7/16 a časové scény klesly ze 4/8 na 3/8.
+Lekce hrnku měla 2/3 oddělených a 122/160 známých scén.
+
+U čtyř scén 163 až 166 jsem u reference samostatně
+změřil ztrátu pro obě polohy v každé dvojici. Cognia
+v režimu `--dry-run --assistant-only` dostala stejný
+popis s jednou z možných odpovědí jako jediný záznam
+opakovaný desetkrát, s oknem 64 a jedním validačním
+oknem. Nižší ztrátu měl u obou scén hrnku stůl
+(0,002927 a 0,000777 proti 2,475 a 2,595 pro lavici).
+U obou scén ručníku vyšla lépe pračka (0,001252
+a 0,016863 proti 5,562 a 3,571 pro židli).
+Jde o ztrátu na hodnocených tokenech, ne o úplné
+pravděpodobnosti vět. Výsledek u těchto dvojic
+ukazuje preferenci už při bodování doplněné odpovědi.
+Výchozí checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

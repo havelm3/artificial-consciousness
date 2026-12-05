@@ -163,8 +163,8 @@ def main():
             prompt = position_chat_prompt(question, args.compact_chat) if args.chat_format else question + " "
             completion, status = generate(prompt, runner, model, checkpoint, tokenizer, url)
             if args.suite == "position":
-                first_sentence = re.split(r"[.!?\n]", completion, maxsplit=1)[0].strip()
-                matched = first_sentence.casefold() == target.removesuffix(".").casefold()
+                first_sentence = re.split(r"[.!?\n]|<\|end\|>", completion, maxsplit=1)[0].strip()
+                matched = first_sentence.casefold() == target.rstrip(".!?").casefold()
             else:
                 matched = bool(re.search(rf"\b{re.escape(target)}\b", completion.casefold()))
             rows.append({"lesson": theme, "prompt": question, "target": target,
