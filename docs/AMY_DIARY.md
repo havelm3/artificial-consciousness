@@ -6498,6 +6498,40 @@ Ponechávám referenci. Příště vyzkoušet vyvážený výběr
 jednoduchých otázek „Co“ a „Kde“, aby trénink nového
 druhu odpovědi v celé sadě nezanikl. Test se nepoužil.
 
+## 2026-12-05 — vyvážené otázky „Co“ a „Kde“
+
+Ve 12 nových rozhovorech referenční Amy jedenáctkrát
+odpověděla místem na otázku o předmětu a jednou uvedla
+nesrozumitelnou repliku. Srozumitelné chyby dostaly
+krátkou učitelovu opravu. Do tréninku přibylo osm oprav
+a osm otázek na polohu ze stejných dějů. Tři další děje
+zůstaly oddělené a nesrozumitelná replika je jen v přepisu
+`snapshots/transformer/position-live-what-balanced/rollout.json`.
+Nepřibyl slovní tvar. Audity nenašly chyby ani varování.
+Dataset má 1659 tréninkových, 356 validačních a 33 testovacích scén.
+
+Běh `47d84af2ab494900807ceed8edf451ff` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil 22 otázek „Co“ a 22 otázek „Kde“, včetně
+14 starších scén hrnku vybraných se seedem 23 (revize
+13013428803688763776). CUDA, 600 kroků, rychlost
+0,000035, seed 41, dávka 2, kontext 256 a 140 interních
+validačních oken. Ztráta klesla z 0,451159 na 0,383695.
+
+Na známých nových scénách kandidát získal 10/16 proti
+3/16 a v opravách předmětu 3/8 proti 0/8. V sedmi
+oddělených dějích z obou dávek měl kandidát 1/7 u
+přímé otázky na předmět a 1/7 po opravě proti 0/7
+v obou případech u reference. V obou případech uspěl
+v témže ději s žínkou. U polohy měly oba modely 4/7.
+
+Na celé validaci kandidát získal 121/356 proti 124/356.
+Známý hrnek měl 111/160 proti 120/160, oddělený hrnek
+oba 2/3 a parafráze 2/2. Ponechávám referenci.
+V další iteraci rozšířit otázky „Co“ o nové dvojice se
+stejným slovesem a jiným přesunutým předmětem.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
