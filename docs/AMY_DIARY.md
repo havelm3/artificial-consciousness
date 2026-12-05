@@ -5830,6 +5830,38 @@ Ponechávám referenci. Příště zařadit v tréninku více
 dějů s obráceným pořadím vyprávění a ponechat tyto
 čtyři dvojice oddělené. Test se nepoužil.
 
+## 2026-12-05 — pozdější událost zazní dřív
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+V ději je pozdější poloha zmíněna před dřívější a otázky
+se ptají na každý čas zvlášť. Přibyl tvar „odpoledne“.
+Audit proti 1649 ostatním záznamům nenašel chyby ani
+varování. Dataset má 1375 tréninkových, 255 validačních
+a 33 testovacích scén.
+
+Běh `1083fdeb24534f658dfd1b1b640e01ed` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil předchozích 315 a 16 nových scén z JSONL
+(revize 8274268041646804788). CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256
+a 140 interních validačních oken. Validační ztráta
+klesla z 0,451159 na 0,378872.
+
+Na známých nových scénách kandidát získal 6/16 proti
+4/16 u reference a oba měly 0/8 celých dvojic. Na
+oddělených dvojicích z minulé iterace měly oba 3/8
+jednotlivých scén a 0/4 dvojic. Kandidát v těchto
+osmi scénách odpověděl stejně jako předchozí kandidát.
+V celé validaci získal 100/255 proti 107/255, u pořadí
+5/12 proti 7/12, u časových otázek 1/4 proti 2/4
+a u původních otázek na ručník 32/70 proti 34/70.
+Známý hrnek měl 121/160 proti 120/160, oddělený hrnek
+oba 2/3 a parafráze oba 2/2.
+
+Ponechávám referenci. Příště procvičit samostatně, která
+ze dvou událostí se stala později, a změřit, zda potíže
+začínají už při rozlišení času. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
