@@ -1032,6 +1032,10 @@ POSITION_CASES = {
         ("Dítě: Ručník je na židli. Můžu ho dát k umyvadlu? Máma: Ano. Pověs ho tam. Dítě: Už visí u umyvadla. Máma: Teď ho složím a dám na pračku. Dítě: Je na pračce.", "Kde je teď ručník?", "Na pračce."),
         ("Táta: Klíče leží na lavici. Dám je do zásuvky. Dítě: Teď jsou v zásuvce. Táta: Potřebuji je, tak je vyndám a vrátím na lavici. Dítě: Zase jsou na lavici.", "Kde byly klíče, než je táta vrátil na lavici?", "V zásuvce."),
         ("Máma: Na pračce leží ručník a stojí hrnek. Přenesu hrnek na stůl. Dítě: Hrnek je na stole. Máma: Dám ho ještě do dřezu. Dítě: Teď je ve dřezu. Ručník je pořád na pračce.", "Kde je ručník?", "Na pračce."),
+        ("Dítě: Vzala jsem ručník z lavice a dala ho na pračku. Máma: Tam chvíli ležel. Dítě: Po koupání jsem ho pověsila k umyvadlu.", "Kde byl ručník, než jsem ho pověsila k umyvadlu?", "Na pračce."),
+        ("Táta: Hrnek jsem sundal z pračky a odnesl na stůl. Dítě: Vedle talíře? Táta: Ano, ale po snídani jsem ho dal do dřezu.", "Kde byl hrnek předtím, než ho táta dal do dřezu?", "Na stole."),
+        ("Máma: Na židli je ručník. Dám ho na pračku vedle kelímku. Dítě: Kelímek vezmu ke dřezu. Ručník nechám tam, kde je.", "Kde je teď ručník?", "Na pračce."),
+        ("Dítě: Ze dřezu jsem vzala hrnek a dala ho na lavici. Máma: Misku můžeš nechat na stole. Dítě: Dobře. Hrnek jsem po čaji vrátila do dřezu.", "Kde je teď hrnek?", "Ve dřezu."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

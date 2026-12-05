@@ -3907,6 +3907,31 @@ Známá lekce hrnku měla 120/160, 121/160 a 122/160,
 oddělená lekce zůstala 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Kratší repliky po vysvětlujících dialozích
+
+Přidal jsem čtyři původní krátké rozhovory o hrnku a ručníku.
+Poloha plyne z přesunu i v místech, kde ji postavy znovu
+nepojmenují. Dvě otázky míří na dřívější polohu. Dataset má
+979 tréninkových scén. Přibyly čtyři slovní tvary. Audit
+proti zbývajícím 1209 záznamům nenašel chyby ani varování.
+
+Běh `7437ee0595824144b3965f7fe513e7aa` doplnil předchozí
+výběr o čtyři nové dialogy, celkem použil 138 tréninkových
+scén z JSONL (revize 8593184660296987160). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,00002, seed 23, dávka 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,339653.
+
+Nové známé dialogy měly 4/4, předchozí běh 2/4 a reference
+1/4. Oddělené vysvětlující dialogy zůstaly na 1/4. Celá
+validace měla 93/199 oproti předchozím 94/199 a referenčním
+95/199. Časové skupiny zůstaly na 18/32 oproti 20/32
+u reference. Hrnek i ručník měly na kontrastech 2/4 a obě
+scény zůstaly správně v 1/4 dvojic. Známá lekce hrnku měla
+122/160 oproti referenčním 120/160, oddělená zůstala 2/3.
+Referenci ponechávám. Další pokus může cílit na rozdíl mezi
+dalším přesunem a přesunem jiného předmětu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
