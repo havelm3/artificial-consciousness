@@ -3382,6 +3382,32 @@ oddělených scén. Výchozí checkpoint ponechávám.
 Pro další pokus má smysl sledovat počet celých správných
 dvojic, který zůstal na 0/2. Test se nepoužil.
 
+### 5. prosince 2026 Výběr podle širší validační ztráty
+
+Přidal jsem šest původních scén s hrnkem, ručníkem
+a brýlemi, v nichž druhý předmět zůstane jinde.
+Audit proti 1097 starším záznamům nenašel chyby,
+varování ani přesné překryvy. Sada má 901 tréninkových
+a 167 validačních scén.
+
+Běh `f93a5771689b432a8b9c78f4e2c9ffe9` použil celý
+tréninkový split (verze dat 9921728852830528715) a
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+CUDA, 450 kroků, okno 128, dávka 2, rychlost 0,000008
+a seed 23. Trenér použil korpus všech 167 validačních
+scén a 140 oken oproti 78 oknům ze starších 95 scén.
+Výchozí ztráta v novém režimu byla 0,451888,
+po tréninku 0,370135.
+
+Reference i kandidát dosáhli 82/167. Miska a kelímek
+stouply z 2/12 na 3/12, zásuvka z 1/4 na 2/4
+a časové scény ze 4/8 na 5/8. Krabice zůstala 7/16,
+nové dvojice s prohozením 1/4 a 0/2 celých dvojic.
+Oddělená lekce hrnku měla 2/3, známé scény stouply
+ze 120/160 na 122/160. Výchozí checkpoint ponechávám.
+Pro případný příští běh ponechám stejný rozsah oken,
+aby šel oddělit vliv tréninkových dat. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
