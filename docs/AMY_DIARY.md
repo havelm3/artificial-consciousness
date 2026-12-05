@@ -5966,6 +5966,41 @@ dřívější dovednosti. Příští pokus vrátí scénám „Kde“
 stejný podíl jako otázkám „Kdy“ už od začátku a změří
 obě dovednosti. Test se nepoužil.
 
+## 2026-12-05 — stejný počet otázek na čas a místo
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích
+s otázkou „Kdy“ a „Kde“ nad stejným dějem. Nepřibyl
+žádný slovní tvar. Audit proti 1721 ostatním záznamům
+nenašel chyby ani varování. Dataset má 1439 tréninkových,
+263 validačních a 33 testovacích scén.
+
+Běh `e67846da90664c6d87570ca6b577bca9` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+obsahoval 48 otázek „Kdy“ a 48 „Kde“ z JSONL
+(revize 14440191275512807397), včetně 20 scén hrnku
+a 20 starších scén o poloze vybraných se seedem 23.
+CUDA, 600 kroků, rychlost 0,000035, seed 41, dávka 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,434867.
+
+Na známých nových scénách kandidát získal 9/16 proti
+6/16 u reference a na „Kdy“ 1/8 proti 0/8. Obě otázky
+zodpověděl správně v 1/8 dvojic proti 0/8.
+Na oddělených otázkách „Kdy“ měl 1/8 proti 0/8
+a obě varianty zůstaly na 0/4 dvojic. Na dřívějších
+scénách s obráceným pořadím vyprávění měl 1/8
+proti 3/8, u pořadí přesunů 5/12 proti 7/12,
+na původním ručníku 26/70 proti 34/70 a na celé
+validaci 84/263 proti 107/263. Známý hrnek měl
+111/160 proti 120/160, oddělený hrnek 1/3 proti
+2/3 a parafráze 1/2 proti 2/2.
+
+Ponechávám referenci. Příště změřit vedle volné
+odpovědi, zda Amy dokáže mezi dvěma uvedenými časy
+vybrat správný. Tím lze ověřit, zda potíže spočívají
+ve výběru času, ve formulaci odpovědi nebo v obojím.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
