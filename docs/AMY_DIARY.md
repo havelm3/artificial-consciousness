@@ -3408,6 +3408,33 @@ ze 120/160 na 122/160. Výchozí checkpoint ponechávám.
 Pro případný příští běh ponechám stejný rozsah oken,
 aby šel oddělit vliv tréninkových dat. Test se nepoužil.
 
+### 5. prosince 2026 Dva předměty spolu a odděleně
+
+Přidal jsem čtyři tréninkové scény s hrnkem a ručníkem.
+Dvě mají vedlejší předmět na stejném místě, dvě na jiném.
+Audit proti starším datům nenašel chyby, varování ani
+přesné překryvy. Sada má 905 tréninkových a 167
+validačních scén.
+
+Běh `8045649ad47c4ecfa5e212941acf6071` použil celý
+tréninkový split (verze 13878762268859824768) a
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Se stejným nastavením jako předchozí běh (CUDA,
+450 kroků, okno 128, dávka 2, rychlost 0,000008,
+seed 23 a 140 validačních oken) klesla výchozí
+ztráta 0,451888 na 0,369769.
+
+Kandidát dosáhl 81/167 oproti referenci 82/167.
+Prohozené polohy zůstaly na 1/4 a 0/2 celých dvojicích.
+Miska a kelímek stouply z 2/12 na 3/12, zásuvka z
+1/4 na 2/4, krabice zůstala 7/16 a časové scény
+klesly ze 4/8 na 3/8. Oddělená lekce hrnku měla 2/3,
+známé scény stouply ze 120/160 na 123/160.
+Výchozí checkpoint ponechávám. Další pokus má zkusit
+vyrovnat četnost obou cílových poloh v rámci stejné
+otázky, protože pouhé přidání scén výsledek nezměnilo.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
