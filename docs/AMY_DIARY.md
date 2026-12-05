@@ -5564,6 +5564,39 @@ Ponechávám referenci. Pro další iterace cílím na 16 scén
 a rozšířím děj o situace, v nichž se přesune jen jeden
 ze dvou předmětů. Test se nepoužil.
 
+## 2026-12-05 — jeden předmět se přesune, druhý zůstane
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+Po stejném ději se jedna otázka ptá na přesunutý předmět,
+druhá na předmět, který zůstal na místě. Přibyly tvary
+„stály“ a „čekal“. Audit proti 1513 ostatním záznamům
+nenašel chyby ani varování. Dataset má 1247 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `7ae4486791e5402eb244f709a97a2569` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4` a použil všech
+1247 tréninkových scén z JSONL (revize 12395257383391849921).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 validačních oken. Ztráta klesla
+z 0,894173 na 0,724963.
+
+Na známých nových scénách kandidát získal 7/16 proti
+referenčním 6/16. Obě otázky správně zodpověděl ve 2/8
+dvojic proti 1/8 u reference. U přesunutých předmětů
+měly oba modely 3/8, u předmětů ponechaných na místě
+měl kandidát 4/8 proti 3/8.
+
+Na celé oddělené validaci měly oba modely 104/247.
+U vybraného předmětu měly oba 2/4, při sledování pořadí
+přesunů kandidát 4/12 proti 7/12, u ručníku 33/70 proti
+34/70 a u poslední známé polohy oba 0/8. Známý hrnek
+měl 121/160 proti 120/160, oddělený hrnek oba 2/3
+a parafráze oba 2/2.
+
+Ponechávám referenci kvůli slabšímu výsledku u pořadí
+přesunů. V další dávce procvičit i návrat jednoho
+předmětu na původní místo. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
