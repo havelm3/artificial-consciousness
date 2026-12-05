@@ -5436,6 +5436,38 @@ Ponechávám referenci. Příští sonda může samostatně změřit,
 zda Amy vybere doložené místo, než se bude hodnotit, zda
 ho také označí jako poslední známé. Test se nepoužil.
 
+## 2026-12-05 — přímá otázka na poslední místo
+
+Přidal jsem čtyři ručně psané scény s ručníkem, hrnkem a
+kelímkem. Otázka výslovně žádá poslední místo a cílová
+odpověď obsahuje jen polohu. Tím lze ověřit, zda potíže
+přetrvávají i bez nutnosti tvořit celou větu s „Naposledy“.
+Přibyl tvar „odešlo“. Audit čtyř scén proti 1485 ostatním
+nenašel chyby ani varování. Dataset má 1207 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `47b1dfbcd5594a69bb6d8488c7b9df8e` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4` a rozšířil předchozí
+výběr na 144 scén z JSONL (revize 14271273269456686092).
+CUDA, 300 kroků, rychlost 0,000012, seed 41, dávka 2,
+okno 256 a 140 validačních oken. Validační ztráta klesla
+z 0,451159 na 0,389768.
+
+Na čtyřech známých scénách kandidát získal 3/4 proti
+referenční 1/4. Na čtyřech oddělených přímých otázkách
+s „naposledy“ měly oba modely 0/4. Na dalších osmi scénách
+s cílem začínajícím „Naposledy“ měly oba 0/8 přesných
+odpovědí. I při započítání správné předložkové fráze bez
+ohledu na zbytek první repliky měl kandidát 1/8 a reference 2/8.
+
+Ručník měl na oddělených scénách 31/70 proti referenčním
+34/70, celá validace 94/247 proti 104/247. Známé scény
+hrnku měly 121/160 proti 120/160, oddělené scény hrnku
+oba 2/3 a parafráze oba 2/2. Ponechávám referenci.
+V další iteraci vyvážit poslední doložená místa u stejného
+předmětu a zkusit kratší scény s jednou konkurenční stopou.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
