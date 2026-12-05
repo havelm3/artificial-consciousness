@@ -4245,6 +4245,33 @@ vysvětlující dialogy zůstaly 1/4. Referenci ponechávám.
 Příště prověřím kompromis mezi retencí hrnku a poslední
 polohou v cíleném výběru. Test se nepoužil.
 
+### 5. prosince 2026 Spojení přesunu hrnku a poslední polohy
+
+Přidal jsem čtyři původní tréninkové příklady s hrnkem
+a ručníkem. Dva mají stejný popis a otázku na polohu před
+přesunem nebo po něm. Dataset má 1023 tréninkových scén.
+Přibyly dva slovní tvary. Audit proti zbývajícím 1265
+záznamům nenašel chyby ani varování.
+
+Běh `58ea11fec7724af3b1854dac28a3eb99` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 109 (revize
+2194682877336663960). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,00002, seed 41, dávka 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,333586.
+
+Nové známé scény měly 4/4 proti 1/4 předchozího běhu a 2/4
+reference. Celá validace stoupla z 97/211 na 101/211.
+Známá lekce hrnku měla 122/160 proti referenčním 120/160,
+oddělená zůstala 2/3. Poslední známá poloha na oddělených
+scénách stoupla z 0/4 na 1/4. Celé kontrastní dvojice
+stouply z předchozích 2/8 na 3/8, reference měla 1/8.
+Na časových skupinách měl kandidát 16/32 proti předchozím
+17/32 a referenčním 20/32. Oddělené vysvětlující dialogy
+zůstaly 1/4. Kvůli regresi v čase ponechávám referenci.
+Příště prověřím zejména otázky na dřívější polohu.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
