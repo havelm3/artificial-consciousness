@@ -4218,6 +4218,33 @@ Oddělené vysvětlující dialogy měly 1/4. Referenci ponechávám
 a příště prověřím konkrétní scénu, která v oddělené lekci
 hrnku vypadla. Test se nepoužil.
 
+### 5. prosince 2026 Obnova přesunu hrnku ze stolu do dřezu
+
+V oddělené lekci hrnku minul předchozí model přesun ze stolu
+do dřezu a uvedl starou polohu. Přidal jsem čtyři původní
+scény s přesuny oběma směry a dalším předmětem. Dataset má
+1019 tréninkových scén. Přibyl jeden slovní tvar. Audit proti
+zbývajícím 1261 záznamům nenašel chyby ani varování.
+
+Běh `13eee89bc2e1469ebf573c49ceab16f8` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 105 (revize
+3509485077543548819). Z reference `2f3bc27725b5468bb646bcb6717b4ef4`
+použil CUDA, 600 kroků, rychlost 0,00002, seed 41, dávku 2,
+okno 256 a 140 validačních oken. Ztráta klesla z 0,451159
+na 0,335564.
+
+Nové známé scény měly 4/4 proti 2/4 u reference i předchozího
+běhu. Oddělená lekce hrnku se vrátila z 1/3 na referenční
+2/3, právě díky opravě přesunu do dřezu. Známá lekce měla
+121/160 proti 120/160 u reference. Celá validace měla
+97/211, stejně jako reference a o jednu odpověď méně než
+předchozí běh. Oddělená poslední poloha klesla z 1/4 na
+0/4, časové skupiny z 18/32 na 17/32, dvojice z 3/8 na 2/8.
+Referenční skóre bylo 20/32 a 1/8 dvojic. Oddělené
+vysvětlující dialogy zůstaly 1/4. Referenci ponechávám.
+Příště prověřím kompromis mezi retencí hrnku a poslední
+polohou v cíleném výběru. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
