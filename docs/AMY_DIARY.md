@@ -4105,6 +4105,34 @@ bez použitelné stopy měla reference i všechny varianty 0/11.
 Ořez pomohl jen ve srovnání s plným pokračováním. Dataset
 i referenční checkpoint ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Poslední známá poloha a doptání
+
+Přidal jsem čtyři původní scény s hrnkem a ručníkem.
+Dvě odpovídají na otázku o poslední známé poloze a dvě
+při chybějící stopě vyučují doplňující otázku. Dataset má
+1003 tréninkových scén. Přibyl jeden slovní tvar. Audit
+proti zbývajícím 1241 záznamům nenašel chyby ani varování.
+
+Běh `ca70cc93bf2847a9a6a3ce37781e6363` použil JSONL
+bez 67 starších scén s odpovědí „Nevím.“ a přidal čtyři
+scény. Výběr měl 936 scén (revize 2808505437180308457).
+Vycházel z reference `2f3bc27725b5468bb646bcb6717b4ef4`
+a použil CUDA, 450 kroků, rychlost 0,000008, seed 23,
+dávku 2, okno 256 a 140 oken z původních 167 validačních
+scén. Ztráta klesla z 0,451159 na 0,382481. Oproti minulému
+ořezu se změnil počet kroků i rychlost učení.
+
+Na čtyřech známých nových scénách měly reference, předchozí
+ořezaný běh i kandidát 0/4. Kandidát dosáhl 91/207 proti
+97/207 u reference a 94/207 u předchozího ořezaného běhu.
+Časové skupiny klesly z 20/32 na 16/32. Na scénách s
+očekávanou odpovědí „Nevím.“ zůstalo 0/11 a na oddělených
+vysvětlujících dialozích 1/4. Kontrasty zůstaly na 1/8
+celých dvojic. Starší lekce hrnku měla 121/160 známých a
+2/3 oddělených scén proti referenčním 120/160 a 2/3.
+Referenci ponechávám. Příště zkusím lekci s poslední známou
+polohou v menším cíleném výběru. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
