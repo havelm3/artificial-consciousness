@@ -6565,6 +6565,42 @@ Ponechávám referenci. Příště odděleně změřit, zda nové
 tvary odpovědí selhávají i při výběru ze dvou předmětů
 uvedených ve scéně. Test se nepoužil.
 
+## 2026-12-05 — výběr přesunutého předmětu ze dvou
+
+V 12 nových rozhovorech dostala referenční Amy v otázce
+dvě jména předmětů. Vždy odpověděla místem. Po každé
+srozumitelné chybě jsem jí sdělil, který předmět se
+přesunul. Přepis je v `snapshots/transformer/position-live-choice/rollout.json`.
+Do tréninku přibylo osm přímých otázek a osm jejich
+oprav, do validace čtyři otázky a čtyři opravy.
+Přibyl tvar „nebo“. Audity nenašly chyby ani varování.
+Dataset má 1691 tréninkových, 380 validačních a 33 testovacích scén.
+
+Běh `0e3f45d92e9b46bc9aad051e18f33d37` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+rozšířil 76 scén o 16 nových „Co“ a 16 starších „Kde“
+(revize 1440320960549221248). Použil 108 scén z JSONL,
+CUDA, 600 kroků, rychlost 0,000035, seed 41, dávku 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,362039.
+
+Oba modely měly na známých nových scénách 0/16
+a na nových oddělených scénách 0/8. Ani jeden
+nezvládl volnou odpověď na 16 starších kontrastních
+scénách. Nová volba `--what` v sondě porovnala ztrátu
+dvou předmětů na osmi starších přímých otázkách.
+Kandidát měl 5/8 a 1/4 dvojic proti 4/8 a 0/4 u
+reference. Jen podle otázky měly oba 4/8 a 0/4.
+Po odečtení vlivu samotné otázky měly oba 4/8 a 0/4.
+
+Kandidát měl na celé validaci 120/380 proti 124/380,
+u známého hrnku 117/160 proti 120/160, u odděleného
+hrnku oba 2/3 a u parafrází 2/2. Ponechávám referenci.
+V další iteraci rozšířit domácí téma o ukládání věcí
+do krabice a zásuvky a dál sbírat skutečné odpovědi
+Amy. Otázky na předmět zůstanou v oddělených sondách.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

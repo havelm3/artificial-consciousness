@@ -56,6 +56,7 @@ POSITION_JUSTIFICATION_RANGES = {
     "train": range(1167, 1191),
     "validation": range(237, 247),
 }
+POSITION_MOVED_OBJECT_CONTRAST_VALIDATION = range(356, 372, 2)
 POSITION_REJECTED_ANSWERS = {
     "train": (
         "Na stole.", "Ve dřezu.", "Na pračce.", "U umyvadla.", "Na stole.",
@@ -1754,6 +1755,22 @@ POSITION_CASES = {
         ("Talíř ležel ve dřezu vedle hrnku. Přenesla jsem talíř na stůl. Co jsem přenesla? Amy: Na stole. Učitel: Přenesla jsem talíř.", "Co jsem přenesla?", "Talíř."),
         ("Talíř ležel ve dřezu vedle hrnku. Přenesla jsem hrnek na stůl.", "Co jsem přenesla?", "Hrnek."),
         ("Talíř ležel ve dřezu vedle hrnku. Přenesla jsem hrnek na stůl. Co jsem přenesla? Amy: Na stole. Učitel: Přenesla jsem hrnek.", "Co jsem přenesla?", "Hrnek."),
+        ("Hrnek i žínka byly na lavici. Přenesl jsem hrnek na pračku.", "Co jsem přenesl, hrnek, nebo žínku?", "Hrnek."),
+        ("Hrnek i žínka byly na lavici. Přenesl jsem hrnek na pračku. Co jsem přenesl, hrnek, nebo žínku? Amy: Na stole. Učitel: Přenesl jsem hrnek.", "Co jsem přenesl, hrnek, nebo žínku?", "Hrnek."),
+        ("Hrnek i žínka byly na lavici. Přenesl jsem žínku na pračku.", "Co jsem přenesl, hrnek, nebo žínku?", "Žínku."),
+        ("Hrnek i žínka byly na lavici. Přenesl jsem žínku na pračku. Co jsem přenesl, hrnek, nebo žínku? Amy: Na stole. Učitel: Přenesl jsem žínku.", "Co jsem přenesl, hrnek, nebo žínku?", "Žínku."),
+        ("Čepice a klíče byly na komodě. Přenesla jsem čepici na židli.", "Co jsem přenesla, čepici, nebo klíče?", "Čepici."),
+        ("Čepice a klíče byly na komodě. Přenesla jsem čepici na židli. Co jsem přenesla, čepici, nebo klíče? Amy: Na stole. Učitel: Přenesla jsem čepici.", "Co jsem přenesla, čepici, nebo klíče?", "Čepici."),
+        ("Čepice a klíče byly na komodě. Přenesla jsem klíče na židli.", "Co jsem přenesla, čepici, nebo klíče?", "Klíče."),
+        ("Čepice a klíče byly na komodě. Přenesla jsem klíče na židli. Co jsem přenesla, čepici, nebo klíče? Amy: V zámku. Učitel: Přenesla jsem klíče.", "Co jsem přenesla, čepici, nebo klíče?", "Klíče."),
+        ("Ve dřezu stál hrnek vedle talíře. Přenesl jsem hrnek na komodu.", "Co jsem přenesl, hrnek, nebo talíř?", "Hrnek."),
+        ("Ve dřezu stál hrnek vedle talíře. Přenesl jsem hrnek na komodu. Co jsem přenesl, hrnek, nebo talíř? Amy: Ve dřezu. Učitel: Přenesl jsem hrnek.", "Co jsem přenesl, hrnek, nebo talíř?", "Hrnek."),
+        ("Ve dřezu stál hrnek vedle talíře. Přenesl jsem talíř na komodu.", "Co jsem přenesl, hrnek, nebo talíř?", "Talíř."),
+        ("Ve dřezu stál hrnek vedle talíře. Přenesl jsem talíř na komodu. Co jsem přenesl, hrnek, nebo talíř? Amy: Ve dřezu. Učitel: Přenesl jsem talíř.", "Co jsem přenesl, hrnek, nebo talíř?", "Talíř."),
+        ("Na pračce byl ručník vedle kelímku. Přenesla jsem ručník na lavici.", "Co jsem přenesla, ručník, nebo kelímek?", "Ručník."),
+        ("Na pračce byl ručník vedle kelímku. Přenesla jsem ručník na lavici. Co jsem přenesla, ručník, nebo kelímek? Amy: Na pračce. Učitel: Přenesla jsem ručník.", "Co jsem přenesla, ručník, nebo kelímek?", "Ručník."),
+        ("Na pračce byl ručník vedle kelímku. Přenesla jsem kelímek na lavici.", "Co jsem přenesla, ručník, nebo kelímek?", "Kelímek."),
+        ("Na pračce byl ručník vedle kelímku. Přenesla jsem kelímek na lavici. Co jsem přenesla, ručník, nebo kelímek? Amy: Na pračce. Učitel: Přenesla jsem kelímek.", "Co jsem přenesla, ručník, nebo kelímek?", "Kelímek."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -2128,6 +2145,14 @@ POSITION_CASES = {
         ("Na komodě byly klíče a hrnek. Přenesla jsem klíče na stůl. Co jsem přenesla? Amy: Na stole. Učitel: Přenesla jsem klíče.", "Co jsem přenesla?", "Klíče."),
         ("Na komodě byly klíče a hrnek. Přenesla jsem hrnek na stůl.", "Co jsem přenesla?", "Hrnek."),
         ("Na komodě byly klíče a hrnek. Přenesla jsem hrnek na stůl. Co jsem přenesla? Amy: Na stole. Učitel: Přenesla jsem hrnek.", "Co jsem přenesla?", "Hrnek."),
+        ("Klíče i brýle jsem měl v zásuvce. Přenesl jsem klíče na stůl.", "Co jsem přenesl, klíče, nebo brýle?", "Klíče."),
+        ("Klíče i brýle jsem měl v zásuvce. Přenesl jsem klíče na stůl. Co jsem přenesl, klíče, nebo brýle? Amy: Na stole. Učitel: Přenesl jsem klíče.", "Co jsem přenesl, klíče, nebo brýle?", "Klíče."),
+        ("Klíče i brýle jsem měl v zásuvce. Přenesl jsem brýle na stůl.", "Co jsem přenesl, klíče, nebo brýle?", "Brýle."),
+        ("Klíče i brýle jsem měl v zásuvce. Přenesl jsem brýle na stůl. Co jsem přenesl, klíče, nebo brýle? Amy: Na stole. Učitel: Přenesl jsem brýle.", "Co jsem přenesl, klíče, nebo brýle?", "Brýle."),
+        ("Žínka visela u umyvadla vedle ručníku. Přenesla jsem žínku na komodu.", "Co jsem přenesla, žínku, nebo ručník?", "Žínku."),
+        ("Žínka visela u umyvadla vedle ručníku. Přenesla jsem žínku na komodu. Co jsem přenesla, žínku, nebo ručník? Amy: U umyvadla. Učitel: Přenesla jsem žínku.", "Co jsem přenesla, žínku, nebo ručník?", "Žínku."),
+        ("Žínka visela u umyvadla vedle ručníku. Přenesla jsem ručník na komodu.", "Co jsem přenesla, žínku, nebo ručník?", "Ručník."),
+        ("Žínka visela u umyvadla vedle ručníku. Přenesla jsem ručník na komodu. Co jsem přenesla, žínku, nebo ručník? Amy: U umyvadla. Učitel: Přenesla jsem ručník.", "Co jsem přenesla, žínku, nebo ručník?", "Ručník."),
     ],
     "test": [
         # The first six cases form the original progression gate.

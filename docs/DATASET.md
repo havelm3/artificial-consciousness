@@ -100,6 +100,8 @@ Sonda `probe_position_choices.py --when --subtract-question-only`
 porovná dva časy z každého odděleného děje podle ztráty odpovědí.
 Report obsahuje skóre s dějem i ztráty pro samotnou otázku.
 Při srovnání s volnou odpovědí uveď také počet celých správných dvojic.
+Volba `--what` stejnou metodou porovná dva předměty
+ze čtyř oddělených dvojic s otázkou „Co jsem přenesl/a?“.
 
 ## Nový běh od začátku
 

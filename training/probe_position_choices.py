@@ -8,7 +8,10 @@ import re
 import subprocess
 from uuid import uuid4
 
-from home_position import CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, position_chat_record, position_prompt
+from home_position import (
+    CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, POSITION_MOVED_OBJECT_CONTRAST_VALIDATION,
+    position_chat_record, position_prompt,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,6 +24,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--cup", action="store_true")
     group.add_argument("--when", action="store_true", help="Rank the times in each held-out scene.")
+    group.add_argument("--what", action="store_true", help="Rank the objects in held-out contrast pairs.")
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-tokenizer", type=Path)
@@ -65,6 +69,8 @@ def main():
     cases = [case for case in POSITION_CASES["validation"] if not args.cup or case[1] == CUP_QUESTION]
     if args.when:
         cases = [case for case in cases if case[1].startswith("Kdy ")]
+    if args.what:
+        cases = [cases[i] for i in POSITION_MOVED_OBJECT_CONTRAST_VALIDATION]
     rows = []
     question_only = {}
     for index, (scene, question, expected) in enumerate(cases):
@@ -72,6 +78,11 @@ def main():
             choices = sorted({answer for observation, _, answer in cases if observation == scene})
             if len(choices) != 2:
                 raise ValueError(f"Expected two time options for {scene!r}")
+        elif args.what:
+            _, other_question, other_answer = cases[index ^ 1]
+            if other_question != question or other_answer == expected:
+                raise ValueError(f"Invalid moved-object contrast pair at scene {index}")
+            choices = sorted((expected, other_answer))
         else:
             choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
         prompt = position_prompt(scene, question, args.question_first)
@@ -81,7 +92,7 @@ def main():
         }
         ranking = losses
         if args.subtract_question_only:
-            key = (question, tuple(choices)) if args.when else question
+            key = (question, tuple(choices)) if args.when or args.what else question
             if key not in question_only:
                 question_only[key] = {
                     answer: score(f"question-{index}-{choice}", position_chat_record(question, answer, args.compact_chat))
@@ -103,6 +114,8 @@ def main():
               "correct": correct, "cases": rows}
     if args.when:
         report["when"] = True
+    if args.what:
+        report["what"] = True
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Expected answer ranked first: {correct}/{len(rows)}")
