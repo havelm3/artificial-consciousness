@@ -5033,6 +5033,34 @@ měla 119/160 známých a 1/3 oddělených scén proti
 referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Pořadí kladné informace a záporu
+
+Přidal jsem čtyři původní scény, v nichž se skutečná
+poloha a vyloučené místo objevují v různém pořadí.
+Dataset má 1147 tréninkových scén. Přibyl jeden slovní
+tvar. Audit proti zbývajícím 1411 záznamům nenašel chyby
+ani varování.
+
+Běh `0bebd2a1d55e49a3ae68b106263221b5` doplnil předchozí
+výběr o čtyři nové scény, celkem použil 268 scén z JSONL
+(revize 12192816575192743570). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,00003, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,296832. Oproti předchozímu běhu se
+vedle dat zvýšila rychlost učení.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+i reference. Oddělené negace udržely 2/4 proti
+referenční 1/4. Širší validace stoupla ze 103/233
+na 108/233 proti referenčním 104/233. Nová předsíň
+stoupla z 1/4 na 2/4, nádobí zůstalo 0/4. Časové
+skupiny měly 17/32 proti referenčním 20/32, poslední
+známá poloha 0/4. Opravy zůstaly 7/10, se dvěma
+chybnými tipy a 1/3 celých dvojic. Lekce hrnku měla
+116/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
