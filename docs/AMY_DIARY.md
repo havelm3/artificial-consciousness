@@ -6431,6 +6431,40 @@ V další iteraci procvičit obdobné dvojice nejdřív
 bez chybné repliky v historii a dál sbírat skutečné
 chyby z rozhovorů. Test se nepoužil.
 
+## 2026-12-05 — krátké dvojice bez dialogové historie
+
+V 12 nových rozhovorech referenční Amy odpověděla čtyřikrát
+správně a osmkrát uvedla srozumitelné chybné místo.
+U chyby jsem jí dal krátkou opravu. Pro výuku jsem přidal
+vedle těchto oprav i přímé dvojice ze stejných dějů bez
+replik učitele a Amy. Poslední věta mění jen předmět, který
+se přesune. Do tréninku přibyly čtyři opravy a šest přímých
+dvojic. Ve validaci jsou čtyři jiné děje, každý s opravou
+a přímou dvojicí. Nepřibyl slovní tvar. Audity nenašly chyby
+ani varování. Přepis je v
+`snapshots/transformer/position-live-simple-pairs/rollout.json`.
+Dataset má 1627 tréninkových, 335 validačních a 33 testovacích scén.
+
+Běh `a89a97041f5846d389130d1e357ff4fd` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech 1627
+tréninkových scén z JSONL (revize 15045119001583767469).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken. Ztráta klesla z 1,020590
+na 0,836011.
+
+Na známých nových scénách kandidát získal 6/16 proti
+7/16 u reference. V oddělené sadě měl 2/4 u oprav
+proti 1/4, při přesunu cílového předmětu 2/4 proti
+3/4 a při přesunu jiného předmětu měly oba 0/4.
+Oba měly 0/4 celých přímých dvojic. Na celé validaci
+kandidát získal 112/335 proti 120/335, u známého hrnku
+122/160 proti 120/160, u odděleného hrnku oba 2/3
+a u parafrází oba 2/2.
+
+Ponechávám referenci. Příště změřit, zda Amy rozliší
+samotný předmět přesunu v krátké otázce „Co jsem
+přesunul?“ vedle otázky na polohu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
