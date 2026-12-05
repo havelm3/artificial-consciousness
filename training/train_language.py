@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--cuda", action="store_true", help="Use the Cognia CUDA trainer.")
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--sequence-length", type=int, choices=range(2, 129), metavar="2..128")
+    parser.add_argument("--sequence-length", type=int, choices=range(2, 257), metavar="2..256")
     parser.add_argument("--init", type=Path)
     parser.add_argument("--evaluate", action="store_true", help="Score --init against the test split without training.")
     parser.add_argument("--random-baseline", action="store_true", help="Score an untrained model on the test split.")
@@ -53,6 +53,8 @@ def main():
     bpe = args.position_bpe or args.position_tokenizer is not None
     if args.position_width != 32 and not bpe:
         parser.error("--position-width above 32 requires a position tokenizer")
+    if args.sequence_length and args.sequence_length > 128 and args.position_width != 128:
+        parser.error("--sequence-length above 128 requires --position-width 128")
     if args.capacity_probe and (args.lesson != "poloha-doma" or args.stage != 5
                                 or args.position_bpe or args.percept_model or args.assistant_only or args.init
                                 or args.evaluate or args.random_baseline):

@@ -3817,6 +3817,41 @@ Ponechávám referenci. Příště zkusím cílenější výběr scén
 s vyváženými polohami a zachovám hodnocení po dvojicích.
 Test se nepoužil.
 
+### 5. prosince 2026 Výukové monology o přesunu
+
+Přidal jsem šest původních monologů, které po každém přesunu
+pojmenují polohu. Procvičují opakovaný přesun, návrat, dřívější
+polohu a předmět, který zůstal na místě. Dataset má 963
+tréninkových scén. Přibylo 15 slovních tvarů. Audit šesti
+nových záznamů nenašel chyby, varování ani překryvy.
+
+Z reference `2f3bc27725b5468bb646bcb6717b4ef4` jsem porovnal
+122 scén (šest monologů, 68 cílených scén a 48 starších scén)
+s kontrolou na stejných 116 scénách bez monologů.
+Oba běhy měly CUDA, 600 kroků, rychlost 0,00002, seed 23,
+dávku 2 a 140 oken z původních 167 validačních scén.
+
+S oknem 128 měl běh `fca4adc9c6d940f79bf59fa50c3a58b8`
+92/199 a kontrola `88276d480983476faac8697b9cc8f5ed` 96/199.
+Jednotlivé monology měly odhadem 192 až 244 tokenů včetně
+otázky a odpovědi. Proto jsem oba běhy zopakoval s oknem 256.
+
+| Okno 256 | Validace | Čas a přesuny | Obě scény v dvojici | Známé monology | Známá lekce hrnku | Oddělená lekce hrnku |
+|---|---:|---:|---:|---:|---:|---:|
+| Výchozí checkpoint | 95/199 | 20/32 | 1/4 | 1/6 | 120/160 | 2/3 |
+| Kontrola | 95/199 | 15/32 | 2/4 | 1/6 | 120/160 | 2/3 |
+| S monology | 96/199 | 19/32 | 1/4 | 3/6 | 119/160 | 2/3 |
+
+Při okně 256 měl běh s monology
+`718e5e5ae0fc407d97b5db5648dd6edb` (revize
+12554224102848796062) validační ztrátu 0,341974 a
+kontrola `0751383da27a4ce98e36ba6aaca41251` (revize
+6808343970308887409) 0,342609. Oba začaly na 0,451159.
+Největší rozdíl v cílové skupině byl u otázek na požadovaný
+čas, 3/4 s monology oproti 1/4 u kontroly a 2/4 u reference.
+Součet všech časových skupin zůstal pod referencí.
+Referenční checkpoint ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

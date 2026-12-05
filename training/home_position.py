@@ -1014,6 +1014,12 @@ POSITION_CASES = {
         ("Na stole jsem nechal misku. Hrnek jsem odložil do dřezu.", "Kde je hrnek?", "Ve dřezu."),
         ("U umyvadla leží kartáček. Ručník jsem položila na pračku.", "Kde je ručník?", "Na pračce."),
         ("Nechala jsem ručník u umyvadla. Tričko jsem dala na pračku.", "Kde je ručník?", "U umyvadla."),
+        ("Hrnek stojí na stole. Položím ho do dřezu. Teď je ve dřezu a na stole už není. Vyndám ho a dám na lavici. Teď je na lavici. Nakonec ho vrátím na stůl. Zase je na stole.", "Kde je teď hrnek?", "Na stole."),
+        ("Ručník je u umyvadla. Když ho dám na pračku, je na pračce. Složím ho a odnesu na židli. Ručník je teď na židli. Na pračce zůstalo tričko. Tričko pak dám do koupelny, ručník se tím nepřesune.", "Kde je teď ručník?", "Na židli."),
+        ("Kostka leží vedle hrnku na stole. Dám kostku do misky. Teď je kostka v misce, hrnek je pořád na stole. Kostku vyndám a schovám do krabice. Teď je kostka v krabici. Misku odnesu ke dřezu.", "Kde je teď kostka?", "V krabici."),
+        ("Klíče jsem ráno našla v misce. Pak jsem je dala do zásuvky. V tu chvíli byly v zásuvce. Po snídani jsem je vyndala a nechala na lavici. Teď jsou na lavici. Miska zůstala na stole.", "Kde byly klíče předtím, než jsem je dala na lavici?", "V zásuvce."),
+        ("Na pračce je ručník a vedle něj kelímek. Kelímek přenesu k umyvadlu. Teď je kelímek u umyvadla, ručník je stále na pračce. Pak dám kelímek na stůl. Je na stole. Ručníku jsem se nedotkla.", "Kde je ručník?", "Na pračce."),
+        ("Hrnek jsem nechal ve dřezu. Když jsem ho vyndal, položil jsem ho na lavici. Na chvíli byl na lavici. Pak jsem ho donesl do kuchyně a dal na stůl. Hrnek je teď na stole. Na lavici jsem položil čepici.", "Kde byl hrnek, než jsem ho dal na stůl?", "Na lavici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
