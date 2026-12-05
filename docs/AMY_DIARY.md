@@ -3746,6 +3746,77 @@ změřím, zda kandidát dokáže méně časté odpovědi
 nejprve reprodukovat ve známých scénách. Test se
 nepoužil.
 
+### 5. prosince 2026 Vypínání hlav pozornosti
+
+Na referenci `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`
+jsem změřil přesnou shodu první odpovědi na stejných 199
+validačních scénách. Referenční skóre bylo 95/199. Na kopiích
+checkpointu jsem postupně vynuloval příspěvek každé z 32 hlav
+do výstupní projekce. Generování běželo v Cognia CUDA se stejným
+tokenizérem, pořadím otázky a scénou jako u reference.
+
+Pět jednotlivých vypnutí skóre zlepšilo, dvě je zachovala a
+25 zhoršilo. Nejlepší jednotlivé vypnutí bylo ve čtvrté vrstvě,
+třetí hlava, s 97/199. Nejcitlivější byla pátá hlava v první
+vrstvě, po jejímž vypnutí skóre kleslo na 47/199.
+
+Ze čtyř zkoušených kombinací dosáhly nejlepší dvě 98/199
+(49,25 %). Varianta s vypnutou první hlavou třetí vrstvy a
+třetí hlavou čtvrté vrstvy opravila šest odpovědí a tři zhoršila.
+Časové scény stouply ze 4/8 na 5/8, miska a kelímek ze 2/12
+na 3/12 a zásuvka z 1/4 na 2/4. Krabice zůstala 7/16,
+změna pořadí 4/8 a vzácné polohy 2/8. Protokoly a kopie jsou
+v `snapshots/transformer/position-head-ablation-*`. Skóre slouží
+k výběru variant na validaci. Testovací sada se nepoužila.
+Referenční checkpoint ponechávám.
+
+Samostatný trénink vzácných poloh z téže reference
+(`9caa07d9f80d477cb008674666f1f145`, 750 kroků, rychlost
+0,00004, seed 23) měl 90/199. V osmi scénách se vzácnými
+polohami dosáhl 4/8 proti výchozím 2/8.
+
+### 5. prosince 2026 Kontrola tipování bez scény
+
+Na stejných 199 validačních scénách dalo tipování nejčastější
+tréninkové odpovědi 28/199. Nejčastější tréninková odpověď pro
+konkrétní otázku dala 63/199. Výchozí checkpoint bez popisu
+scény získal 44/199 proti 95/199 s popisem.
+
+V osmi vyvážených scénách s hrnkem nebo ručníkem a dvěma
+polohami dosáhla Amy 4/8 s popisem i bez něj. U hrnku
+odpověděla ve všech čtyřech scénách „Ve dřezu.“, ačkoli
+ve dvou byl hrnek na stole. Varianta s nejlepší dvojicí
+vypnutých hlav dala na těchto osmi scénách stejné první
+odpovědi jako reference. Pro kontrolu vazby předmětu k místu
+má smysl měřit podíl dvojic, kde model správně zodpoví obě
+scény po prohození poloh.
+
+### 5. prosince 2026 Dvě polohy a otázka na správný předmět
+
+Přidal jsem čtyři původní tréninkové scény s hrnkem nebo
+ručníkem a druhým předmětem na druhém místě. Každá z obou
+poloh pro daný předmět je v této várce správná jednou.
+Slovní zásoba se nezměnila. Audit všech čtyř scén proti
+zbývajícím 1187 záznamům nenašel chyby, varování ani překryvy.
+
+Běh `f62f847809074bafb031452d48a271e6` použil všech 957
+tréninkových scén z JSONL (revize 133508300841428397),
+referenci `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`,
+CUDA, 450 kroků, rychlost 0,00002, seed 23, dávku 2,
+okno 128 a 140 validačních oken. Ztráta klesla z 0,665441
+na 0,440991.
+
+Celá validace klesla z 95/199 na 89/199. Na osmi scénách
+s prohozenými polohami zůstaly hrnek i ručník na 2/4.
+Obě scény v dvojici vyřešil každý checkpoint v 1/4 dvojic.
+Známé scény starší lekce hrnku stouply ze 120/160 na 121/160,
+oddělené zůstaly 2/3. Časové scény klesly ze 4/8 na 3/8,
+vzácné polohy ze 2/8 na 1/8 a miska s kelímkem stouply
+ze 2/12 na 4/12. Krabice zůstala 7/16 a zásuvka 1/4.
+Ponechávám referenci. Příště zkusím cílenější výběr scén
+s vyváženými polohami a zachovám hodnocení po dvojicích.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
