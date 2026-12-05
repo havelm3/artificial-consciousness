@@ -4379,6 +4379,32 @@ Referenci ponechávám. Příště zkusím menší změnu vah na
 nových scénách, aby byla lépe zachována širší validace.
 Test se nepoužil.
 
+### 5. prosince 2026 Přesuny s nižší rychlostí učení
+
+Přidal jsem čtyři původní scény s hrnkem, ručníkem,
+kelímkem a brýlemi. Dvě otázky míří na aktuální polohu,
+dvě na polohu před přesunem. Dataset má 1043 tréninkových
+scén. Přibyl jeden slovní tvar. Audit proti zbývajícím
+1285 záznamům nenašel chyby ani varování.
+
+Běh `7f4010a82b3041d587f99dbcdae9ee57` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 177 (revize
+689972511533341005). Z reference `2f3bc27725b5468bb646bcb6717b4ef4`
+použil CUDA, 600 kroků, rychlost 0,000009 namísto 0,00002,
+seed 41, dávku 2, okno 256 a 140 validačních oken.
+Ztráta klesla z 0,451159 na 0,382307.
+
+Nové známé scény měly 3/4 proti 1/4 předchozího běhu
+i reference. Celá validace měla stejně jako předchozí běh
+92/211 proti referenčním 97/211. Časové skupiny klesly
+z 19/32 na 18/32 proti referenčním 20/32. Poslední známá
+poloha zůstala 0/4, celé dvojice 2/8 a vysvětlující dialogy
+1/4. Oddělená lekce hrnku se vrátila z 1/3 na referenční
+2/3, známá měla 121/160 proti referenčním 120/160.
+Referenci ponechávám. Příště rozšířím výuku do blízkého
+domácího tématu a časové skupiny použiji jako kontrolu
+retence. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
