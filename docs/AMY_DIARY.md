@@ -5167,6 +5167,33 @@ měla 121/160 známých a 2/3 oddělených scén proti
 referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Oddělené odpovědi s časovým upřesněním
+
+Přidal jsem čtyři tréninkové a čtyři oddělené validační
+scény s otázkou na současnost, kde je doložené jen
+dřívější místo. Cíl má tvar „Naposledy byl…“. Dataset
+má 1167 tréninkových a 237 validačních scén. Přibylo
+pět tréninkových slovních tvarů. Audit obou skupin
+nenašel chyby ani varování.
+
+Běh `5c0789fd8ec5470fa67e12b7cd096d73` doplnil předchozí
+výběr o čtyři scény, celkem použil 288 scén z JSONL
+(revize 18299405541484109717). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,000017, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,326671.
+
+Nové známé scény měly 1/4 u všech tří měřených modelů,
+nové oddělené odpovědi 0/4. Širší validace měla
+99/237 proti předchozím 105/237 a referenčním 104/237.
+Časové skupiny měly 16/32 proti referenčním 20/32,
+oddělená poslední poloha na otázku přímo na minulost
+zůstala 0/4. Oddělené opravy měly 5/10, dvě zopakované
+chyby a 0/3 dvojic. Lekce hrnku měla 120/160 známých a
+1/3 oddělených scén proti referenčním 120/160 a 2/3.
+Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

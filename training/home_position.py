@@ -1238,6 +1238,10 @@ POSITION_CASES = {
         ("Na stole stál hrnek vedle misky. Máma odnesla hrnek z kuchyně a já jsem neviděla kam.", "Kde je hrnek?", "Naposledy byl na stole."),
         ("Ručník visel u umyvadla. Táta ho sundal a složil na pračku. Kartáček zůstal u umyvadla.", "Kde je ručník?", "Na pračce."),
         ("Ručník visel u umyvadla. Táta ho sundal a odnesl. Nevím, kam ho dal.", "Kde je ručník?", "Naposledy byl u umyvadla."),
+        ("Před chvílí byl hrnek vedle talíře ve dřezu. Sestra hrnek odnesla a dál jsem ho neviděla.", "Kde je hrnek?", "Naposledy byl ve dřezu."),
+        ("Ručník ležel na lavici vedle čepice. Máma ho vzala, když jsem odešel do kuchyně. Nevím, kam ho dala.", "Kde je ručník?", "Naposledy byl na lavici."),
+        ("Brýle ležely na komodě. Děda si je vzal, ale neviděla jsem, kam je potom odložil.", "Kde jsou brýle?", "Naposledy byly na komodě."),
+        ("Kelímek stál u umyvadla vedle kartáčku. Dítě ho odneslo a neřeklo, kde ho nechalo.", "Kde je kelímek?", "Naposledy byl u umyvadla."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1473,6 +1477,10 @@ POSITION_CASES = {
         ("Kelímek jsem do dřezu nedala. Ve dřezu je talíř. Kelímek stojí u umyvadla.", "Kde je kelímek?", "U umyvadla."),
         ("Brýle nejsou v zásuvce. Jsou na komodě vedle misky. V zásuvce mám klíče.", "Kde jsou brýle?", "Na komodě."),
         ("Hrnek už na stole nestojí. Odnesla jsem ho do dřezu a na stole nechala jen lžičku.", "Kde je hrnek teď?", "Ve dřezu."),
+        ("Při snídani jsem viděla hrnek na lavici. Pak ho bratr vzal a řekl jen, že ho odnese.", "Kde je hrnek?", "Naposledy byl na lavici."),
+        ("Na židli jsem nechal ručník. Táta ho potom odnesl z pokoje, ale neviděl jsem, kam ho položil.", "Kde je ručník?", "Naposledy byl na židli."),
+        ("Ještě odpoledne ležely klíče v zásuvce. Později je sestra vyndala a nikdo mi neřekl, kam je dala.", "Kde jsou klíče?", "Naposledy byly v zásuvce."),
+        ("Čepice visela na věšáku vedle kabátu. Někdo ji sundal, když jsem byla v kuchyni, a už jsem ji neviděla.", "Kde je čepice?", "Naposledy byla na věšáku."),
     ],
     "test": [
         # The first six cases form the original progression gate.
