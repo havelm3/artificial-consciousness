@@ -5235,6 +5235,36 @@ Validační ztráta stoupla na 0,570766 a Cognia kandidáta
 neuložila. Referenční checkpoint ponechávám. Test se
 nepoužil.
 
+### 5. prosince 2026 Krátké zdůvodnění jednou větou
+
+Přidal jsem dvě původní tréninkové dvojice. Amy u hrnku
+a ručníku jednou zdůvodňuje správný tip a jednou ho mění.
+Cílem je krátká odpověď, například „Na lavici, tam jsi
+ho dala.“ Dataset má 1179 tréninkových scén. Slovní
+zásoba se nezměnila. Audit proti zbývajícím 1453 záznamům
+nenašel chyby ani varování.
+
+Běh `7d1a7a595719413aa5beb6bdfc555d04` doplnil předchozí
+výběr o čtyři kratší scény, celkem použil 60 scén z JSONL
+(revize 7654293909378160301). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 1000 kroků, rychlost 0,00006, seed 41, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,428403. Oproti předchozímu běhu se vedle
+dat zvýšila rychlost učení.
+
+Na čtyřech známých krátkých scénách měl kandidát
+4/4 přesná zdůvodnění proti 0/4 u reference i předchozího
+běhu. Na oddělených delších otázkách měl 0/3 přesných
+potvrzení a 0/3 oprav. Při ručním hodnocení uvedl správnou
+polohu v 1/3 potvrzení, neopravila se žádná chybná poloha
+a nevzniklo žádné doložené zdůvodnění. Širší validace
+měla 86/243 proti referenčním 104/243, časové skupiny
+17/32 proti 20/32. Známá lekce hrnku klesla ze 120/160
+na 104/160, oddělená zůstala 2/3. Referenci ponechávám.
+Pro další ověření lze přidat oddělené příklady se stejně
+krátkou odpovědí. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

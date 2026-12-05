@@ -53,7 +53,7 @@ POSITION_CORRECTION_RANGES = {
     "validation": range(211, 221),
 }
 POSITION_JUSTIFICATION_RANGES = {
-    "train": range(1167, 1175),
+    "train": range(1167, 1179),
     "validation": range(237, 243),
 }
 POSITION_REJECTED_ANSWERS = {
@@ -1254,6 +1254,10 @@ POSITION_CASES = {
         ("Dítě: Kelímek jsem vzala z pračky a postavila k umyvadlu. Ručník jsem nechala na pračce. Amy: Kelímek je na pračce.", "Proč říkáš, že je kelímek na pračce?", "Kelímek je u umyvadla, protože na pračce zůstal ručník."),
         ("Táta: Klíče jsem vzal z lavice a uložil do zásuvky. Čepici jsem nechal na lavici. Amy: Klíče jsou v zásuvce.", "Proč myslíš, že jsou klíče v zásuvce?", "Klíče jsou v zásuvce, protože jsi je tam uložil."),
         ("Táta: Klíče jsem vzal z lavice a uložil do zásuvky. Čepici jsem nechal na lavici. Amy: Klíče jsou na lavici.", "Proč myslíš, že jsou klíče na lavici?", "Klíče jsou v zásuvce, protože jsi je z lavice odnesl."),
+        ("Máma: Hrnek jsem ze dřezu dala na lavici. Amy: Na lavici.", "Proč na lavici?", "Na lavici, tam jsi ho dala."),
+        ("Máma: Hrnek jsem ze dřezu dala na lavici. Amy: Ve dřezu.", "Proč ve dřezu?", "Na lavici, ze dřezu jsi ho vzala."),
+        ("Táta: Ručník jsem ze židle přenesl k umyvadlu. Amy: U umyvadla.", "Proč u umyvadla?", "U umyvadla, tam jsi ho přenesl."),
+        ("Táta: Ručník jsem ze židle přenesl k umyvadlu. Amy: Na židli.", "Proč na židli?", "U umyvadla, ze židle jsi ho vzal."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
