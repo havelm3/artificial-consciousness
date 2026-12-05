@@ -6035,6 +6035,43 @@ Ponechávám referenci. Příště rozšířit oddělené měření
 časových i prostorových dvojic s vyváženými výsledky.
 Test se nepoužil.
 
+## 2026-12-05 — trénink z vlastních odpovědí Amy
+
+Položil jsem referenční Amy `2f3bc27725b5468bb646bcb6717b4ef4`
+12 nových otázek o poloze domácích předmětů a po každé
+navázal otázkou na důvod nebo výzvou k ověření. Celý místní
+přepis včetně surových výstupů je v
+`snapshots/transformer/position-live-dialogue/rollout.json`.
+Prvních osm dějů jsem zařadil do tréninku (čtyři správné
+odpovědi a čtyři chyby). Další tři použitelné děje jsem ponechal
+ve validaci. Jeden výstup s porušeným textem zůstal v přepisu.
+Ve scénách je původní replika Amy součástí kontextu.
+Cílem je ručně napsaná doložená poloha s krátkým zdůvodněním.
+Přibyly tvary „odpověď“, „platí“, „popis“ a „tvoje“.
+Audit nehlásil chyby ani varování. Dataset má 1463 tréninkových,
+266 validačních a 33 testovacích scén.
+
+Běh `96a8dc5e4fcb43489c51f73e180cb106` navázal na referenci.
+Použil předchozích 112 scén a osm nových z JSONL
+(revize 17396979040029536040). CUDA, 600 kroků, rychlost
+0,000035, seed 41, dávka 2, kontext 256 a 140 interních
+validačních oken. Ztráta klesla z 0,451159 na 0,408790.
+
+Oba modely byly přeměřeny se stejnou původní replikou Amy
+i s původní otázkou výslovně v kontextu. V osmi známých
+scénách oba zopakovaly přesně správnou krátkou polohu ve
+2/8, oba při potvrzení. Ve třech oddělených scénách kandidát
+uvedl správnou polohu v 0/3 proti 1/3 u reference.
+Žádný model ve třech oddělených scénách polohu nezdůvodnil.
+Na celé validaci měl kandidát 87/266 proti 107/266,
+u známého hrnku 108/160 proti 120/160, u odděleného hrnku
+0/3 proti 2/3 a u parafrází 1/2 proti 2/2.
+
+Ponechávám referenci. Příště změřit krátkou opravu polohy
+a zdůvodnění dvěma sondami. V této dávce se obě dovednosti
+učily současně a oddělené měření mělo jen tři děje.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

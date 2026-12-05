@@ -1534,6 +1534,14 @@ POSITION_CASES = {
         ("Ráno jsem čepici našel na lavici. Večer jsem ji odnesl na komodu.", "Kde byla čepice večer?", "Na komodě."),
         ("Čepici jsem večer přinesla z komody na lavici. Ráno jsem ji dala na komodu.", "Kdy byla čepice na lavici?", "Večer."),
         ("Čepici jsem večer přinesla z komody na lavici. Ráno jsem ji dala na komodu.", "Kde byla čepice večer?", "Na lavici."),
+        ("Hrnek jsem z lavice odnesla do dřezu. Talíř jsem nechala na lavici. Kde je hrnek? Amy: Ve dřezu.", "Proč si to myslíš?", "Ve dřezu, dala jsi hrnek z lavice do dřezu."),
+        ("Ručník jsem sundal z pračky a pověsil k umyvadlu. Kelímek stojí na pračce. Kde je ručník? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "U umyvadla, pověsil jsi ručník k umyvadlu."),
+        ("Žínka ležela na pračce. Po koupání jsem ji položila na židli. Kde je žínka? Amy: Na pračce.", "Proč si to myslíš?", "Na židli, položila jsi žínku na židli."),
+        ("Ráno stál kelímek u umyvadla. Po sprše jsem ho přenesl na lavici. Kde je kelímek? Amy: Na lavici.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na lavici, po sprše jsi kelímek přenesl na lavici."),
+        ("Klíče jsem vzala z komody. Teď jsou v zásuvce, na komodě zůstaly brýle. Kde jsou klíče? Amy: Na lavici.", "Proč si to myslíš?", "V zásuvce, říkáš, že tam jsou klíče."),
+        ("Hrnek jsem vzal ze stolu a postavil na komodu. Na stole stojí kelímek. Kde je hrnek? Amy: Na stole.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na komodě, postavil jsi hrnek na komodu."),
+        ("Ručník jsem po sprše odnesla od umyvadla na pračku. Žínku jsem pověsila k umyvadlu. Kde je ručník? Amy: U umyvadla.", "Proč si to myslíš?", "Na pračce, odnesla jsi ručník na pračku."),
+        ("Talíř byl ve dřezu. Vyndal jsem ho a položil na stůl vedle hrnku. Kde je talíř? Amy: Na stole.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na stole, položil jsi talíř na stůl."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1799,6 +1807,9 @@ POSITION_CASES = {
         ("Hrnek jsem po sprše odnesla na lavici. Před sprchou byl na pračce vedle ručníku.", "Kdy byl hrnek na lavici?", "Po sprše."),
         ("Před snídaní jsem čepici odložil na komodu. Po snídani jsem ji položil na lavici vedle klíčů.", "Kdy byla čepice na komodě?", "Před snídaní."),
         ("Před snídaní jsem čepici odložil na komodu. Po snídani jsem ji položil na lavici vedle klíčů.", "Kdy byla čepice na lavici?", "Po snídani."),
+        ("U umyvadla visí žínka. Ručník jsem odtamtud odnesl na lavici. Kde je ručník? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na lavici, odnesl jsi ručník na lavici."),
+        ("Klíče ležely na stole vedle talíře. Po snídani jsem je odložila na komodu. Kde jsou klíče? Amy: V zámku.", "Proč si to myslíš?", "Na komodě, odložila jsi klíče na komodu."),
+        ("Kelímek byl na židli vedle ručníku. Vzal jsem kelímek a postavil ho k umyvadlu. Kde je kelímek? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "U umyvadla, postavil jsi kelímek k umyvadlu."),
     ],
     "test": [
         # The first six cases form the original progression gate.
