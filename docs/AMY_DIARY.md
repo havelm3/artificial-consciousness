@@ -4496,6 +4496,32 @@ lekce hrnku měla 119/160 známých a 2/3 oddělených proti
 referenčním 120/160 a 2/3. Kvůli regresi v cílové skupině
 oprav ponechávám referenci. Test se nepoužil.
 
+### 5. prosince 2026 Oprava zastaralé polohy
+
+Přidal jsem čtyři původní rozhovory, v nichž odmítnutá
+odpověď bývala správná před přesunem. Dataset má 1063
+tréninkových scén. Přibyly tři slovní tvary. Audit proti
+zbývajícím 1315 záznamům nenašel chyby ani varování.
+
+Běh `5036526a943b4bcc973e1153499032ed` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 100 (revize
+13795564440655792757). Z reference `2f3bc27725b5468bb646bcb6717b4ef4`
+použil CUDA, 600 kroků, rychlost 0,00002, seed 41, dávku 2,
+okno 256 a 140 validačních oken. Ztráta klesla z 0,451159
+na 0,337849. Trénink použil opravenou odpověď jako pozitivní cíl.
+
+Nové známé scény měly 4/4 proti 1/4 předchozího běhu
+i reference. Na oddělených opravách skóre stouplo z 5/10
+na referenčních 6/10, počet zopakovaných chybných tipů
+zůstal jeden proti dvěma u reference. Kandidát vyřešil
+obě scény v 1/3 dvojic proti 0/3 dříve. Širší validace
+klesla ze 108/221 na 104/221, reference měla 103/221.
+Časové skupiny měly 18/32 proti referenčním 20/32,
+oddělená poslední poloha zůstala 1/4. Starší lekce hrnku
+měla 117/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Kvůli regresi hrnku ponechávám referenci.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
