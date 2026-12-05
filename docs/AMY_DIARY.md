@@ -6635,6 +6635,40 @@ stejný předmět skončí buď uvnitř krabice, nebo na
 jejím víku, a znovu zapojit skutečné chyby z rozhovorů.
 Test se nepoužil.
 
+## 2026-12-05 — stejný předmět v krabici nebo na krabici
+
+V 16 krátkých rozhovorech referenční Amy vždy uvedla
+jiné, srozumitelné místo. Po krátké opravě také ani
+jednou neodpověděla správně. Přepis je v
+`snapshots/transformer/position-live-storage-pairs/rollout.json`.
+Čtyři dvojice s přímými otázkami a opravami jsou v
+tréninku, další čtyři dvojice ve validaci. Nepřibyl
+slovní tvar. Audity nenašly chyby ani varování.
+Dataset má 1723 tréninkových, 404 validačních a 33 testovacích scén.
+
+Běh `298f4863a294409393bb622bda0d7cda` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil 16 nových scén, 24 dřívějších scén s krabicí
+nebo zásuvkou, 40 scén z lekce hrnku a 40 jiných
+přímých otázek (seed výběru 23). Celkem 120 scén
+z JSONL (revize 9289919381614287790). CUDA, 600 kroků,
+rychlost 0,000025, seed 41, dávka 2, kontext 256
+a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,416117.
+
+Na známých nových scénách kandidát získal 14/16 proti
+0/16. Na oddělených přímých otázkách měl 1/8 proti
+0/8, po opravě 3/8 proti 0/8 a celé přímé dvojice
+měly oba 0/4. Ve starších blocích s nádobami měl
+kandidát 13/36 proti 14/36. Celá validace měla
+102/404 proti 124/404, známý hrnek 124/160 proti
+120/160, oddělený hrnek 1/3 proti 2/3 a parafráze 2/2 u obou.
+
+Ponechávám referenci. Příště zařadit rozdíl „v“ a „na“
+v přímých scénách napříč krabicí, miskou a zásuvkou,
+aby Amy při výuce viděla více tvarů téže vazby.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
