@@ -4272,6 +4272,32 @@ zůstaly 1/4. Kvůli regresi v čase ponechávám referenci.
 Příště prověřím zejména otázky na dřívější polohu.
 Test se nepoužil.
 
+### 5. prosince 2026 Poloha bezprostředně před přesunem
+
+Přidal jsem čtyři původní scény s hrnkem, ručníkem a
+kelímkem. Tři otázky míří na krok před konkrétním přesunem,
+čtvrtá na aktuální polohu. Dataset má 1027 tréninkových
+scén. Přibyly dva slovní tvary. Audit proti zbývajícím
+1269 záznamům nenašel chyby ani varování.
+
+Běh `152e7e91d164484c94219366bb87c706` doplnil předchozí
+výběr o čtyři nové scény, celkem použil 113 scén z JSONL
+(revize 15497753065057278074). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA, 600 kroků,
+rychlost 0,00002, seed 41, dávku 2, okno 256 a 140 validačních
+oken. Ztráta klesla z 0,451159 na 0,331493.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+i reference. Na časových skupinách měl kandidát 17/32
+oproti předchozím 16/32 a referenčním 20/32. Celá validace
+klesla z 101/211 na 95/211, reference měla 97/211. Poslední
+známá poloha na oddělených scénách klesla z 1/4 na 0/4,
+celé kontrastní dvojice z 3/8 na 2/8, reference měla 1/8.
+Známá lekce hrnku měla 118/160 proti referenčním 120/160,
+oddělená lekce zůstala 2/3 a vysvětlující dialogy 1/4.
+Referenci ponechávám. Příště poměřím cílené časové scény
+s širším výběrem dříve vyučovaných situací. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
