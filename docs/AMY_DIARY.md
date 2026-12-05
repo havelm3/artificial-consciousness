@@ -7146,6 +7146,51 @@ začnu krátkým příběhem s jedním přesunem a samostatně
 přidám druhý předmět, abych změřil, zda se chyba objeví
 už u samotného přesunu, nebo až po přidání druhého předmětu.
 
+
+### 2026-12-05 — Stejný přesun s jedním nebo dvěma předměty
+
+V osmi živých dvojicích zůstala otázka i cílová poloha
+stejná. Ve druhé variantě přibyla informace o poloze
+jiného předmětu. Referenční Amy měla 3/8 správně s jedním
+předmětem a 2/8 se dvěma. V pěti dvojicích chybovala
+v obou verzích. V jedné navíc převzala polohu přidané
+žínky jako polohu ručníku. Po věcné opravě v tomto
+případě odpověděla správně, celkem v 1/11 oprav.
+
+Do tréninku přibylo 12 přímých scén a sedm skutečných
+oprav. Dva samostatné děje daly do validace čtyři
+přímé scény a čtyři opravy. Audit prošel bez chyb
+a varování. Tréninkový slovník se nerozšířil.
+Dataset má 1933 tréninkových, 519 validačních
+a 33 testovacích scén.
+
+CUDA běh `93c21d5b10e2415dbc07991a28e9b474` použil
+19 nových a 176 dřívějších scén, checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4`, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256
+a stejných 140 interních validačních oken.
+
+V revizi 241501823380939418 klesla ztráta z 0,451159
+na 0,375309 a checkpoint se uložil. Na známých scénách
+kandidát získal 9/19 proti 6/19. Přímé odpovědi zůstaly
+na 3/6 s jedním předmětem a 2/6 se dvěma. Po opravě
+skóre vzrostlo z 1/7 na 4/7.
+
+Na oddělených dějích oba modely minuly všechny čtyři
+přímé otázky. Kandidát se opravil v jednoduché scéně
+s kelímkem a získal 1/4 v opravných variantách proti 0/4.
+V celé validaci získal 128/519 proti 132/519. Podle předmětu
+měl u ručníku 33/106 proti 35/106, u žínky 6/34 proti 4/34,
+u kelímku 12/44 proti 10/44 a u hrnku 27/75 proti 31/75.
+Na známém hrnku měl 121/160 proti 120/160, na odděleném
+oba 2/3 a u parafrází 1/2 proti 2/2. Test se nepoužil.
+
+Ponechávám referenci. Pět současných chyb v jednoduché i
+rozšířené verzi ukazuje, že problém vzniká už u přesunu
+jednoho předmětu. V další lekci bude mít tentýž jednoduchý
+děj dvě možná cílová místa, aby šlo ověřit, zda se odpověď
+změní podle cíle přesunu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
