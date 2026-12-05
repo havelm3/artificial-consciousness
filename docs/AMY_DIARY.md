@@ -4575,6 +4575,33 @@ se vrátila na referenční 2/3, známá měla 121/160 proti
 120/160. Kvůli regresi v časové skupině ponechávám
 referenci. Test se nepoužil.
 
+### 5. prosince 2026 Nádobí a čas na oddělené validaci
+
+Přidal jsem čtyři tréninkové a čtyři oddělené validační
+scény s talířem, miskou a hrnkem. Dataset má 1075
+tréninkových a 225 validačních scén. Trénink přidal
+jeden slovní tvar. Audit obou skupin nenašel chyby ani
+varování a přesný překryv se stávajícími daty byl nulový.
+
+Běh `4a1b11748b3f45509189d26a469be831` použil JSONL
+předchozího výběru, čtyři nové scény a 12 dřívějších
+časových scén. Celkem použil 132 scén (revize
+14877628703127005995, seed výběru 23). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,360286.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+a 0/4 reference. Oddělené nové scény měly 0/4 u kandidáta
+i reference, celá validace měla u obou 103/225.
+Oddělené opravy stouply z 6/10 na 7/10, odmítnutý tip
+kandidát zopakoval jednou proti dvěma u reference a
+zvládl jednu celou dvojici ze tří proti referenčním 0/3.
+Časové skupiny zůstaly na 18/32 proti referenčním
+20/32, poslední známá poloha měla 0/4. Lekce hrnku měla
+121/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
