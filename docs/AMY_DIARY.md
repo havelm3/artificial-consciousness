@@ -4191,6 +4191,33 @@ u reference. Rozdíl šesti odpovědí mezi seedy převýšil
 zlepšení nejlepšího běhu vůči referenci. Kvůli regresi
 hrnku ponechávám referenci. Test se nepoužil.
 
+### 5. prosince 2026 Opakování hrnku při výuce poslední polohy
+
+Přidal jsem čtyři původní scény střídající otázky na
+aktuální a poslední známou polohu. Dataset má 1015
+tréninkových scén. Přibylo pět slovních tvarů. Audit proti
+zbývajícím 1257 záznamům nenašel chyby ani varování.
+
+Běh `c9b49c9c6c7846dabdc51ccae85e0f92` doplnil předchozích
+73 scén o čtyři nové a 24 dřívějších z lekce hrnku, po osmi
+na každou odpověď. Výběr měl 101 scén z JSONL (revize
+6101634733283014059, seed výběru 23). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA, 600 kroků,
+rychlost 0,00002, seed 41, dávku 2, okno 256 a 140 validačních
+oken. Ztráta klesla z 0,451159 na 0,344398.
+
+Nové známé scény měly 4/4 proti 1/4 reference i předchozího
+běhu se seedem 41. Celá validace měla 98/211, stejně jako
+předchozí běh a proti 97/211 u reference. Poslední známá
+poloha měla na oddělených scénách 1/4 proti referenčním 0/4,
+časové skupiny 18/32 proti 20/32. Celé kontrastní dvojice
+stouply z 2/8 v předchozím běhu na 3/8, reference měla 1/8.
+Známé scény hrnku stouply ze 114/160 na referenčních
+120/160, oddělené zůstaly na 1/3 proti referenčním 2/3.
+Oddělené vysvětlující dialogy měly 1/4. Referenci ponechávám
+a příště prověřím konkrétní scénu, která v oddělené lekci
+hrnku vypadla. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
