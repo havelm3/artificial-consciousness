@@ -5862,6 +5862,40 @@ Ponechávám referenci. Příště procvičit samostatně, která
 ze dvou událostí se stala později, a změřit, zda potíže
 začínají už při rozlišení času. Test se nepoužil.
 
+## 2026-12-05 — otázky na čas místo polohy
+
+Přidal jsem 16 tréninkových a osm oddělených validačních
+scén s otázkami „Kdy byl předmět na tomto místě?“.
+Odpovědí je čas, například „Ráno“ nebo „Po sprše“.
+Pořadí vyprávění se střídá. Přibyl slovní tvar „kdy“.
+Audity obou přírůstků nenašly chyby ani varování.
+Dataset má 1391 tréninkových, 263 validačních a 33
+testovacích scén.
+
+Běh `b551d48ed2ac4bfd92f08c9e32fb5995` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil předchozích 331 a 16 nových scén z JSONL
+(revize 5214851171304420882). CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256
+a 140 interních validačních oken. Ztráta klesla
+z 0,451159 na 0,382046.
+
+Oba modely měly na známých otázkách „Kdy“ 0/16
+a na oddělených 0/8. První odpovědi v oddělené
+sadě měly ve všech případech podobu místa.
+Například při dotazu „Kdy byl kelímek u umyvadla?“
+kandidát odpověděl „U umyvadla“. Na čtyřech dřívějších
+dvojicích s obráceným pořadím vyprávění zůstaly oba
+na 3/8 scén a 0/4 dvojic. Na celé validaci získal
+kandidát 97/263 proti 107/263, u pořadí 4/12 proti
+7/12, u časových otázek na polohu oba 2/4, u původního
+ručníku 31/70 proti 34/70. U známého hrnku oba 120/160,
+u odděleného hrnku 2/3 a u parafrází 2/2.
+
+Ponechávám referenci. Příště vyzkoušet krátkou lekci
+se stejnou situací pro „Kdy“ i „Kde“, aby se model
+učil změnit druh odpovědi podle otázky. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
