@@ -4848,6 +4848,33 @@ Lekce hrnku měla referenčních 120/160 známých a 2/3
 oddělených scén. Referenci ponechávám, dokud nepotvrdím
 přenos na větším počtu předsíňových scén. Test se nepoužil.
 
+### 5. prosince 2026 Přenos na nové předsíňové situace
+
+Přidal jsem čtyři původní tréninkové a čtyři oddělené
+validační scény s čepicí, klíči, ručníkem a brýlemi.
+Dataset má 1119 tréninkových a 229 validačních scén.
+Trénink přidal jeden slovní tvar. Audit obou skupin
+nenašel chyby ani varování.
+
+Běh `41d480b743534733ab4103b3594078d3` doplnil předchozí
+výběr o čtyři scény, celkem použil 240 scén z JSONL
+(revize 12145925542422505212). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávka 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,341829.
+
+Nové známé scény měly 2/4 u všech tří měřených modelů.
+Na čtyřech nových oddělených scénách měly všechny modely
+0/4. Na dřívější oddělené předsíni měl předchozí běh
+2/4, kandidát i reference 0/4. Širší validace měla
+99/229 oproti předchozím 105/229 a referenčním 103/229.
+Časové skupiny měly 19/32 proti referenčním 20/32,
+poslední známá poloha i nádobí zůstaly 0/4. Na opravách
+měl kandidát 7/10, dvě zopakované chyby a 1/3 dvojic.
+Lekce hrnku měla 119/160 známých a 2/3 oddělených scén
+proti referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

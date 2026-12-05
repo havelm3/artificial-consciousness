@@ -1190,6 +1190,10 @@ POSITION_CASES = {
         ("Sestra řekla, ať odnesu čepici na lavici. Lavici jsem ale potřeboval na tašku, tak jsem čepici pověsil na věšák.", "Kde je čepice?", "Na věšáku."),
         ("Ručník měl jít k umyvadlu. Než jsem odešla, složila jsem ho na pračku. Na háčku u umyvadla zůstalo tričko.", "Kde je ručník?", "Na pračce."),
         ("Původně jsem chtěl odnést hrnek do dřezu. Nakonec jsem v něm nechal čaj a položil ho zpátky na stůl.", "Kde je hrnek?", "Na stole."),
+        ("Čepici jsem našel na lavici pod kabátem. Kabát jsem odnesl do pokoje a čepici pověsil na věšák.", "Kde je teď čepice?", "Na věšáku."),
+        ("Klíče jsem donesla na komodu v předsíni. Kapesník jsem z komody vzala a schovala do kapsy kabátu.", "Kde jsou klíče?", "Na komodě."),
+        ("Ručník jsem sundala z pračky a odložila vedle čepice na lavici v předsíni. Čepici jsem pak vzala do pokoje.", "Kde je ručník teď?", "Na lavici."),
+        ("Děda chtěl uklidit brýle do zásuvky. V zásuvce měl klíče, tak brýle položil na komodu vedle misky.", "Kde jsou brýle?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1417,6 +1421,10 @@ POSITION_CASES = {
         ("Talíř a misku jsem vzala z lavice. Talíř jsem umyla a postavila na stůl. Misku jsem nechala odmočit ve dřezu.", "Kde je talíř?", "Na stole."),
         ("Táta vytáhl talíř ze skříně a nechal ho na lavici. Potom ho vzal ke stolu a položil vedle hrnku.", "Kde byl talíř, než ho táta položil na stůl?", "Na lavici."),
         ("Hrnek zůstal na stole. Misku jsem dala ze stolu do dřezu a po mytí jsem ji uklidila do skříně.", "Kde byla miska předtím, než jsem ji uklidila do skříně?", "Ve dřezu."),
+        ("Kabát jsem sundala z věšáku a položila na lavici. Čepici jsem nechala na věšáku u dveří.", "Kde je čepice?", "Na věšáku."),
+        ("Když jsem otevřela dveře, vyndala jsem klíče ze zámku a dala je na komodu. Hrnek jsem odnesla na lavici.", "Kde jsou klíče teď?", "Na komodě."),
+        ("Na pračce byl ručník vedle kelímku. Kelímek jsem nechala v koupelně a ručník donesla do předsíně na lavici.", "Kde je ručník?", "Na lavici."),
+        ("Chtěla jsem nechat brýle na lavici. Nakonec jsem je schovala do zásuvky, protože jsem na lavici položila kabát.", "Kde jsou brýle?", "V zásuvce."),
     ],
     "test": [
         # The first six cases form the original progression gate.
