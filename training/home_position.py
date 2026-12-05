@@ -1002,6 +1002,10 @@ POSITION_CASES = {
         ("Na židli jsem nechal čistý ručník.", "Kde je ručník?", "Na židli."),
         ("V misce na stole je kostka.", "Kde je kostka?", "V misce."),
         ("Klíče leží v zásuvce u dveří.", "Kde jsou klíče?", "V zásuvce."),
+        ("Kelímek jsem přenesla z pračky na lavici.", "Kde je kelímek?", "Na lavici."),
+        ("Na židli v pokoji leží čepice.", "Kde je čepice?", "Na židli."),
+        ("Klíče jsem po snídani dala do misky na stole.", "Kde jsou klíče?", "V misce."),
+        ("Brýle jsem odložil do zásuvky v předsíni.", "Kde jsou brýle?", "V zásuvce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1199,6 +1203,10 @@ POSITION_CASES = {
         ("Ručník je ještě na židli v kuchyni.", "Kde je ručník?", "Na židli."),
         ("Uvnitř misky leží malá kostka.", "Kde je kostka?", "V misce."),
         ("V zásuvce na mě čekají klíče.", "Kde jsou klíče?", "V zásuvce."),
+        ("Kostka ještě leží na lavici vedle papíru.", "Kde je kostka?", "Na lavici."),
+        ("Brýle jsem na chvíli nechala na židli v kuchyni.", "Kde jsou brýle?", "Na židli."),
+        ("Lžičku jsem odložila do misky po snídani.", "Kde je lžička?", "V misce."),
+        ("V zásuvce jsem našla kapesník a nechala jsem ho tam.", "Kde je kapesník?", "V zásuvce."),
     ],
     "test": [
         # The first six cases form the original progression gate.

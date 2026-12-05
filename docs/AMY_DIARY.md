@@ -3719,6 +3719,33 @@ scén. Výchozí checkpoint ponechávám. Příště procvičím
 stejné méně časté polohy i u dalších známých předmětů.
 Test se nepoužil.
 
+### 5. prosince 2026 Méně časté polohy u dalších předmětů
+
+Přidal jsem čtyři tréninkové a čtyři oddělené validační
+scény s různými předměty na lavici, na židli, v misce
+nebo v zásuvce. Audit nenašel chyby, varování ani
+přesné překryvy. Sada má 949 tréninkových a 199
+validačních scén.
+
+Běh `f9b631c3c79047fe897819815eaed86f` použil všech
+949 tréninkových scén (`mixed-transfer-0858`, verze
+2398533662837371292) a checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,365179.
+
+Reference dosáhla 95/199, kandidát 92/199. V nové
+čtveřici kandidát klesl z 1/4 na 0/4, minul i kostku
+na lavici. Miska a kelímek stouply z 2/12 na 4/12.
+Zásuvka zůstala 1/4, krabice 7/16, časové scény 4/8
+a skupina s pořadím 4/8. Oddělená lekce hrnku měla
+2/3, na známých scénách kandidát klesl ze 120/160
+na 119/160. Výchozí checkpoint ponechávám. Příště
+změřím, zda kandidát dokáže méně časté odpovědi
+nejprve reprodukovat ve známých scénách. Test se
+nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
