@@ -5793,6 +5793,43 @@ porovnání může učit mezikrok jako samostatnou otázku
 s krátkou cílovou odpovědí a odpovídajícím počtem
 kontrolních scén. Test se nepoužil.
 
+## 2026-12-05 — samostatná otázka na mezikrok
+
+Přidal jsem 16 tréninkových otázek s krátkou odpovědí
+o poloze po prvním přesunu. Používají děje z předchozího
+pokusu a doplňují otázky na konečnou polohu. Nepřibyl
+žádný tréninkový slovní tvar. Do validace jsem před
+tréninkem přidal osm nových scén ve čtyřech dvojicích
+s opačnou konečnou polohou. V šesti scénách je pozdější
+přesun popsán před dřívějším. Audity obou přírůstků
+proti zbytku dat nenašly chyby ani varování. Dataset má
+1359 tréninkových, 255 validačních a 33 testovacích scén.
+
+Běh `103758c8147547c190d4ee776db14dfc` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil 299 scén z kontrolního běhu a 16 nových z JSONL
+(revize 9632307758124426913). CUDA, 400 kroků, rychlost
+0,000012, seed 41, dávka 2, kontext 256 a 140 oken
+interní validace. Ztráta klesla z 0,451159 na 0,382901.
+Nové dvojice byly použity až v sondě po tréninku.
+
+Na známých otázkách na mezikrok měl kandidát 3/16
+proti referenčním 4/16. Na nových oddělených scénách
+měly oba modely 3/8 a 0/4 celých dvojic. Pravidlo
+„vyber poslední zmíněné místo“ dalo 2/8 a 0/4 dvojic.
+Kandidát u obou variant s ručníkem po sprše zvolil pračku
+a v obou obráceně vyprávěných scénách po koupání uvedl
+dřívější místo. Na původní validaci měl 98/247 proti
+104/247, na rozšířené 101/255 proti 107/255. U pořadí
+měl 5/12 proti 7/12, u časových otázek 1/4 proti 2/4
+a u původních otázek o ručníku 32/70 proti 34/70.
+Známý hrnek měl 121/160 proti 120/160, oddělený hrnek
+oba 2/3 a parafráze oba 2/2.
+
+Ponechávám referenci. Příště zařadit v tréninku více
+dějů s obráceným pořadím vyprávění a ponechat tyto
+čtyři dvojice oddělené. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
