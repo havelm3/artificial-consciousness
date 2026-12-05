@@ -1210,6 +1210,10 @@ POSITION_CASES = {
         ("Hrnek už není ve dřezu. Umyla jsem ho a nechala na stole, zatímco talíř se ještě máčí.", "Kde je teď hrnek?", "Na stole."),
         ("Ručník jsem na pračce nenechala. Ještě mokrý jsem ho pověsila k umyvadlu. Na pračce stojí kelímek.", "Kde je ručník?", "U umyvadla."),
         ("Misku jsem nedala na stůl, protože na něm ležely klíče. Přenesla jsem ji do dřezu.", "Kde je miska teď?", "Ve dřezu."),
+        ("Ručník už u umyvadla nevisí. Složil jsem ho na pračku. Na háčku u umyvadla je jen tričko.", "Kde je ručník teď?", "Na pračce."),
+        ("Klíče nezůstaly na komodě. Uložila jsem je do misky na stole a brýle nechala na komodě.", "Kde jsou klíče?", "V misce."),
+        ("Hrnek jsem nepoložila na stůl. Po čaji jsem ho dala rovnou do dřezu. Na stole stojí kelímek.", "Kde je hrnek?", "Ve dřezu."),
+        ("Čepici jsem nenechal na lavici. Pověsil jsem ji vedle kabátu na věšák. Na lavici jsem nechal brýle.", "Kde je teď čepice?", "Na věšáku."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1441,6 +1445,10 @@ POSITION_CASES = {
         ("Když jsem otevřela dveře, vyndala jsem klíče ze zámku a dala je na komodu. Hrnek jsem odnesla na lavici.", "Kde jsou klíče teď?", "Na komodě."),
         ("Na pračce byl ručník vedle kelímku. Kelímek jsem nechala v koupelně a ručník donesla do předsíně na lavici.", "Kde je ručník?", "Na lavici."),
         ("Chtěla jsem nechat brýle na lavici. Nakonec jsem je schovala do zásuvky, protože jsem na lavici položila kabát.", "Kde jsou brýle?", "V zásuvce."),
+        ("Ručník není na židli. Na židli jsem nechal tričko a ručník položil na lavici.", "Kde je ručník?", "Na lavici."),
+        ("Kelímek jsem do dřezu nedala. Ve dřezu je talíř. Kelímek stojí u umyvadla.", "Kde je kelímek?", "U umyvadla."),
+        ("Brýle nejsou v zásuvce. Jsou na komodě vedle misky. V zásuvce mám klíče.", "Kde jsou brýle?", "Na komodě."),
+        ("Hrnek už na stole nestojí. Odnesla jsem ho do dřezu a na stole nechala jen lžičku.", "Kde je hrnek teď?", "Ve dřezu."),
     ],
     "test": [
         # The first six cases form the original progression gate.

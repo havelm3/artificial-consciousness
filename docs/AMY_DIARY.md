@@ -4977,6 +4977,34 @@ chybnými tipy a 0/3 dvojic. Lekce hrnku měla 119/160
 známých a 2/3 oddělených scén proti referenčním 120/160
 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Přenos výslovného vyloučení polohy
+
+Přidal jsem čtyři původní tréninkové a čtyři oddělené
+validační scény, v nichž se pojmenovává chybná i správná
+poloha předmětu. Dataset má 1139 tréninkových a 233
+validačních scén. Trénink přidal čtyři slovní tvary.
+Audit obou skupin nenašel chyby ani varování.
+
+Běh `d49a1fe079214651a89f47d2e0404cf7` doplnil předchozí
+výběr o čtyři scény, celkem použil 260 scén z JSONL
+(revize 17104844873129097733). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,000022, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,318683.
+
+Nové známé scény měly 2/4 stejně jako předchozí běh
+a proti 1/4 reference. Oddělené negace měly 2/4 proti
+1/4 u reference i předchozího běhu. Širší validace
+měla 105/233 proti 104/233 reference a 103/233
+předchozího běhu. Nová předsíň zůstala 1/4, nádobí
+kleslo na 0/4. Časové skupiny měly 17/32 proti
+referenčním 20/32. Na oddělených opravách měly oba
+modely 6/10, kandidát zvládl 1/3 celých dvojic proti
+0/3 reference. Lekce hrnku měla 121/160 známých a
+1/3 oddělených scén proti referenčním 120/160 a 2/3.
+Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
