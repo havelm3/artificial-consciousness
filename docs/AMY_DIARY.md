@@ -6965,6 +6965,53 @@ na konkrétní stopu a pak ukázat, čemu patří zmíněné místo.
 Na nových příbězích zvlášť změřím správnou polohu, odlišení
 předmětů a doptání při chybějící stopě.
 
+
+### 2026-12-05 — Přímá odpověď a živá oprava na stejném ději
+
+Amy ve 12 nových rozhovorech odpověděla správně dvakrát.
+U deseti srozumitelných chyb jsem se zeptal na větu, o kterou
+se odpověď opírala, a poté Amy ukázal, kterému předmětu patří
+zmíněná poloha. Ani jednou po opravě neuvedla očekávané místo.
+Surové repliky zůstaly v lokálním přepisu.
+
+Do tréninku přibylo osm přímých scén a šest skutečných oprav.
+Do validace přibyly čtyři samostatné děje ve dvou verzích,
+přímo a po opravě. Audit všech 22 záznamů nenašel chyby ani
+varování a tréninkový slovník se nerozšířil. Dataset má
+1859 tréninkových, 495 validačních a 33 testovacích scén.
+
+Ve srovnání má každá větev stejných 121 společných scén
+a šest případů ze stejných dějů. Jedna větev vidí přímou
+odpověď, druhá vidí chybnou repliku Amy a učitelovu opravu
+před stejnou cílovou odpovědí. Počet scén je shodný,
+opravné vstupy mají více tokenů. Výchozí checkpoint je
+`2f3bc27725b5468bb646bcb6717b4ef4`. Obě větve běží na CUDA
+400 kroků s rychlostí 0,000012, seedem 41, dávkou 2,
+kontextem 256 a 140 interními validačními okny.
+
+Přímá větev `a82d6e1748074d428917707590b775ee` (revize
+14386562209893942056) snížila ztrátu z 0,451159 na 0,362550.
+Větev s opravami `c91f84d66e52415091b3a405d0cacd74` (revize
+16978266381848395536) ji snížila na 0,362831. Oba checkpointy
+se uložily.
+
+Obě větve získaly 6/14 proti původním 2/14 na novém tréninkovém
+bloku, který obsahuje také varianty vynechané v jednotlivých
+větvích. V nové validaci mají všechny modely 0/4 přímých
+odpovědí a 0/4 oprav. Ruční kontrola prvních odpovědí
+v tomto bloku nenašla správné parafráze. Celková validace je
+u obou větví 123/495 proti referenci 130/495. Obě větve mají
+u ručníku 31/94 proti 35/94, u žínky 6/33 proti 3/33,
+u kelímku 8/38 proti 9/38 a u hrnku 27/70 proti 31/70.
+Známé scény s hrnkem dopadly 122/160 přímo, 123/160
+s opravami a 120/160 v referenci. U odděleného hrnku mají
+všechny tři modely 2/3 a u parafrází 2/2. Test se nepoužil.
+
+Ponechávám referenční checkpoint. Šest oprav v tomto
+uspořádání neukázalo přínos pro přenos. Příště vyzkoušet
+živé dvojice s oddělenou otázkou na polohu každého předmětu
+a měřit, zda se odpověď změní jen u přesunutého předmětu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
