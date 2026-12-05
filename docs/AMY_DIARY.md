@@ -7232,6 +7232,49 @@ krátkou výuku otázky na konečné místo zvlášť od otázky na
 výchozí místo. Tím lze ověřit, zda se Amy učí směrová slova
 „z“ a „na“ a zda obě místa umí odlišit v novém ději.
 
+
+### 2026-12-05 — Výchozí a cílové místo téhož přesunu
+
+V osmi živých příbězích jsem se ptal zvlášť, kde byl předmět
+před přesunem a kde je po něm. Referenční Amy měla 1/8
+správných odpovědí na výchozí místo a 3/8 na cílové.
+V několika případech zaměnila původní a nové místo.
+Jedenáct srozumitelných chyb jsem opravil, v obou případech
+úspěšné okamžité opravy šlo o výchozí polohu. Jedna
+nesrozumitelná replika zůstala v přepisu.
+
+Do tréninku přibylo 12 přímých scén a devět skutečných
+oprav. Dva samostatné děje daly do validace čtyři
+přímé scény a dvě opravy. Audit prošel bez chyb a varování.
+Tréninkový slovník se nerozšířil. Dataset má 1979
+tréninkových, 531 validačních a 33 testovacích scén.
+
+CUDA běh `8982565a11984161b6c01925419b6acf` použil
+21 nových a 220 dřívějších scén, checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4`, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256
+a stejných 140 interních validačních oken.
+
+V revizi 7959093268432298364 klesla ztráta z 0,451159
+na 0,382735 a checkpoint se uložil. Na známých scénách
+se skóre zvýšilo ze 4/21 na 9/21. Výchozí polohy
+vzrostly z 1/6 na 3/6, cílové zůstaly 2/6 a známé
+opravy vzrostly z 1/9 na 4/9.
+
+Na oddělených dějích měly oba modely 0/2 u výchozí
+polohy a 1/2 u cílové. Na opravách kandidát získal
+0/2 proti 1/2. Celková validace klesla ze 136/531 na
+130/531. U ručníku kandidát získal 30/122 proti 39/122,
+u žínky 8/42 proti 7/42, u kelímku 12/54 proti 10/54
+a u hrnku 34/92 proti 35/92. Známý hrnek dopadl 116/160
+proti 120/160, oddělený hrnek u obou 2/3 a parafráze 1/2
+proti 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště zkusím menší cílený výběr
+živých oprav a starších kontrastů o stejných předložkách.
+Zvlášť změřím, zda Amy správně uvede nové místo ve chvíli,
+kdy výchozí místo zůstane ve větě stejně výrazné.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
