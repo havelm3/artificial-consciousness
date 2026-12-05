@@ -5348,6 +5348,34 @@ Celá validace měla 93/247 proti referenčním 104/247.
 104/160 známých a 2/3 oddělených scén proti 120/160
 a 2/3 u reference. Referenci ponechávám. Test se nepoužil.
 
+## 2026-12-05 — stopy o poloze ručníku
+
+Přidal jsem čtyři domácí scény s ručníkem, hrnkem, žínkou a kelímkem.
+Procvičují známou polohu, poslední doloženou polohu a doptání bez stopy.
+Přibyly tvary „žínku“ a „žínky“. Audit čtyř scén proti 1473 ostatním
+nenašel chyby ani varování. Dataset má 1195 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `97f83fc2e7614ea7aa22c4076e0baf94` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil předchozí výběr
+152 scén a čtyři nové scény z JSONL (revize 13452701972263911584).
+Parametry byly CUDA, 500 kroků, rychlost 0,00002, seed 41, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla z 0,451159 na 0,350227.
+
+Na čtyřech známých nových scénách kandidát získal 2/4 proti
+referenční 1/4. Zlepšila se odpověď o poslední poloze na pračce.
+Na oddělených otázkách „Kde je ručník“ a „Kde byl ručník“
+měl kandidát 28/70 proti 34/70 u reference. V podskupině
+s poslední známou nebo neurčenou polohou měly oba modely 0/6.
+Kandidát například použil správný obrat „Naposledy byl“, ale
+zaměnil umyvadlo za pračku. Na širší validaci získal 87/247
+proti 104/247, na známých scénách hrnku 113/160 proti 120/160
+a na oddělených scénách hrnku 1/3 proti 2/3.
+
+Ponechávám referenci. Příště procvičit stejný typ poslední
+známé polohy s více různými místy a s dalšími domácími předměty.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
