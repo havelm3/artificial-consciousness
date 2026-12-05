@@ -1092,6 +1092,10 @@ POSITION_CASES = {
         ("Hrnek jsem ze dřezu přenesl na lavici. Na lavici jsem ho nechal, dokud jsem neuklidil stůl. Pak jsem ho položil na stůl.", "Kde byl hrnek, než jsem ho položil na stůl?", "Na lavici."),
         ("Ručník jsem vzala od umyvadla a složila ho na pračku. Pak jsem odnesla kelímek z pračky na stůl. Ručník jsem nechala ležet.", "Kde je ručník teď?", "Na pračce."),
         ("Čepici jsem večer odložil na lavici vedle klíčů. Ráno ji bratr vzal. Vím jen, že klíče jsou pořád na lavici.", "Kde byla čepice naposledy?", "Na lavici."),
+        ("Ručník ležel na pračce. Po koupání jsem ho pověsila k umyvadlu.", "Kde je ručník teď?", "U umyvadla."),
+        ("Hrnek stál ve dřezu. Po mytí jsem ho položila na stůl.", "Kde byl hrnek předtím?", "Ve dřezu."),
+        ("Kelímek stál u umyvadla. Dala jsem ho na pračku. Po sprše jsem ho odnesla na lavici.", "Kde byl kelímek, než jsem ho odnesla na lavici?", "Na pračce."),
+        ("Ze židle jsem odnesl ručník na pračku. Pak jsem ho pověsil k umyvadlu. Kelímek jsem nechal na pračce.", "Kde je ručník teď?", "U umyvadla."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

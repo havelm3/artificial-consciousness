@@ -4354,6 +4354,31 @@ Referenci ponechávám. Příště prověřím jednodušší přechod
 od jedné změny k dvojímu přesunu ve stejné scéně.
 Test se nepoužil.
 
+### 5. prosince 2026 Od jednoho přesunu ke dvěma
+
+Přidal jsem čtyři původní krátké scény, dvě s jedním
+a dvě se dvěma přesuny. Dataset má 1039 tréninkových
+scén. Slovní zásoba se nezměnila. Audit proti zbývajícím
+1281 záznamům nenašel chyby, varování ani překryvy.
+
+Běh `f7afd97def954a03a2d53f8caafdbd92` doplnil předchozí
+výběr o čtyři scény, celkem použil 173 scén z JSONL
+(revize 10758527316942412243). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,345860.
+
+Nové známé scény měly 3/4 proti 2/4 u reference i předchozího
+běhu se stejným seedem. Časové skupiny stouply z 18/32
+na 19/32 proti referenčním 20/32. Celá validace klesla
+z 97/211 na 92/211, poslední známá poloha zůstala 0/4.
+Celé kontrastní dvojice zůstaly 2/8 a vysvětlující dialogy
+1/4. Známá lekce hrnku měla 123/160 proti 120/160
+u reference, oddělená 1/3 proti referenčním 2/3.
+Referenci ponechávám. Příště zkusím menší změnu vah na
+nových scénách, aby byla lépe zachována širší validace.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
