@@ -7055,6 +7055,51 @@ začnou otázkou na polohu před přesunem a zopakují ji po
 přesunu. Vedle změny hledaného předmětu procvičí případ,
 kdy se pohne jen druhý předmět a odpověď zůstane stejná.
 
+
+### 2026-12-05 — Stejná otázka před přesunem a po něm
+
+V osmi živých rozhovorech jsem položil otázku, popsal přesun
+a zopakoval otázku na stejný předmět. Ve čtyřech případech se
+pohnul hledaný předmět, ve čtyřech jiný. Referenční Amy měla
+před přesunem 2/8. Po přesunu uspěla v 3/4 případů se změnou
+polohy a 2/4 případů beze změny. Tři srozumitelné chyby po
+přesunu dostaly věcnou opravu. Amy se hned neopravila ani jednou.
+
+Dataset obsahuje otázky před přesunem, samostatné otázky po
+přesunu, otázky po přesunu s historií skutečné odpovědi a tři
+opravné dialogy. Z prvních šesti příběhů vzniklo 20 tréninkových
+scén, z posledních dvou sedm validačních. Audit nenašel chyby
+ani varování. Tréninkový slovník se nerozšířil. Dataset má
+1899 tréninkových, 508 validačních a 33 testovacích scén.
+
+CUDA běh `e6f9dd4ecb0a49d0bc917f8278f8c8e2` použil revizi
+1814312440665227792, 20 nových a 141 dřívějších scén,
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4`, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256 a stejných
+140 interních validačních oken. Ztráta klesla z 0,451159
+na 0,371559 a checkpoint se uložil.
+
+Na známých scénách měly oba modely 10/20. V živém přehrání
+identické historie měly na známých otázkách po události
+oba 4/6 a po opravě 0/2. Na dvou oddělených dějích měl
+výchozí model po události 1/2 a kandidát 0/2. Po opravě
+měly oba 0/1.
+
+V běžné sondě, kde scénář zapisuje učitelovy repliky jako
+text, získal kandidát na novém bloku 1/7 proti 0/7.
+Správně ponechal ručník na lavici při přesunu žínky. Oba
+modely opět minuly validační opravu. Celkem měl kandidát
+135/508 proti 132/508. U ručníku měly oba 35/100, u žínky
+kandidát 7/34 proti 4/34, u kelímku 11/39 proti 10/39
+a u hrnku 29/75 proti 31/75. Známý hrnek dopadl 122/160
+proti 120/160, oddělený hrnek u obou 2/3 a parafráze 2/2.
+Test se nepoužil.
+
+Ponechávám referenci kvůli výsledku na živé oddělené
+historii. Příští srovnání použije totožné hranice replik
+při výuce i sondě, aby šlo zjistit, jak se na rozdílu podílí
+zápis rozhovoru.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
