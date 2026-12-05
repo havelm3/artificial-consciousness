@@ -3435,6 +3435,34 @@ vyrovnat četnost obou cílových poloh v rámci stejné
 otázky, protože pouhé přidání scén výsledek nezměnilo.
 Test se nepoužil.
 
+### 5. prosince 2026 Stejná četnost protilehlých odpovědí
+
+Přidal jsem čtyři původní scény s hrnkem a ručníkem,
+po jedné pro každou cílovou polohu. Audit nenašel
+chyby, varování ani přesné překryvy. Sada má 909
+tréninkových a 167 validačních scén.
+
+Lokální výběr `mixed-balanced-0808` použil 786 scén.
+U hrnku snížil počty lavice a stolu z 8 a 91 na 8
+pro každou polohu. U ručníku snížil počty židle
+a pračky z 11 a 51 na 11 pro každou polohu.
+Výběr zachoval všechna čtyři nová a všechny příklady
+mimo tyto dvojice. CUDA běh `688ea926baa34b169df405b833444afc`
+navázal na `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Použil verzi dat 3237701085353147140, 450 kroků,
+okno 128, dávku 2, rychlost 0,000008, seed 23 a 140
+validačních oken. Ztráta klesla z 0,451888 na 0,362378.
+
+Kandidát dosáhl 80/167 oproti referenci 82/167.
+Prohozené polohy zůstaly na 1/4 jednotlivých a 0/2
+celých dvojicích. Miska a kelímek stouply z 2/12
+na 3/12, zásuvka z 1/4 na 2/4, krabice zůstala 7/16
+a časové scény klesly ze 4/8 na 3/8. Oddělená lekce
+hrnku měla 2/3, známé scény klesly ze 120/160 na 117/160.
+Výchozí checkpoint ponechávám. Příště ponechám i
+časté odpovědi a vyzkouším kontrasty s místy, která
+mají více různorodých příkladů. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
