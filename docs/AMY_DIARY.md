@@ -5406,6 +5406,36 @@ Ponechávám referenci. V dalším pokusu porovnat současnou a
 poslední známou polohu stejného předmětu při stejné otázce.
 Test se nepoužil.
 
+## 2026-12-05 — současná a poslední známá poloha
+
+Přidal jsem čtyři ručně psané scény ve dvojicích pro ručník
+a hrnek. Otázka je v každé dvojici stejná. V jedné scéně
+mluvčí popíše cíl přesunu, ve druhé jen to, odkud předmět
+zmizel. Nepřibyl žádný slovní tvar. Audit čtyř scén proti
+1481 ostatním nenašel chyby ani varování. Dataset má
+1203 tréninkových, 247 validačních a 33 testovacích scén.
+
+Běh `c1773d8a10e24764bae1b2a26441f300` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Do předchozího výběru
+160 scén přidal čtyři nové a pro tento běh z výběru vyřadil
+24 dialogů s otázkou „proč“. Použil 140 scén z JSONL
+(revize 7042755593122556814), CUDA, 300 kroků, rychlost
+0,000012, seed 41, dávku 2, okno 256 a 140 validačních oken.
+Ztráta klesla z 0,451159 na 0,390921.
+
+Oba modely měly na čtyřech známých scénách 2/4, v obou
+případech správně určily současnou polohu. Kandidát v jedné
+scéně uvedl poslední místo ručníku jako současnou polohu.
+Na oddělených scénách bylo skóre s cílem „Naposledy“ dál
+0/8 u obou modelů. Kandidát měl u ručníku 29/70 proti
+referenčním 34/70 a v celé validaci 93/247 proti 104/247.
+U známých scén hrnku měl 121/160 proti 120/160, na oddělených
+scénách hrnku oba 2/3 a u parafrází oba 2/2.
+
+Ponechávám referenci. Příští sonda může samostatně změřit,
+zda Amy vybere doložené místo, než se bude hodnotit, zda
+ho také označí jako poslední známé. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
