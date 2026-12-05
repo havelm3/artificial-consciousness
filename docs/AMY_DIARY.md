@@ -3958,6 +3958,35 @@ Referenci ponechávám. Další pokus může ověřit stejné rozlišení
 na nových dvojicích s jinou kombinací domácích předmětů.
 Test se nepoužil.
 
+### 5. prosince 2026 Dvojice s kelímkem a ručníkem
+
+Přidal jsem čtyři samostatně psané tréninkové scény a dvě
+oddělené validační dvojice, v nichž si dva předměty vymění
+cílová místa. Dataset má 987 tréninkových a 203 validačních
+scén. Trénink nepřidal slovní tvary. Audit obou nových skupin
+nenašel chyby, varování ani přesné překryvy. Podobnost uvnitř
+validačních dvojic je záměrná.
+
+Běh `fe2d4a9cbd124fb59971ccb649bd5ad9` přidal čtyři scény
+k předchozímu výběru, celkem použil 146 scén z JSONL (revize
+17290970249665152749). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,00002, seed 23, dávka 2, okno 256
+a 140 oken z původních 167 validačních scén. Ztráta klesla
+z 0,451159 na 0,340541. Nové dvojice byly mimo tento výpočet.
+
+Na nových známých scénách kandidát dosáhl 4/4 oproti 3/4
+u předchozího běhu i reference. Na dvou nových dvojicích
+minuly reference i kandidát všechny čtyři scény. Celá validace
+měla u obou 95/203. Kandidát měl v časových skupinách 18/32
+proti referenčním 20/32. Na starších kontrastech měli oba
+4/8 jednotlivých scén a 1/4 celých dvojic. Oddělené
+vysvětlující dialogy zůstaly 1/4. Starší lekce hrnku měla
+v obou případech 120/160 známých a 2/3 oddělených scén.
+Referenci ponechávám. Příště prověřím, které odpovědi oba
+modely volí při prohození, a procvičím příslušné vazby
+na odlišných scénách. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

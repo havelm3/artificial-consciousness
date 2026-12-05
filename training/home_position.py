@@ -1040,6 +1040,10 @@ POSITION_CASES = {
         ("Z pračky jsem odnesla ručník na židli. Pak jsem ze židle vzala tričko a dala ho k umyvadlu. Ručník jsem nechala na židli.", "Kde je tričko?", "U umyvadla."),
         ("Hrnek jsem z lavice přenesla do dřezu. Lžičku jsem ze dřezu vyndala a položila na stůl. Po čaji jsem hrnek vrátila na lavici.", "Kde je hrnek?", "Na lavici."),
         ("Na stole byl hrnek vedle misky. Misku jsem dala na lavici a pak ji odnesla do dřezu. Hrnek jsem ze stolu vzal až potom a postavil na pračku.", "Kde je miska?", "Ve dřezu."),
+        ("Na lavici ležel ručník vedle čepice. Ručník jsem donesla na pračku. Čepici jsem pak odložila na židli.", "Kde je ručník?", "Na pračce."),
+        ("Ručník jsem sundal z pračky a pověsil k umyvadlu. Potom jsem na pračku položil tričko.", "Kde je ručník?", "U umyvadla."),
+        ("Z lavice jsem přenesla misku a kelímek ke dřezu. Misku jsem dala do dřezu, kelímek jsem postavila na stůl.", "Kde je kelímek?", "Na stole."),
+        ("Kelímek stál na stole vedle hrnku. Při úklidu jsem odnesl hrnek na lavici a kelímek dal do dřezu.", "Kde je kelímek?", "Ve dřezu."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1241,6 +1245,10 @@ POSITION_CASES = {
         ("Brýle jsem na chvíli nechala na židli v kuchyni.", "Kde jsou brýle?", "Na židli."),
         ("Lžičku jsem odložila do misky po snídani.", "Kde je lžička?", "V misce."),
         ("V zásuvce jsem našla kapesník a nechala jsem ho tam.", "Kde je kapesník?", "V zásuvce."),
+        ("Kelímek a talíř jsem přinesla z lavice. Kelímek jsem odložila na stůl a talíř dala do dřezu.", "Kde je kelímek?", "Na stole."),
+        ("Kelímek a talíř jsem přinesla z lavice. Kelímek jsem dala do dřezu a talíř odložila na stůl.", "Kde je kelímek?", "Ve dřezu."),
+        ("V koupelně jsem vzala ručník a tričko ze židle. Ručník jsem pověsila k umyvadlu, tričko jsem položila na pračku.", "Kde je ručník?", "U umyvadla."),
+        ("V koupelně jsem vzala ručník a tričko ze židle. Ručník jsem položila na pračku, tričko jsem pověsila k umyvadlu.", "Kde je ručník?", "Na pračce."),
     ],
     "test": [
         # The first six cases form the original progression gate.
