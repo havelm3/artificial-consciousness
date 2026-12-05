@@ -6811,6 +6811,44 @@ se záměnou „vyndal“ a „nechal“ a procvičit doloženou
 polohu i v případech, kdy po vyjmutí nové místo chybí.
 Test se nepoužil.
 
+## 2026-12-05 — v nádobě zůstal, nebo z ní zmizel
+
+V 12 rozhovorech jsem střídal situace, kdy předmět
+zůstal uvnitř, a situace, kdy ho někdo vyndal bez
+uvedení nového místa. Referenční Amy jedenáctkrát
+uvedla srozumitelné chybné místo a jednou vygenerovala
+nesrozumitelnou repliku. Po opravě nebyla správná
+ani jedna odpověď. Přepis je v
+`snapshots/transformer/position-live-last-storage/rollout.json`.
+Do tréninku přibylo osm přímých otázek a osm skutečných
+oprav. Ve validaci zůstaly čtyři jiné otázky a tři
+opravy. Nesrozumitelná replika zůstala v přepisu.
+Přibyly tvary „nimi“ a „neznám“. Audity nenašly chyby
+ani varování. Dataset má 1803 tréninkových,
+463 validačních a 33 testovacích scén.
+
+Běh `9f0c7df73f45472e9f5324fd6b38b2ab` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1803 tréninkových scén z JSONL (revize 12649640685794051256).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken z úplné validace. Ztráta
+klesla z 1,364140 na 1,127920.
+
+Na známých nových scénách měly oba modely 0/16.
+Na oddělených nových scénách měly oba 0/2 pro
+poslední známou polohu, 0/2 pro potvrzenou současnou
+polohu a 0/3 pro opravy. Na starších otázkách o
+posledním známém místě měly oba 0/8. Ve starším
+bloku s nádobami měl kandidát 13/36 proti 14/36.
+Na celé validaci získal 126/463 proti 130/463,
+u známého hrnku 119/160 proti 120/160, u odděleného
+hrnku oba 2/3 a u parafrází 2/2.
+
+Ponechávám referenci. Příště přidat krátké situace,
+kde mluvčí řekne, že věc odnesl někdo jiný, a Amy
+si může položit konkrétní doplňující otázku na nové
+místo. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
