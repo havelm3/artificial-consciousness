@@ -4298,6 +4298,35 @@ oddělená lekce zůstala 2/3 a vysvětlující dialogy 1/4.
 Referenci ponechávám. Příště poměřím cílené časové scény
 s širším výběrem dříve vyučovaných situací. Test se nepoužil.
 
+### 5. prosince 2026 Pestřejší opakování starších scén
+
+Přidal jsem čtyři původní scény s otázkami na aktuální
+a dřívější polohu. Dataset má 1031 tréninkových scén.
+Nepřibyl žádný slovní tvar. Audit proti zbývajícím 1273
+záznamům nenašel chyby, varování ani překryvy.
+
+Obě varianty začaly z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použily CUDA, 600
+kroků, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 validačních oken. Výchozí ztráta byla 0,451159.
+Cílený výběr měl 117 scén. Širší výběr měl navíc 48
+starších scén s přesuny mezi místnostmi, návraty, pořadím
+přesunů a rozlišováním předmětů (seed výběru 23).
+
+| Varianta | Běh | Revize JSONL | Ztráta | Validace | Známý hrnek | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|---:|
+| Cílená | `8959f822282a4a3a8b0e977bfa4c3802` | 17224258922491066751 | 0,321281 | 97/211 | 116/160 | 1/3 |
+| Širší | `3fcb53861e54422796833f9a371fbde3` | 3318758214843475821 | 0,338520 | 100/211 | 120/160 | 2/3 |
+| Reference | | | | 97/211 | 120/160 | 2/3 |
+
+Obě varianty měly na nových známých scénách 3/4, reference
+1/4. Časové skupiny měly 18/32 proti referenčním 20/32,
+poslední známá poloha zůstala 0/4. Obě varianty zvládly
+2/8 celých kontrastních dvojic proti referenční 1/8.
+Oddělené vysvětlující dialogy zůstaly na 1/4. Širší výběr
+pomohl udržet starší lekci hrnku. Kvůli regresi v časových
+scénách ponechávám referenci. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
