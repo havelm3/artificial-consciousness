@@ -6287,6 +6287,46 @@ Ponechávám referenci. Příště rozšířit oddělenou sondu
 a sledovat účinek samotné změny zadání u stejného
 checkpointu. Test se nepoužil.
 
+## 2026-12-05 — opakování porovnání na dvanácti opravách
+
+V 16 nových rozhovorech referenční Amy odpověděla třikrát
+správně, jedenáctkrát uvedla srozumitelné chybné místo a
+dvakrát vygenerovala nesrozumitelnou polohu. Po učitelově
+opravě vyřešila 1/11. Místní přepis je v
+`snapshots/transformer/position-live-replicate/rollout.json`.
+Do tréninku přibylo sedm opravných dialogů a devět
+přímých otázek z jiných dějů. Čtyři opravy zůstaly ve
+validaci. Nepřibyl slovní tvar. Audit nenašel chyby ani
+varování. Dataset má 1563 tréninkových, 291 validačních
+a 33 testovacích scén.
+
+Oba běhy začaly z `2f3bc27725b5468bb646bcb6717b4ef4`
+a použily všech 1563 tréninkových scén. Kontrola
+`5ac590dd954e42bcbdbae7510349bd07` (revize 6321650303706278829)
+použila „Učitel:“. Varianta `c559675d082c443d90da5bed5e91665c`
+(revize 11922496137387753004) jej nahradila uživatelským
+značkovačem u přesně sedmi nových oprav. Výběr i počet
+upravených scén jsem ověřil při přípravě exportu.
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a stejných 140 validačních oken.
+Ztráta šla z 0,960646 na 0,755619 a 0,755560.
+
+Na sedmi známých opravách měly oba běhy 1/7 v běžném
+zadání a 2/7 se značkovačem, reference 0/7 a 1/7.
+Na 12 oddělených opravách měly oba běhy 2/12 v běžném
+zadání a 3/12 se značkovačem. Reference měla v obou
+formátech 1/12. Úprava formátu v tréninku opět sama
+nezměnila počet správných oprav v této sondě.
+
+V běžném zadání měla kontrola na celé validaci 103/291
+a varianta 104/291. Na společné části o 283 scénách
+měly 101/283 a 102/283 proti referenčním 107/283.
+Známý hrnek měl u obou 119/160 proti 120/160,
+oddělený hrnek všechny 2/3 a parafráze 2/2.
+Ponechávám referenci. Příště procvičit opravu a hned poté
+stejný vztah v novém ději, aby se dalo měřit využití
+opravy mimo původní repliku. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
