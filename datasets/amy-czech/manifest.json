@@ -34,12 +34,12 @@
       "sha256": "8bcc86506cb1796dcb42a3654728bdeaeef9d5dddc1db40d9786e331c4591b2f"
     },
     "data/home-location/multi-object/train.jsonl": {
-      "rows": 167,
-      "sha256": "b85b5a50e376ec92e0ac1978422782e4cda1d6014ad16f9f2a3877f4cf586274"
+      "rows": 171,
+      "sha256": "d70acd9d45cb0e792d69de4b78dba887314b7c0fb926c6101166ae9f78f28b11"
     },
     "data/home-location/multi-object/validation.jsonl": {
-      "rows": 143,
-      "sha256": "e2fc2aa310b565458d53bc81c9ff6316ebe0d4b588beb14f10f69fe5f5ccf188"
+      "rows": 147,
+      "sha256": "b67ab3509c0ccacd5b8837e738483b55a08e7fe516093f0fb2d4f323410db1a1"
     }
   }
 }

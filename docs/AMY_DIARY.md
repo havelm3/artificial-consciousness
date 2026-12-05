@@ -3516,6 +3516,36 @@ lépe odlišit popis jednoho předmětu od popisu s vedlejším
 předmětem při zachování stejných cílových odpovědí.
 Test se nepoužil.
 
+### 5. prosince 2026 Stejná poloha s vedlejším předmětem i bez něj
+
+Přidal jsem čtyři tréninkové a čtyři validační scény.
+V každé dvojici je poloha hrnku nebo ručníku stejná
+a ve druhém popisu přibývá věta o jiné věci.
+Audit nenašel chyby, varování ani přesné překryvy.
+Sada má 921 tréninkových a 175 validačních scén.
+
+Běh `fb647f9c935a430c9ae789b84f28f32c` použil všech
+921 scén ve výběru `mixed-extra-object-0823` (verze
+304662540483915603) a výchozí checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,359187.
+
+Reference dosáhla 84/175 a kandidát 83/175. V nové
+čtveřici měli oba 0/4. Chybnou polohu volili už
+v popisu s jediným předmětem. U předchozích dvojic
+s běžnými polohami zůstali na 2/4, u vzácnějších
+stoupl kandidát z 1/4 na 2/4, ale celé dvojice
+zůstaly na 0/2. Miska a kelímek stouply z 2/12 na
+3/12, zásuvka z 1/4 na 2/4, časové scény ze 4/8
+na 5/8. Krabice zůstala 7/16, oddělená lekce hrnku
+2/3 a známé scény stouply ze 120/160 na 121/160.
+Výchozí checkpoint ponechávám. Příště zařadím i
+dvojice s běžnými polohami ve stejném formátu, aby
+se oddělil vliv vedlejšího předmětu od četnosti místa.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
