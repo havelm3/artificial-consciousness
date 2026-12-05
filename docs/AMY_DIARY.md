@@ -5597,6 +5597,37 @@ Ponechávám referenci kvůli slabšímu výsledku u pořadí
 přesunů. V další dávce procvičit i návrat jednoho
 předmětu na původní místo. Test se nepoužil.
 
+## 2026-12-05 — návrat předmětu na původní místo
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+V každém ději se jeden předmět vrátí na původní místo
+a druhá otázka míří na jiný předmět. Přibyly tvary
+„umytí“, „visela“ a „zpět“. Audit proti 1529 ostatním
+záznamům nenašel chyby ani varování. Dataset má 1263
+tréninkových, 247 validačních a 33 testovacích scén.
+
+Běh `2df0f1ec842046babd23cabc1aae0c38` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4` a použil všech
+1263 tréninkových scén z JSONL (revize 17409992137716423507).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 validačních oken. Validační ztráta
+klesla z 0,894173 na 0,721300.
+
+Na známých nových scénách kandidát získal 5/16 proti
+4/16 u reference, u vraceného předmětu 3/8 proti 2/8.
+Žádný model správně nezodpověděl obě otázky v jedné
+dvojici. Na oddělených scénách s návratem měly oba 4/4.
+U pořadí přesunů měl kandidát 4/12 proti 7/12, u ručníku
+30/70 proti 34/70, u poslední známé polohy 1/8 proti 0/8
+a v celé validaci 100/247 proti 104/247.
+Známý hrnek měl 122/160 proti 120/160, oddělený hrnek
+oba 2/3 a parafráze oba 2/2.
+
+Ponechávám referenci. Příště zařadit i děje, v nichž se
+předmět po dvou přesunech zastaví na třetím místě, aby
+se správné místo nedalo odvodit ze samotného počtu přesunů.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
