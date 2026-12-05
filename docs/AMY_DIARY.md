@@ -6775,6 +6775,42 @@ s vyjmutím předmětu z nádoby a oddělit otázky, zda
 je stále uvnitř, od otázek na jeho nové místo.
 Test se nepoužil.
 
+## 2026-12-05 — zůstal předmět uvnitř?
+
+V 12 rozhovorech jsem se Amy ptal, zda je předmět
+ještě v nádobě. Jedenáctkrát uvedla místo a jednou
+vygenerovala nesrozumitelnou repliku. Po opravě
+srozumitelných chyb neuvedla správné „Ano“ ani „Ne“.
+Přepis je v `snapshots/transformer/position-live-removed/rollout.json`.
+Do tréninku přibylo šest dvojic s otázkou na setrvání
+a na polohu plus čtyři skutečné opravy. Ve validaci
+je šest odlišných dvojic a šest oprav. Nepřibyl nový
+slovní tvar. Audit nenašel chyby ani překryvy. Pět
+tréninkových a šest validačních upozornění označilo
+krátké, zde záměrné odpovědi „Ne.“. Dataset má
+1787 tréninkových, 456 validačních a 33 testovacích scén.
+
+Běh `3662ff44e6854a6f94042445a0ef5296` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil dřívějších 136 a 16 nových scén z JSONL
+(revize 6467376042283740694). CUDA, 600 kroků,
+rychlost 0,000025, seed 41, dávka 2, kontext 256
+a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,311404.
+
+Na známých nových scénách kandidát získal 4/16 proti
+3/16. Na oddělených otázkách „Ano/Ne“ měly oba 0/6
+při přímé otázce i po opravě, na místě oba 2/6.
+Na starším bloku s nádobami měl kandidát 16/36 proti
+14/36. Na celé validaci měl 109/456 proti 130/456,
+na známém hrnku 122/160 proti 120/160, na odděleném
+hrnku 1/3 proti 2/3 a u parafrází 1/2 proti 2/2.
+
+Ponechávám referenci. Příště zařadit krátké scénky
+se záměnou „vyndal“ a „nechal“ a procvičit doloženou
+polohu i v případech, kdy po vyjmutí nové místo chybí.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
