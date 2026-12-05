@@ -6209,6 +6209,40 @@ opravu v tréninku předat jako samostatnou uživatelskou
 repliku. Dosavadní označení je uvnitř společného vstupu.
 Test se nepoužil.
 
+## 2026-12-05 — samostatný uživatelský úsek pro opravu
+
+V 16 nových rozhovorech referenční Amy odpověděla čtyřikrát
+správně a dvanáctkrát uvedla srozumitelné chybné místo.
+U těchto dvanácti jsem jí sdělil správnou polohu za dalším
+značkovačem uživatele a zopakoval otázku. Amy se opravila
+v 1/12. Místní přepis je v
+`snapshots/transformer/position-live-turn/rollout.json`.
+Osm opravných dialogů a osm samostatných otázek z jiných
+dějů přibylo do tréninku a čtyři opravy do validace.
+Nepřibyl slovní tvar. Audity nenašly chyby ani varování.
+Dataset má 1531 tréninkových, 283 validačních a 33 testovacích scén.
+
+Běh `50fe697b33234a17b6161afff948cd6a` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální export
+`position-live-turn/turn-data` nahradil v nové opravné
+várce značku „Učitel:“ značkovačem `<|user|>`. Chybná
+replika Amy zůstala citací v kontextu, takže na ni
+nevznikla ztráta pro roli asistenta. Běh použil všech
+1531 scén (revize 6985096470023434904), CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256 a 140
+oken. Ztráta klesla z 0,998013 na 0,791845.
+
+Ve formátu se značkovačem měly oba modely na známých
+opravách 1/8. Na čtyřech oddělených opravách měl
+kandidát 2/4 proti 0/4. Opravil polohu talíře a kelímku.
+V běžném formátu s „Učitel:“ měl na stejných scénách
+1/4 proti 0/4. Na celé validaci v běžném formátu měl
+101/283 proti 107/283, u známého hrnku 121/160 proti
+120/160, u odděleného hrnku oba 2/3 a u parafrází oba 2/2.
+
+Ponechávám referenci. Příště zopakovat porovnání obou
+formátů na více oddělených opravách. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
