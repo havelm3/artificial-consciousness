@@ -6669,6 +6669,40 @@ v přímých scénách napříč krabicí, miskou a zásuvkou,
 aby Amy při výuce viděla více tvarů téže vazby.
 Test se nepoužil.
 
+## 2026-12-05 — v nádobě a na okolním místě
+
+V 16 nových rozhovorech o misce, zásuvce a krabici
+referenční Amy odpověděla dvakrát správně, dvanáctkrát
+srozumitelným chybným místem a dvakrát nesrozumitelně.
+Dvanáct věcných chyb jsem jí opravil. Po opravě
+neuvedla ani jednu správnou polohu. Přepis je v
+`snapshots/transformer/position-live-storage-relations/rollout.json`.
+Do tréninku přibylo pět oprav a jedenáct přímých otázek.
+Ve validaci je osm přímých otázek ve čtyřech dvojicích
+a sedm oprav. Nesrozumitelné repliky zůstaly v přepisu.
+Přibyl tvar „klíči“. Audity nenašly chyby ani varování.
+Dataset má 1739 tréninkových, 419 validačních a 33 testovacích scén.
+
+Běh `4d3d6180ddef45c4b296916c277e1131` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všechny
+1739 tréninkové scény z JSONL (revize 6715403029562231205),
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávku 2,
+kontext 256 a 140 oken z úplné validace. Ztráta klesla
+z 1,539950 na 1,227280.
+
+Na známých nových scénách měly oba modely 1/16.
+Na oddělených přímých otázkách měly oba 1/8 a 0/4
+úplných dvojic. Na sedmi oddělených opravách měl
+kandidát 2/7 proti 1/7. Na starších otázkách o nádobách
+měl 13/36 proti 14/36. V celé validaci získal
+123/419 proti 126/419, u známého hrnku 118/160 proti
+120/160, u odděleného hrnku oba 2/3 a u parafrází 2/2.
+
+Ponechávám referenci. Příště procvičit společný přesun
+nádoby a jejího obsahu. Otázka na předmět uvnitř má
+ukázat, zda Amy zachová vztah při přesunu celé nádoby.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
