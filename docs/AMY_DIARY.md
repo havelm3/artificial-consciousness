@@ -6105,6 +6105,40 @@ Ponechávám referenci. Příště rozšířit oddělenou sadu
 o více skutečných chyb a správných odpovědí a porovnat
 opravu s přímou odpovědí na stejný děj. Test se nepoužil.
 
+## 2026-12-05 — učitel opraví skutečnou věcnou chybu
+
+V 16 nových rozhovorech referenční Amy odpověděla správně
+čtyřikrát a 12krát uvedla srozumitelné, ale nedoložené nebo
+nesprávné místo. U těchto 12 jsem jí připomněl rozhodující
+větu a otázku zopakoval. Referenční Amy po opravě trefila
+1/12. U hrnku například změnila „Na lavici“ na „Na komodě“,
+když dostala připomenutí, že na lavici zůstala čepice.
+Surový přepis je v `snapshots/transformer/position-live-feedback/rollout.json`.
+
+Osm opravných dialogů jsem přidal do tréninku a čtyři
+ponechal ve validaci. Do cíle jde ověřená poloha doložená
+dějem, i když ji Amy po opravě nevygenerovala. V žádné
+tréninkové scéně tohoto přírůstku není nesrozumitelná první
+odpověď a nepřibyl slovní tvar. Audity nenašly chyby ani
+varování. Dataset má 1483 tréninkových, 274 validačních
+a 33 testovacích scén.
+
+Běh `e0e61bbf780944a7afe698568b615b57` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil předchozí
+výběr 132 scén a osm nových z JSONL (revize
+15719983857706650746), CUDA, 600 kroků, rychlost 0,000035,
+seed 41, dávku 2, kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,395429.
+
+Na známých opravných dialozích měl kandidát 4/8 proti
+1/8 u reference. V oddělené čtveřici měly oba modely 0/4
+při přímé otázce i 0/4 po opravě. Rozšířená validace měla
+84/274 proti 107/274, známý hrnek 107/160 proti 120/160,
+oddělený hrnek 1/3 proti 2/3 a parafráze 1/2 proti 2/2.
+Ponechávám referenci. Příště sbírat dál skutečné chyby
+a učit opravy spolu s přímými otázkami na odlišné děje,
+aby se dala měřit retence. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

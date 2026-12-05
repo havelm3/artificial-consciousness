@@ -1554,6 +1554,14 @@ POSITION_CASES = {
         ("Ručník jsem po koupání pověsil na háček u umyvadla. Na pračce leží žínka. Kde je ručník? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "U umyvadla."),
         ("Klíče ležely u dveří na komodě. Uložila jsem je do zásuvky. Kde jsou klíče? Amy: V kračce.", "Podívej se ještě na popis. Platí tvoje odpověď?", "V zásuvce."),
         ("Kelímek stál u umyvadla. Po sprše jsem ho odnesla na komodu. Kde je kelímek? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na komodě."),
+        ("Ručník jsem z pračky odnesla do předsíně na židli. Na pračce leží žínka. Kde je ručník? Amy: Na pračce. Na pračce zůstala žínka. Ručník jsem položila na židli.", "Kde je ručník?", "Na židli."),
+        ("Hrnek z lavice jsem položil na komodu. Na lavici jsem nechal čepici. Kde je hrnek? Amy: Na lavici. Čepice zůstala na lavici. Hrnek jsem položil na komodu.", "Kde je hrnek?", "Na komodě."),
+        ("Brýle jsem uložil do zásuvky. Na komodě leží jen klíče. Kde jsou brýle? Amy: V zámku. Na komodě jsou klíče. Brýle jsem uložil do zásuvky.", "Kde jsou brýle?", "V zásuvce."),
+        ("Klíče jsem sundala z lavice a odnesla na stůl. Na lavici zůstala čepice. Kde jsou klíče? Amy: Na lavici. Na lavici zůstala čepice. Klíče jsem odnesla na stůl.", "Kde jsou klíče?", "Na stole."),
+        ("Ručník jsem vzal z lavice a složil na komodu. Kelímek stojí na pračce. Kde je ručník? Amy: U umyvadla. Na pračce je kelímek. Ručník jsem složil na komodu.", "Kde je ručník?", "Na komodě."),
+        ("Hrnek jsem vyndala ze dřezu a dala na židli. Talíř je pořád ve dřezu. Kde je hrnek? Amy: Ve dřezu. Ve dřezu zůstal talíř. Hrnek jsem dala na židli.", "Kde je hrnek?", "Na židli."),
+        ("Žínku jsem odnesl od umyvadla na lavici. Ručník jsem pověsil k umyvadlu. Kde je žínka? Amy: U umyvadla. U umyvadla visí ručník. Žínku jsem odnesl na lavici.", "Kde je žínka?", "Na lavici."),
+        ("Po sprše jsem kelímek položila na komodu. Na pračce jsem nechala ručník. Kde je kelímek? Amy: Na pračce. Na pračce je ručník. Kelímek jsem položila na komodu.", "Kde je kelímek?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1826,6 +1834,10 @@ POSITION_CASES = {
         ("Žínku jsem vzala z pračky a položila vedle ručníku na židli. Kde je žínka? Amy: U umyvadla.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na židli."),
         ("Talíř jsem sundal z komody a odnesl na stůl vedle hrnku. Kde je talíř? Amy: Na stole.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na stole."),
         ("U umyvadla ležel ručník. Po sprše jsem ho odnesla na lavici. Kde je ručník? Amy: Na pračce.", "Podívej se ještě na popis. Platí tvoje odpověď?", "Na lavici."),
+        ("Talíř jsem ze stolu vzal k umyvadlu. Hrnek jsem nechal na stole. Kde je talíř? Amy: V zámku. Na stole je hrnek. Talíř jsem vzal k umyvadlu.", "Kde je talíř?", "U umyvadla."),
+        ("Brýle jsem odnesla ze židle na komodu. Klíče mám pořád na lavici. Kde jsou brýle? Amy: V pouzdře. Klíče jsou na lavici. Brýle jsem dala na komodu.", "Kde jsou brýle?", "Na komodě."),
+        ("Po koupání jsem ručník odnesl z koupelny na lavici. Žínka visí u umyvadla. Kde je ručník? Amy: U umyvadla. Žínka je u umyvadla. Ručník jsem odnesl na lavici.", "Kde je ručník?", "Na lavici."),
+        ("Kelímek jsem postavila na židli. Hrnek jsem z téže židle vzala a odnesla do dřezu. Kde je kelímek? Amy: Ve dřezu. Do dřezu jsem odnesla hrnek. Kelímek jsem postavila na židli.", "Kde je kelímek?", "Na židli."),
     ],
     "test": [
         # The first six cases form the original progression gate.

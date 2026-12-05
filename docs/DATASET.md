@@ -41,6 +41,14 @@ mají stejný výchozí děj a dvě předchozí odpovědi Amy. Otázka
 výsledek uvede doloženou polohu a ve stejné větě vysvětlí stopu
 v popisu. Druhý mluvčí při otázce nepřidává nový údaj o poloze.
 
+V dalších iteracích sbírej také odpovědi přímo z rozhovoru s
+referenční Amy. U srozumitelné věcné chyby ukaž Amy stopu v ději
+a zopakuj otázku. Do kontextu opravné scény ulož její skutečnou
+první odpověď a učitelovu opravu. Cílem je doložená krátká
+odpověď. Nesrozumitelnou repliku ulož jen do surového přepisu.
+Část celých dějů vyhraď pro validaci před tréninkem a porovnej
+odpovědi před opravou a po ní.
+
 Volba `--cuda` použije nainstalovaný CUDA trenér Cognia.
 Pro delší dialogy v řadě o šířce 128 lze použít `--sequence-length 256`.
 Volba `--eval-windows` umožňuje použít pevný počet validačních oken.
