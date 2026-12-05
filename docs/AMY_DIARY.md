@@ -4522,6 +4522,32 @@ měla 117/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Kvůli regresi hrnku ponechávám referenci.
 Test se nepoužil.
 
+### 5. prosince 2026 Opravy s opakováním obou poloh hrnku
+
+Přidal jsem čtyři původní opravy polohy hrnku a ručníku.
+Dataset má 1067 tréninkových scén. Přibyly dva slovní
+tvary. Audit proti zbývajícím 1319 záznamům nenašel chyby
+ani varování.
+
+Běh `23fb352e8e52466a8c60e292f72e9759` přidal k předchozímu
+výběru čtyři nové opravy a osm scén starší lekce hrnku,
+po čtyřech na stůl a dřez. Celkem použil 112 scén z JSONL
+(revize 16841354229576842277, seed výběru 23). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA, 600 kroků,
+rychlost 0,00002, seed 41, dávku 2, okno 256 a 140 oken.
+Ztráta klesla z 0,451159 na 0,347153. Cílem zůstala
+opravená odpověď.
+
+Na nových známých scénách kandidát dosáhl 4/4 stejně jako
+reference a proti 3/4 předchozího běhu. Na oddělených
+opravách měl 5/10 proti referenčním 6/10, jednou zopakoval
+odmítnutou odpověď a zvládl 0/3 celých dvojic. Celá validace
+měla 101/221 proti referenčním 103/221. Časové skupiny
+zůstaly 18/32 proti referenčním 20/32, oddělená poslední
+poloha 1/4 proti referenčním 0/4. Známá lekce hrnku stoupla
+ze 117/160 na 121/160, oddělená zůstala 1/3 proti
+referenčním 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
