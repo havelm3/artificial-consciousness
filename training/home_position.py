@@ -990,6 +990,10 @@ POSITION_CASES = {
         ("Ve dřezu je miska. Hrnek s čajem je na stole.", "Kde je hrnek?", "Na stole."),
         ("Ručník je u umyvadla. Žínka leží na pračce pod papírem.", "Kde je ručník?", "U umyvadla."),
         ("Žínka leží na pračce pod papírem. Ručník je u umyvadla.", "Kde je ručník?", "U umyvadla."),
+        ("Hrnek jsem nechal na stole, když jsem odnesl talíř do dřezu.", "Kde je hrnek?", "Na stole."),
+        ("Hrnek zůstal ve dřezu, i když jsem misku přenesla na stůl.", "Kde je hrnek?", "Ve dřezu."),
+        ("Ručník jsem složila a dala na pračku. K umyvadlu jsem pak přinesla jen kartáček.", "Kde je ručník?", "Na pračce."),
+        ("Ručník zůstal u umyvadla. Na pračku jsem položila jen kelímek.", "Kde je ručník?", "U umyvadla."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

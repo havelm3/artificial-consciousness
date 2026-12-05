@@ -3635,6 +3635,32 @@ Výchozí checkpoint ponechávám. Příště zařadím další
 odlišně formulované příklady, kde je ptaný předmět
 zmíněn první. Test se nepoužil.
 
+### 5. prosince 2026 Ptaný předmět na začátku popisu
+
+Přidal jsem čtyři tréninkové scény, v nichž se poloha
+ptaného předmětu objeví před zmínkou o jiné věci.
+Audit nenašel chyby, varování ani přesné překryvy.
+Sada má 937 tréninkových a 191 validačních scén.
+
+Běh `c15ca57d2243435086a5cdf660ddddf8` použil všech
+937 tréninkových scén (`mixed-target-first-0843`,
+verze 608013733003626108) a checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,367313.
+
+Oba modely měly 93/191 a stejné skóre v osmi scénách
+se změnou polohy a pořadí (4/8). Při zmínce o ručníku
+v první větě oba chybovali v obou polohách. Miska a
+kelímek stouply z 2/12 na 3/12 a zásuvka z 1/4 na 2/4.
+Krabice zůstala 7/16, časové scény 4/8, hrnek 120/160
+známých a 2/3 oddělených scén.
+
+Výchozí checkpoint ponechávám. Další pokus může
+pracovat s výběrem podle pořadí zmínek, aby se změnil
+podíl tohoto jevu v tréninku. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
