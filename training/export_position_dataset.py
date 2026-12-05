@@ -11,6 +11,7 @@ from home_position import (
     POSITION_ROOM_MOVE_RANGES, POSITION_RETURN_RANGES, POSITION_MOVE_ORDER_RANGES, POSITION_TIME_QUESTION_RANGES,
     POSITION_ENTRYWAY_RANGES, POSITION_OBJECT_QUESTION_RANGES, POSITION_SHARED_LOCATION_RANGES,
     POSITION_CONTAINER_RANGES, POSITION_OTHER_CONTAINER_RANGES, POSITION_CORRECTION_RANGES,
+    POSITION_REJECTED_ANSWERS,
 )
 
 
@@ -97,6 +98,11 @@ def export():
                 "answer": answer,
                 "messages": [{"role": "user", "content": user}, {"role": "assistant", "content": answer}],
             }
+            if index in POSITION_CORRECTION_RANGES.get(split, ()):
+                rejected = POSITION_REJECTED_ANSWERS[split][index - POSITION_CORRECTION_RANGES[split].start]
+                if rejected == answer:
+                    raise ValueError(f"Correction repeats the rejected answer in {split}:{index}")
+                row["rejected_answer"] = rejected
             files.setdefault((difficulty, split), []).append(row)
 
     inventory = {}

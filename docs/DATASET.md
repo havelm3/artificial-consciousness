@@ -28,7 +28,10 @@ filtry a hashe výsledných korpusů.
 
 Dovednost `revise_location_after_correction` obsahuje rozhovory,
 ve kterých Amy uvede chybnou polohu a druhý mluvčí ji opraví.
-Obě repliky jsou ve vstupní scéně. Cílem je nová, opravená odpověď.
+Obě repliky jsou ve vstupní scéně. Opravená odpověď je v poli
+`answer` a chybná v poli `rejected_answer`. Stávající trenér
+používá `answer` jako cíl. Hodnota `rejected_answer` je anotace
+pro samostatný porovnávací trénink.
 Na validaci sleduj přesnou shodu, opakování původní chyby a obě
 odpovědi ve dvojici se stejným chybným tipem a různými opravami.
 

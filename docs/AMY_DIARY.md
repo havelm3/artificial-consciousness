@@ -4439,6 +4439,35 @@ Referenci ponechávám. Příště lze rozšířit vyvážené dvojice,
 v nichž se při stejné chybné odpovědi mění pouze oprava.
 Test se nepoužil.
 
+### 5. prosince 2026 Dvojice oprav s výslovně odmítnutou odpovědí
+
+Přidal jsem čtyři tréninkové a čtyři oddělené validační
+scény. V každé dvojici zůstává stejný chybný tip a mění
+se správné místo uvedené v opravě. Export všech 22
+opravných scén teď ukládá i `rejected_answer` pro budoucí
+učení oponentního centra. V tomto běhu současný trenér
+použil jen správnou odpověď jako cíl. Dataset má 1055
+tréninkových a 221 validačních scén. Slovní zásoba tréninku
+se nezměnila. Audit obou skupin nenašel chyby ani varování.
+
+Běh `fa2aec5d553a46ea9295a03b82f490a8` použil JSONL
+předchozího opravného běhu doplněný o čtyři scény, celkem
+92 (revize 5817555018126817032). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,00002, seed 41, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla z 0,451159
+na 0,364012.
+
+Na čtyřech známých scénách kandidát dosáhl 3/4 oproti
+2/4 u reference i předchozího modelu. Kandidát i reference
+měly 103/221 celkem a 6/10 na oddělených opravách.
+Každý zopakoval dvě výslovně odmítnuté odpovědi a žádný
+nezvládl obě scény v žádné ze tří kontrastních dvojic.
+Časové skupiny měly 19/32 proti referenčním 20/32,
+oddělená poslední poloha zůstala 0/4. Starší lekce hrnku
+měla 116/160 známých a 2/3 oddělených scén proti 120/160
+a 2/3 u reference. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

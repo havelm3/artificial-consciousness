@@ -49,8 +49,19 @@ POSITION_OTHER_CONTAINER_RANGES = {
     "validation": range(127, 147),
 }
 POSITION_CORRECTION_RANGES = {
-    "train": range(1043, 1051),
-    "validation": range(211, 217),
+    "train": range(1043, 1055),
+    "validation": range(211, 221),
+}
+POSITION_REJECTED_ANSWERS = {
+    "train": (
+        "Na stole.", "Ve dřezu.", "Na pračce.", "U umyvadla.", "Na stole.",
+        "V zásuvce.", "V krabici.", "Na lavici.", "Na stole.", "Na stole.",
+        "U umyvadla.", "U umyvadla.",
+    ),
+    "validation": (
+        "Na lavici.", "Na lavici.", "Na židli.", "U umyvadla.", "Ve dřezu.",
+        "V misce.", "Na pračce.", "Na pračce.", "Na stole.", "Na stole.",
+    ),
 }
 
 POSITION_CASES = {
@@ -1112,6 +1123,10 @@ POSITION_CASES = {
         ("Amy si myslela, že brýle jsou v zásuvce. Děda řekl: V zásuvce jsou klíče, brýle leží na komodě.", "Kde jsou brýle?", "Na komodě."),
         ("Amy: Kostka je v krabici. Dítě: Ne, krabici jsem zavřela prázdnou. Kostku jsem dala do misky.", "Kde je kostka?", "V misce."),
         ("Amy: Klíče leží na lavici. Máma: Ne, tam leží čepice. Klíče jsem odnesla do zásuvky.", "Kde jsou klíče po opravě?", "V zásuvce."),
+        ("Amy: Hrnek je na stole. Táta: Ne, na stole zůstal talíř. Hrnek jsem odložil na lavici.", "Kde je hrnek po opravě?", "Na lavici."),
+        ("Amy: Hrnek je na stole. Táta: Ne, na stole zůstal talíř. Hrnek jsem odložil do dřezu.", "Kde je hrnek po opravě?", "Ve dřezu."),
+        ("Amy: Ručník je u umyvadla. Dítě: Ne, u umyvadla stojí kelímek. Ručník jsem položila na židli.", "Kde je ručník po opravě?", "Na židli."),
+        ("Amy: Ručník je u umyvadla. Dítě: Ne, u umyvadla stojí kelímek. Ručník jsem položila na pračku.", "Kde je ručník po opravě?", "Na pračce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1331,6 +1346,10 @@ POSITION_CASES = {
         ("Amy: Ručník je u umyvadla. Máma: Tam býval ráno. Po sprše jsem ho přenesla na židli.", "Kde je ručník teď?", "Na židli."),
         ("Amy odpověděla, že kelímek je ve dřezu. Dítě ji opravilo: Ve dřezu mám talíř, kelímek jsem položila na stůl.", "Kde je kelímek?", "Na stole."),
         ("Amy: Klíče jsou v misce. Táta: Misku jsem vyprázdnil. Klíče jsem odložil na lavici.", "Kde jsou klíče?", "Na lavici."),
+        ("Amy: Ručník leží na pračce. Máma: Na pračce zůstalo tričko. Ručník jsem po sprše pověsila k umyvadlu.", "Kde je ručník teď?", "U umyvadla."),
+        ("Amy: Ručník leží na pračce. Máma: Na pračce zůstalo tričko. Ručník jsem po sprše nechala na lavici.", "Kde je ručník teď?", "Na lavici."),
+        ("Amy: Kelímek stojí na stole. Dítě: Na stole vidím jen misku. Kelímek jsem odnesla do dřezu.", "Kde je kelímek?", "Ve dřezu."),
+        ("Amy: Kelímek stojí na stole. Dítě: Na stole vidím jen misku. Kelímek jsem odnesla k umyvadlu.", "Kde je kelímek?", "U umyvadla."),
     ],
     "test": [
         # The first six cases form the original progression gate.
