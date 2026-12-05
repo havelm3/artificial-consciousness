@@ -4702,6 +4702,30 @@ chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
 120/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Klíče, brýle a známá místa
+
+Přidal jsem čtyři původní scény s klíči, brýlemi, čepicí
+a hrnkem v předsíni a kuchyni. Dataset má 1095 tréninkových
+scén. Slovní zásoba se nezměnila. Audit proti zbývajícím
+1351 záznamům nenašel chyby ani varování.
+
+Běh `b565b3e542c24bdc839c06e6e536c796` doplnil předchozí
+výběr o čtyři scény, celkem použil 152 scén z JSONL
+(revize 2645205529163168909). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,384953.
+
+Nové známé scény měly 3/4 proti 1/4 předchozího běhu
+i reference. Oddělené předsíňové scény zůstaly 0/4,
+stejně jako scény s nádobím. Širší validace měla 101/225
+proti předchozím 102/225 a referenčním 103/225. Časové
+skupiny měly 18/32 proti referenčním 20/32, poslední
+známá poloha 0/4. Oddělené opravy zůstaly na 6/10 se
+dvěma chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
+121/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
