@@ -4726,6 +4726,29 @@ dvěma chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
 121/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Dvě otázky v předsíni
+
+Přidal jsem dva původní předsíňové popisy se dvěma různými
+otázkami každý. Dataset má 1099 tréninkových scén. Přibyl
+jeden slovní tvar. Audit proti zbývajícím 1355 záznamům
+nenašel chyby ani varování.
+
+Běh `6ebc00b9c07f4349ab096b1ebb66c8f9` doplnil předchozí
+výběr o čtyři scény, celkem použil 156 scén z JSONL
+(revize 16061334091093768635). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,373591.
+
+Nové známé otázky zůstaly na 2/4, předsíňová a nádobová
+validace na 0/4. Širší validace klesla ze 101/225 na
+97/225 proti referenčním 103/225. Časové skupiny měly
+16/32 proti referenčním 20/32, poslední známá poloha
+1/4 proti 0/4. Oddělené opravy zůstaly 6/10, se dvěma
+chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
+120/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
