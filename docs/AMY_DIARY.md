@@ -6243,6 +6243,45 @@ V běžném formátu s „Učitel:“ měl na stejných scénách
 Ponechávám referenci. Příště zopakovat porovnání obou
 formátů na více oddělených opravách. Test se nepoužil.
 
+## 2026-12-05 — kontrolované porovnání formátů opravy
+
+V 16 nových rozhovorech referenční Amy odpověděla třikrát
+správně, jedenáctkrát uvedla srozumitelné chybné místo a
+dvakrát vygenerovala nesrozumitelnou polohu. Po učitelově
+opravě vyřešila 1/11. Místní přepis je v
+`snapshots/transformer/position-live-ab/rollout.json`.
+Do tréninku přibylo sedm opravných dialogů a devět
+přímých otázek z jiných dějů. Čtyři opravy zůstaly ve
+validaci. Nepřibyl slovní tvar. Audity nenašly chyby ani
+varování. Dataset má 1547 tréninkových, 287 validačních
+a 33 testovacích scén.
+
+Oba běhy začaly z `2f3bc27725b5468bb646bcb6717b4ef4`
+a použily všech 1547 tréninkových scén. V kontrole
+`977c5b9e9e344f80bb04a1c64f66516b` (revize 8953729011726269512)
+zůstalo „Učitel:“. Ve variantě `9789cf7514e944c995dab83da4bfa56b`
+(revize 17903302733457252133) byl jen u sedmi nových
+tréninkových oprav nahrazen značkovačem `<|user|>`.
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a stejných 140 validačních oken.
+Ztráta šla z 0,997681 na 0,813788 a 0,814031.
+
+Na sedmi známých opravách měly oba běhy i reference
+1/7 v obou formátech. Na osmi oddělených opravách
+měly oba běhy 1/8 s „Učitel:“ a 2/8 s uživatelským
+značkovačem. Reference měla v obou formátech 0/8.
+Výhoda se tedy v této malé sondě projevila při zadání
+uživatelského značkovače u obou běhů. Výměna značkovače
+v tréninku sama jejich skóre nezměnila.
+
+Na celé rozšířené validaci měly oba běhy 100/287.
+Na původní části měly 99/283 proti referenčním 107/283.
+Známý hrnek měl u obou 119/160 proti 120/160,
+oddělený hrnek všechny 2/3 a parafráze 2/2.
+Ponechávám referenci. Příště rozšířit oddělenou sondu
+a sledovat účinek samotné změny zadání u stejného
+checkpointu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
