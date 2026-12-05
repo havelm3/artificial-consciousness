@@ -5930,6 +5930,42 @@ zda se Amy může naučit časové odpovědi v samostatné
 krátké lekci. Změří se oddělená validace i retence
 polohy. Test se nepoužil.
 
+## 2026-12-05 — samostatná lekce „Kdy“
+
+Přidal jsem 16 ručně psaných otázek o času s předměty
+z koupelny, kuchyně a předsíně. Nepřibyl žádný slovní
+tvar. Audit proti 1705 ostatním záznamům nenašel chyby
+ani varování. Dataset má 1423 tréninkových, 263
+validačních a 33 testovacích scén.
+
+Běh `cd472ededde34da196808dc19807607a` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil všech 40 otázek „Kdy“ z tréninkového JSONL
+(revize 4188116919598521672). Interní validace měla
+osm oddělených otázek „Kdy“. CUDA, 850 kroků, rychlost
+0,00006, seed 41, dávka 2 a kontext 256. Na těchto
+validačních oknech klesla ztráta z 4,247370 na 0,239630.
+
+Kandidát získal na 16 známých nových otázkách 16/16
+proti referenčním 0/16. Na osmi oddělených otázkách
+měl 2/8 proti 0/8 a ani jeden model nevyřešil celou
+dvojici. Kandidát dával časové odpovědi, avšak často
+vybíral nesprávný čas. Například v jedné dvojici
+odpověděl „Ráno“ na obě otázky a jednou napsal
+„Po snídaní“ místo „Po snídani“.
+
+Na širší validaci kandidát klesl na 4/263 proti
+107/263 u reference, na původním ručníku na 0/70
+proti 34/70, na pořadí na 1/12 proti 7/12, na
+známém hrnku na 12/160 proti 120/160 a u odděleného
+hrnku na 0/3 proti 2/3. Parafráze měl 0/2 proti 2/2.
+
+Ponechávám referenci. Samostatná lekce ukázala, že se
+model naučí známé časové odpovědi, ale přišel o většinu
+dřívější dovednosti. Příští pokus vrátí scénám „Kde“
+stejný podíl jako otázkám „Kdy“ už od začátku a změří
+obě dovednosti. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
