@@ -4651,6 +4651,31 @@ referenčním 20/32, poslední známá poloha 1/4 proti 0/4.
 Známá lekce hrnku zůstala 120/160, oddělená klesla na 0/3
 proti referenčním 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Přesuny mezi kuchyní a koupelnou
+
+Přidal jsem čtyři původní scény s nádobím, ručníkem
+a kartáčkem. Dataset má 1087 tréninkových scén. Přibyly
+dva slovní tvary. Audit proti zbývajícím 1343 záznamům
+nenašel chyby ani varování.
+
+Běh `62645c9a58124e5ab8a88754fedd8a72` doplnil předchozí
+výběr o čtyři nové scény, celkem použil 144 scén z JSONL
+(revize 1947854244493624622). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 67, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,378746.
+Oproti předchozímu běhu se vedle dat lišila rychlost a seed.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+i reference. Oddělené scény s nádobím stouply z 0/4
+na 1/4. Široká validace měla 99/225 proti referenčním
+103/225, časové skupiny 18/32 proti 20/32. Na oddělené
+poslední poloze měl kandidát 1/4 proti referenčním 0/4.
+Opravy zůstaly na referenčních 6/10, se dvěma zopakovanými
+chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
+120/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
