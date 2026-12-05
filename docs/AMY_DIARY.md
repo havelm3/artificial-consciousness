@@ -6327,6 +6327,42 @@ Ponechávám referenci. Příště procvičit opravu a hned poté
 stejný vztah v novém ději, aby se dalo měřit využití
 opravy mimo původní repliku. Test se nepoužil.
 
+## 2026-12-05 — po opravě následuje další přesun
+
+V 16 nových rozhovorech referenční Amy odpověděla třikrát
+správně a třináctkrát uvedla srozumitelné chybné místo.
+U chyby jsem jí sdělil správnou polohu a položil stejnou
+otázku. V druhé variantě jsem po opravě rovnou popsal
+další přesun a zeptal se na nové místo. Odpověď po opravě
+se do kontextu druhé varianty nepřidávala. Přepis je v
+`snapshots/transformer/position-live-transfer/rollout.json`.
+Osm dvojic je v tréninku a pět oddělených ve validaci.
+Nepřibyl slovní tvar. Audity nenašly chyby ani varování.
+Dataset má 1579 tréninkových, 301 validačních a 33 testovacích scén.
+
+Běh `90f7cc2a0dfc4287af53e3e30f3552b9` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech 1579
+tréninkových scén (revize 2251166740572593482).
+V lokálním výběru dostalo všech 16 nových tréninkových
+scén uživatelský značkovač před opravou. CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256 a 140
+oken. Ztráta klesla z 1,063800 na 0,828466.
+
+Ve formátu se značkovačem kandidát na známých opravách
+získal 2/8 proti 0/8 a na známém dalším přesunu měly
+oba modely 4/8. Na oddělených opravách získal 2/5 proti
+1/5, na dalším přesunu oba 2/5 a na celých dvojicích
+oba 0/5. Kandidát v jedné oddělené odpovědi po dalším
+přesunu zopakoval polohu z opravy.
+
+V běžném formátu získal kandidát 111/301 proti 112/301,
+z toho v novém bloku 5/10 proti 4/10. U ručníku měl
+34/81 proti 37/81, u známého hrnku 122/160 proti 120/160,
+u odděleného hrnku oba 2/3 a u parafrází oba 2/2.
+Ponechávám referenci. Příště procvičit i další přesun
+jiného předmětu, při kterém poslední opravená poloha
+zůstává v platnosti. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
