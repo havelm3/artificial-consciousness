@@ -5628,6 +5628,35 @@ předmět po dvou přesunech zastaví na třetím místě, aby
 se správné místo nedalo odvodit ze samotného počtu přesunů.
 Test se nepoužil.
 
+## 2026-12-05 — dva přesuny na třetí místo
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích.
+Po dvou přesunech skončí předmět na třetím místě.
+Druhá otázka v ději míří na jiný předmět. Přibyly tvary
+„pili“ a „potřebovala“. Audit proti 1545 ostatním záznamům
+nenašel chyby ani varování. Dataset má 1279 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `d63c0818e71543fc852f469a4c4be699` použil všech
+1279 tréninkových scén z JSONL (revize 9972777476776417934)
+a začal z `2f3bc27725b5468bb646bcb6717b4ef4`. CUDA,
+400 kroků, rychlost 0,000012, seed 41, dávka 2, kontext
+256 a 140 validačních oken. Ztráta klesla z 0,894173
+na 0,698355.
+
+Kandidát získal na známých nových scénách 8/16 proti
+7/16 u reference. U předmětů přesunutých dvakrát měly
+oba modely 4/8 a u úplných dvojic oba 2/8. Oddělené
+scény s návratem měly u obou 4/4. Pořadí přesunů mělo
+4/12 proti 7/12, ručník 30/70 proti 34/70, celá validace
+97/247 proti 104/247. U posledního známého místa měly
+oba 0/8. Známý hrnek měl 118/160 proti 120/160,
+oddělený hrnek oba 2/3 a parafráze oba 2/2.
+
+Ponechávám referenci. Příště procvičit na stejném ději
+otázky na místo po prvním přesunu a po druhém a zvýšit
+podíl scén s pořadím ve výběru pro trénink. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
