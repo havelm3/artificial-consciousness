@@ -6849,6 +6849,45 @@ kde mluvčí řekne, že věc odnesl někdo jiný, a Amy
 si může položit konkrétní doplňující otázku na nové
 místo. Test se nepoužil.
 
+## 2026-12-05 — doptání na chybějící cíl přesunu
+
+V 12 rozhovorech jsem střídal děje s doloženým místem
+a děje, kde mluvčí předmět odnesl, ale cíl neprozradil.
+Referenční Amy odpověděla jednou správně, desetkrát
+uvedla srozumitelné chybné nebo nepodložené místo
+a jednou vytvořila nesrozumitelnou repliku. Po opravě
+se nedoptala v žádném ději s chybějícím cílem. Přepis
+je v `snapshots/transformer/position-live-ask/rollout.json`.
+Do tréninku přibylo deset přímých scén a šest oprav,
+do validace čtyři přímé scény a čtyři opravy. Nesrozumitelná
+replika zůstala v přepisu. Většina z osmi nových tvarů
+je v učitelových opravách. Audity nenašly chyby ani
+varování. Dataset má 1819 tréninkových,
+471 validačních a 33 testovacích scén.
+
+Běh `49e78014601246d2bd055d45b58e7751` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil dřívějších 152 a 16 nových scén z JSONL
+(revize 10019173564768629418). CUDA, 600 kroků,
+rychlost 0,000025, seed 41, dávka 2, kontext 256
+a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,324864.
+
+Na známých nových scénách kandidát získal 7/16 proti
+2/16. Všech sedm úspěchů kandidáta byly doložené
+polohy. Na devíti známých cílových doplňujících
+otázkách měly oba modely 0/9. V oddělené sadě měly
+oba 0/4 u doptání a 0/4 u doložených poloh.
+Na starším bloku s nádobami měl kandidát 15/36 proti
+14/36. V celé validaci získal 106/471 proti 130/471,
+u známého hrnku oba 120/160, u odděleného hrnku
+1/3 proti 2/3 a u parafrází 1/2 proti 2/2.
+
+Ponechávám referenci. Příště vyzkoušet krátkou
+vyváženou lekci s častějšími doplňujícími otázkami
+a současně měřit, zda se Amy neptá tam, kde už
+polohu zná. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
