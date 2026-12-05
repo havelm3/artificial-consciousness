@@ -5468,6 +5468,39 @@ V další iteraci vyvážit poslední doložená místa u stejného
 předmětu a zkusit kratší scény s jednou konkurenční stopou.
 Test se nepoužil.
 
+## 2026-12-05 — poslední poloha a druhý předmět
+
+Přidal jsem čtyři krátké scény, v nichž druhý předmět
+označuje konkurenční místo. Pro stejnou otázku na hrnek
+se správné místo střídá mezi lavicí a stolem, u ručníku
+mezi pračkou a umyvadlem. Cílem bylo ověřit, zda se Amy
+učí přiřadit stopu ke správnému předmětu. Nepřibyl žádný
+slovní tvar. Audit proti 1489 ostatním záznamům nenašel
+chyby ani varování. Dataset má 1211 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `548bb09b81d34ae7ba5073ca4aeb2d65` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Přidal čtyři scény
+k předchozímu výběru a použil 148 scén z JSONL
+(revize 4586460213155068172). CUDA, 300 kroků, rychlost
+0,000012, seed 41, dávka 2, kontext 256 a 140 validačních
+oken. Ztráta klesla z 0,451159 na 0,389323.
+
+Na čtyřech známých scénách měly oba modely 2/4. Kandidát
+odpověděl v obou scénách s hrnkem „Na stole“ a v obou s
+ručníkem „Na pračce“. Na přímých oddělených otázkách s
+„naposledy“ měly oba 0/4, na scénách s odpovědí začínající
+„Naposledy“ oba 0/8 přesných odpovědí. Správnou předložkovou
+frázi uvedl kandidát v 1/8 a reference ve 2/8.
+
+Kandidát získal na ručníku 29/70 proti 34/70 u reference,
+v celé validaci 97/247 proti 104/247, na známém hrnku
+121/160 proti 120/160 a u odděleného hrnku oba 2/3.
+Parafráze vyšly oběma 2/2. Ponechávám referenci.
+V další iteraci zařadit běžnou scénu z koupelny, v níž se
+oba předměty pohnou a správné místo je pro každý jiné.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
