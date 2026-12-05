@@ -7012,6 +7012,49 @@ uspořádání neukázalo přínos pro přenos. Příště vyzkoušet
 živé dvojice s oddělenou otázkou na polohu každého předmětu
 a měřit, zda se odpověď změní jen u přesunutého předmětu.
 
+
+### 2026-12-05 — Jeden přesun, otázka na každý předmět
+
+V osmi živých scénách dostala Amy dvě samostatné otázky na
+tentýž děj, jednu na přesunutý předmět a druhou na předmět,
+který zůstal na místě. Výchozí model získal 3/8 u přesunutých
+a 2/8 u nepřesunutých předmětů. Žádný celý pár nezodpověděl
+správně. Deset srozumitelných chyb jsem věcně opravil,
+jedna nesrozumitelná odpověď zůstala v přepisu. Po opravě
+Amy správně uvedla, že hrnek zůstal ve dřezu (1/10).
+
+Prvních šest dějů dalo 12 přímých scén a osm živých oprav
+do tréninku. Poslední dva děje daly do validace čtyři
+přímé scény a dvě opravy. Audit prošel bez chyb a varování.
+Přibyl tvar „stát“. Dataset má 1879 tréninkových,
+501 validačních a 33 testovacích scén.
+
+Lokální trénink použil 20 nových a 121 dřívějších scén,
+výchozí checkpoint `2f3bc27725b5468bb646bcb6717b4ef4`,
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávku 2,
+kontext 256 a stejných 140 interních validačních oken.
+Manifest je v adresáři běhu `5667bfb014bb4190856ce1cdaa01f0ce`.
+
+Revize 17281059652126752397 snížila ztrátu z 0,451159
+na 0,369887. Kandidát získal na nových známých scénách
+10/20 proti 5/20. U přímých otázek zůstaly přesunuté
+předměty na 3/6, nepřesunuté stouply z 0/6 na 3/6
+a opravné varianty z 2/8 na 4/8.
+
+Na nových oddělených dějích oba checkpointy získaly
+0/2 u přesunutých předmětů, 2/2 u nepřesunutých
+a 0/2 po opravě. Žádný celý pár nevyšel. Celková validace
+klesla ze 132/501 na 130/501. U ručníku získal kandidát
+34/96 proti 35/96, u žínky 7/34 proti 4/34, u kelímku
+9/39 proti 10/39 a u hrnku 28/72 proti 31/72.
+Na známém hrnku získal 121/160 proti 120/160, na odděleném
+hrnku oba 2/3 a u parafrází oba 2/2.
+
+Ponechávám referenci. Test se nepoužil. Další živé rozhovory
+začnou otázkou na polohu před přesunem a zopakují ji po
+přesunu. Vedle změny hledaného předmětu procvičí případ,
+kdy se pohne jen druhý předmět a odpověď zůstane stejná.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
