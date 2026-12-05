@@ -6739,6 +6739,42 @@ Ponechávám referenci. Příště procvičit na stejném ději
 dvě krátké otázky, jednu na nádobu předmětu a druhou
 na místo nádoby. Test se nepoužil.
 
+## 2026-12-05 — dvě otázky ke společnému přesunu
+
+V deseti rozhovorech jsem se po přesunu nádoby ptal,
+v čem je předmět. Referenční Amy devětkrát uvedla
+srozumitelné chybné místo a jednou nesrozumitelnou
+repliku. Devět chyb jsem jí opravil. Ani po opravě
+neuvedla správnou nádobu. Přepis je v
+`snapshots/transformer/position-live-container-steps/rollout.json`.
+Do tréninku přibylo šest dvojic otázek na nádobu
+a její místo plus čtyři skutečné opravy. Ve validaci
+zůstaly čtyři jiné dvojice a tři opravy. Nesrozumitelná
+replika zůstala v přepisu. Přibyl tvar „čem“. Audity
+nenašly chyby ani varování. Dataset má 1771 tréninkových,
+438 validačních a 33 testovacích scén.
+
+Běh `4fbb6d3b99704a9795918f063c9a2aac` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1771 scén z JSONL (revize 6251273655433962767).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken z úplné validace. Ztráta
+klesla z 1,429460 na 1,148380.
+
+Na známých nových scénách kandidát získal 2/16 proti
+3/16. Na čtyřech oddělených otázkách na nádobu měly
+oba 0/4, při otázce na místo nádoby kandidát 1/4 proti
+2/4, na celých dvojicích oba 0/4 a na opravách oba 0/3.
+Na starším bloku s nádobami měl kandidát 13/36 proti
+14/36. V celé validaci získal 120/438 proti 128/438,
+u známého hrnku oba 120/160, u odděleného hrnku 2/3
+a u parafrází 2/2.
+
+Ponechávám referenci. Příště zařadit krátké scénky
+s vyjmutím předmětu z nádoby a oddělit otázky, zda
+je stále uvnitř, od otázek na jeho nové místo.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
