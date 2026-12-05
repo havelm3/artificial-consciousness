@@ -5138,6 +5138,35 @@ dvojic. Lekce hrnku měla 123/160 známých a znovu
 referenčních 2/3 oddělených scén. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Aktuální a poslední známá poloha ve dvojicích
+
+Přidal jsem čtyři původní scény tvořící dvě dvojice. Hrnek
+nebo ručník se přesune buď na známé místo, nebo neznámo kam.
+Otázka zůstává u každého předmětu stejná. Dataset má 1163
+tréninkových scén. Slovní zásoba se nezměnila. Audit proti
+zbývajícím 1427 záznamům nenašel chyby ani varování.
+
+Běh `b1d2fd4f06294acdbf1991b278e73dc8` doplnil předchozí
+výběr o čtyři scény, celkem použil 284 scén z JSONL
+(revize 11947978610482339413). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,000017, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,317028.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+a 0/4 reference. Kandidát správně označil poslední
+známou polohu hrnku. U ručníku uvedl správné místo bez
+časového upřesnění. Ani jednu dvojici nevyřešil celou.
+Oddělená poslední známá poloha zůstala 0/4. Širší
+validace měla 105/233 proti 104/233 reference a 103/233
+předchozího běhu. Časové skupiny měly 16/32 proti
+referenčním 20/32. Oddělené opravy měly 6/10, dvě
+zopakované chyby a 1/3 celých dvojic. Lekce hrnku
+měla 121/160 známých a 2/3 oddělených scén proti
+referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
