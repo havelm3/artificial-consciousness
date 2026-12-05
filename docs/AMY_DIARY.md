@@ -4626,6 +4626,31 @@ dvojic. Lekce hrnku měla 120/160 známých a 1/3 oddělených
 scén proti referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Odlišné cíle a předchozí polohy nádobí
+
+Přidal jsem čtyři původní scény s talířem, miskou a hrnkem.
+Dvě otázky míří na aktuální místo vedlejšího předmětu a dvě
+na dřívější polohu. Dataset má 1083 tréninkových scén.
+Slovní zásoba se nezměnila. Audit proti zbývajícím 1339
+záznamům nenašel chyby ani varování.
+
+Běh `643b1cb2541949f8bee012807bdb3763` doplnil předchozí
+výběr o čtyři scény, celkem použil 140 scén z JSONL
+(revize 7240059944625040383). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,369687.
+
+Nové známé scény měly 3/4 proti 0/4 u reference i předchozího
+běhu. Oddělené scény s nádobím zůstaly 0/4. Širší validace
+měla 100/225 proti referenčním 103/225 a předchozím 106/225.
+Oddělené opravy měly 7/10, jeden zopakovaný chybný tip
+a 1/3 celých dvojic oproti referenčním 6/10, dvěma chybným
+tipům a 0/3 dvojic. Časové skupiny měly 18/32 proti
+referenčním 20/32, poslední známá poloha 1/4 proti 0/4.
+Známá lekce hrnku zůstala 120/160, oddělená klesla na 0/3
+proti referenčním 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
