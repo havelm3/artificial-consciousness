@@ -7275,6 +7275,102 @@ Ponechávám referenci. Příště zkusím menší cílený výběr
 Zvlášť změřím, zda Amy správně uvede nové místo ve chvíli,
 kdy výchozí místo zůstane ve větě stejně výrazné.
 
+
+### 2026-12-05 — Diagnostika tréninku a generování v Cognia
+
+Přeměřil jsem referenci `2f3bc27725b5468bb646bcb6717b4ef4`
+a kandidáta `8982565a11984161b6c01925419b6acf` bez dalších
+kroků v nainstalovaném CUDA trenéru (`--dry-run`).
+Tréninkový soubor má 241 scén, interní validace 167 a plná
+validace 531. Přesná shoda celých záznamů mezi tréninkem
+a každou z obou validací byla nulová.
+
+| Validační výběr | Výchozí ztráta | Ztráta kandidáta |
+|---|---:|---:|
+| 140 oken z interní sady | 0,451159 | 0,382735 |
+| Všech 167 interních scén | 0,601529 | 0,494542 |
+| Všech 531 validačních scén | 1,419260 | 1,147160 |
+
+Cognia při validační ztrátě předpovídá další token
+se správným dosavadním zněním odpovědi v kontextu.
+Volná generace pokračuje vlastními tokeny. Ztráta klesá
+i na všech 531 scénách, zatímco přesné první odpovědi
+klesly ze 136 na 130. Rozdíl tedy přetrvává i po rozšíření
+výběru. V režimu assistant-only trénování podle zdroje
+pokrývá cílové tokeny po značce asistenta. Předchozí
+chybná replika Amy zapsaná jako text je kontext.
+
+Další nalezený rozdíl je začátek sekvence. Funkce
+`encodeDialogues` v Cognia přidává token BOS před každý
+tréninkový dialog. Stateless HTTP cesta používaná sondou
+Amy na této konfiguraci BPE začíná přímo tokeny promptu.
+
+Na plné validaci kandidát opravil 29 dřívějších chyb
+a ztratil 35 dřívějších správných odpovědí. Ze 401
+chybných odpovědí jich 234 tvořily tři polohy
+„Na komodě“, „Na lavici“ a „Na stole“. Pokles ztráty tedy provázela změna skladby chyb.
+
+V izolované CUDA sondě jsem na všech 531 promptech změnil
+jen přítomnost BOS. Bez BOS sonda na obou checkpointech
+shodně s HTTP vyhodnotila správnost ve všech 531 případech.
+S BOS měla reference 129/531 proti 136/531 bez BOS a kandidát
+131/531 proti 130/531. První odpověď se změnila v 55 scénách
+u reference a v 70 u kandidáta. Na šesti nejnovějších scénách
+měla reference s BOS 1/6 proti 2/6 a kandidát v obou režimech
+1/6. Rozdíl ve formátu tedy má měřitelný dopad. Samotné
+přidání BOS dosavadní chyby spolehlivě neopravilo.
+
+Diagnostika a výstupy obou sond jsou lokálně v
+`snapshots/transformer/diagnose-amy-training`. Pro příští
+trénink vybrat kandidáta podle přímých odpovědí a skutečných
+oprav na pevné oddělené sadě. Konzistentní BOS při tréninku
+i generování ověřit v samostatném pokusu od stejného
+checkpointu se shodnými daty. Test se nepoužil.
+
+
+### 2026-12-05 — Cílové místo zazní před výchozím
+
+U osmi živých příběhů jsem položil zvlášť otázku na polohu
+před přesunem a po něm. Ve všech příbězích zaznělo cílové
+místo dřív než výchozí. Referenční Amy měla 0/8 u výchozí
+polohy a 2/8 u cílové. Na třináct srozumitelných chyb
+dostala věcnou opravu a v obou typech otázek uspěla po
+opravě jednou. Nesrozumitelná replika zůstala v přepisu.
+
+Do tréninku přibylo 12 přímých scén a devět skutečných
+oprav. Dva samostatné děje daly do validace čtyři
+přímé scény a čtyři opravy. Audit prošel bez chyb a varování.
+Přibyl slovní tvar „umyvadle“. Dataset má 2000 tréninkových,
+539 validačních a 33 testovacích scén.
+
+CUDA běh `08079b7d14134a6db9f4c7c62b050ec3` použil
+21 nových scén, 40 starších scén s hrnkem a 40 starších
+scén o poloze a přesunu. Výchozí checkpoint byl
+`2f3bc27725b5468bb646bcb6717b4ef4`. Běh měl 400 kroků,
+rychlost 0,000012, seed 41, dávku 2 a kontext 256.
+Trenér proměřil ztrátu na všech 539 validačních scénách.
+
+V revizi 14765407214648778555 klesla ztráta z 1,416970
+na 1,184360 a checkpoint se uložil. Na známých scénách
+skóre vzrostlo ze 4/21 na 8/21. Výchozí polohy vzrostly
+z 0/6 na 2/6, cílové zůstaly na 2/6, opravy vzrostly
+z 2/9 na 4/9.
+
+Na oddělených dějích oba modely minuly všechny čtyři
+přímé otázky i čtyři opravné varianty. Celková volná
+generace klesla ze 136/539 na 125/539. U ručníku
+kandidát získal 28/126 proti 39/126, u žínky 6/42
+proti 7/42, u kelímku 14/54 proti 10/54 a u hrnku
+32/96 proti 35/96. Známý hrnek dopadl 121/160 proti
+120/160, oddělený hrnek u obou 2/3 a parafráze 1/2
+proti 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště porovnám výuku s krátkou
+větou popisující výsledek události s výukou, kde je
+stejný cíl uveden jen jako součást přesunu. V živých
+rozhovorech ověřím, zda Amy dokáže výslovný výsledek
+použít k opravě prvního tipu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
