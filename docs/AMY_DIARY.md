@@ -4749,6 +4749,31 @@ chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
 120/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Předsíň s širším opakováním
+
+Přidal jsem čtyři původní scény s klíči, brýlemi, kapesníkem
+a čepicí. Dataset má 1103 tréninkových scén. Přibyly tři
+slovní tvary. Audit proti zbývajícím 1359 záznamům nenašel
+chyby, varování ani překryvy.
+
+Běh `0ceab08758454763a0285fedf5058d73` použil JSONL
+předchozího výběru, čtyři nové scény a 64 starších situací
+(32 z obtížnosti context a 32 z multi-object, seed výběru 23).
+Celkem měl 224 scén (revize 12691388423014795268). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA, 600 kroků,
+rychlost 0,000012, seed 23, dávku 2, okno 256 a 140 oken.
+Ztráta klesla z 0,451159 na 0,368930.
+
+Nové známé scény měly 2/4 proti 0/4 u reference i předchozího
+běhu. Oddělená předsíň stoupla z 0/4 na 1/4, širší
+validace z 97/225 na 100/225 proti referenčním 103/225.
+Časové skupiny stouply z 16/32 na 19/32 proti referenčním
+20/32. Nádobí a poslední známá poloha měly 0/4.
+Oddělené opravy zůstaly 6/10, se dvěma chybnými tipy
+a 0/3 celých dvojic. Lekce hrnku měla 120/160 známých
+a 2/3 oddělených scén, stejně jako reference.
+Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
