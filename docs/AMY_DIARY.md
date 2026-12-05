@@ -3546,6 +3546,37 @@ dvojice s běžnými polohami ve stejném formátu, aby
 se oddělil vliv vedlejšího předmětu od četnosti místa.
 Test se nepoužil.
 
+### 5. prosince 2026 Běžné polohy s vedlejším předmětem i bez něj
+
+Přidal jsem čtyři tréninkové a čtyři validační scény.
+Dvojice zachovávají polohu ptaného předmětu a přidávají
+větu o jiné věci. Audit nenašel chyby, varování ani
+přesné překryvy. Sada má 925 tréninkových a 179
+validačních scén.
+
+Běh `28f2137661e0489e93636661849e92be` použil všech
+925 scén (`mixed-common-extra-0828`, verze
+9382346624646721750) a výchozí checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,366406.
+
+Reference dosáhla 85/179, kandidát 82/179. V nové
+čtveřici měli oba 1/4. Ručník na pračce našli u
+jednoho předmětu. Po zmínce o kartáčku u umyvadla
+uvedli jeho polohu. Hrnek na stole oba minuli už
+bez vedlejšího předmětu. V předchozích dvojicích
+s běžnými polohami zůstali na 2/4, u vzácnějších
+poloh kandidát stoupl z 1/4 na 2/4. Miska a kelímek
+stouply z 2/12 na 3/12 a zásuvka z 1/4 na 2/4.
+Krabice zůstala 7/16, časové scény 4/8, hrnek
+120/160 známých a 2/3 oddělených scén.
+
+Výchozí checkpoint ponechávám. Dál zkusím dvojice
+s jednoznačnou polohou a nezávislou změnou pořadí,
+v němž se oba předměty v popisu objeví. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
