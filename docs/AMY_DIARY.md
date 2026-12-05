@@ -5087,6 +5087,30 @@ dvojic. Lekce hrnku měla 117/160 známých a 1/3 oddělených
 scén proti referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Obměna otázky na aktuální polohu
+
+Přidal jsem čtyři původní scény s hrnkem a ručníkem,
+v nichž se střídají otázky s „je“ a „leží“. Dataset má
+1155 tréninkových scén. Slovní zásoba se nezměnila.
+Audit proti zbývajícím 1419 záznamům nenašel chyby ani varování.
+
+Běh `d70a8de7559d4b8fa179815ca42240c8` doplnil předchozí
+výběr o čtyři scény, celkem použil 276 scén z JSONL
+(revize 5606377827041701127). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,00003, seed 67, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,297559.
+
+Nové známé scény měly 4/4 proti 2/4 u reference i předchozího
+běhu. Širší validace klesla ze 109/233 na referenčních
+104/233. Oddělené negace a novější předsíň udržely 2/4.
+Časové skupiny měly 16/32 proti referenčním 20/32,
+poslední známá poloha zůstala 0/4. Oddělené opravy měly
+6/10, dvě zopakované chyby a 1/3 celých dvojic. Lekce
+hrnku měla 122/160 známých a 1/3 oddělených scén proti
+referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
