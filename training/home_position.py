@@ -1048,6 +1048,10 @@ POSITION_CASES = {
         ("Ručník jsem pověsila k umyvadlu. Kelímek jsem dala do dřezu. Ručník zůstal u umyvadla, když jsem kelímek odnesla na stůl.", "Kde je ručník?", "U umyvadla."),
         ("Kapky z kelímku jsem vylila do dřezu. Kelímek jsem dala do dřezu také. Na stole jsem nechala špinavý talíř.", "Kde je kelímek?", "Ve dřezu."),
         ("Na pračku jsem položila ručník. U umyvadla viselo tričko. Ručník jsem nesundala, když jsem tričko odnesla na židli.", "Kde je ručník?", "Na pračce."),
+        ("Při úklidu jsem donesla ručník k umyvadlu. Kelímek jsem vzala z pračky a postavila na stůl.", "Kde je ručník?", "U umyvadla."),
+        ("Při úklidu jsem donesla ručník k umyvadlu. Kelímek jsem vzala z pračky a postavila na stůl.", "Kde je kelímek?", "Na stole."),
+        ("Dítě: Hrnek jsem po čaji dala do dřezu. Máma: Misku jsem pak odnesla na lavici.", "Kde je hrnek?", "Ve dřezu."),
+        ("Dítě: Hrnek jsem po čaji dala do dřezu. Máma: Misku jsem pak odnesla na lavici.", "Kde je miska?", "Na lavici."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1253,6 +1257,10 @@ POSITION_CASES = {
         ("Kelímek a talíř jsem přinesla z lavice. Kelímek jsem dala do dřezu a talíř odložila na stůl.", "Kde je kelímek?", "Ve dřezu."),
         ("V koupelně jsem vzala ručník a tričko ze židle. Ručník jsem pověsila k umyvadlu, tričko jsem položila na pračku.", "Kde je ručník?", "U umyvadla."),
         ("V koupelně jsem vzala ručník a tričko ze židle. Ručník jsem položila na pračku, tričko jsem pověsila k umyvadlu.", "Kde je ručník?", "Na pračce."),
+        ("Když jsem utřela vodu u umyvadla, nechala jsem ručník na pračce. Kelímek jsem odnesla na lavici.", "Kde je ručník?", "Na pračce."),
+        ("Když jsem utřela vodu u umyvadla, nechala jsem ručník na pračce. Kelímek jsem odnesla na lavici.", "Kde je kelímek?", "Na lavici."),
+        ("Po snídani jsem umyl hrnek a položil ho na stůl. Talíř jsem nechal ve dřezu.", "Kde je hrnek?", "Na stole."),
+        ("Po snídani jsem umyl hrnek a položil ho na stůl. Talíř jsem nechal ve dřezu.", "Kde je talíř?", "Ve dřezu."),
     ],
     "test": [
         # The first six cases form the original progression gate.

@@ -4016,6 +4016,36 @@ Referenci ponechávám. Další pokus může cílit na stejnou
 scénu se dvěma různými otázkami, jednou na každý předmět.
 Test se nepoužil.
 
+### 5. prosince 2026 Dvě otázky ke stejné scéně
+
+Přidal jsem dvě tréninkové a dvě validační dvojice, v nichž
+popis zůstává stejný a otázka míří pokaždé na jiný předmět.
+Dataset má 995 tréninkových a 207 validačních scén. Trénink
+nepřidal slovní tvary. Audit obou skupin nenašel chyby,
+varování ani přesné překryvy. Shoda popisu uvnitř dvojice
+je záměrná.
+
+Běh `e3bb62dabe394f56b055a2befb0bcc5f` použil 154 scén
+z JSONL (revize 17957893031021522008), referenci
+`2f3bc27725b5468bb646bcb6717b4ef4`, CUDA, 600 kroků,
+rychlost 0,00002, seed 23, dávku 2, okno 256 a 140 oken
+z původních 167 validačních scén. Ztráta klesla z 0,451159
+na 0,338229.
+
+Na čtyřech známých scénách měly reference, předchozí model
+i kandidát 1/4. Na nových oddělených dvojicích reference i
+kandidát zopakovali stejnou polohu při obou otázkách,
+celkem 2/4 jednotlivých odpovědí a 0/2 celých dvojic.
+Předchozí dvojice s prohozenými polohami zůstaly na 0/4.
+Širší validace byla 95/207 proti referenčním 97/207,
+časové skupiny 18/32 proti 20/32. Na starších kontrastech
+měly oba modely 4/8 jednotlivých scén a 1/4 celých dvojic.
+Oddělené vysvětlující dialogy stouply z 1/4 na 2/4.
+Starší lekce hrnku měla 122/160 známých a 2/3 oddělených
+scén oproti referenčním 120/160 a 2/3. Referenci ponechávám.
+Pro další pokus zkusím dát párovaným otázkám vyšší zastoupení
+ve výběru tréninkových scén. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
