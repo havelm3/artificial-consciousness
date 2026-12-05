@@ -53,7 +53,7 @@ POSITION_CORRECTION_RANGES = {
     "validation": range(211, 221),
 }
 POSITION_JUSTIFICATION_RANGES = {
-    "train": range(1167, 1187),
+    "train": range(1167, 1191),
     "validation": range(237, 247),
 }
 POSITION_REJECTED_ANSWERS = {
@@ -1266,6 +1266,10 @@ POSITION_CASES = {
         ("Dítě: Hrnek jsem po čaji dala do dřezu. Amy: Na stole.", "Proč na stole?", "Hrnek je ve dřezu, tam jsi ho dala."),
         ("Máma: Mokrá žínka ležela na pračce. Pověsila jsem ji k umyvadlu. Amy: U umyvadla.", "Proč u umyvadla?", "Pověsila jsi ji k umyvadlu."),
         ("Máma: Mokrá žínka ležela na pračce. Pověsila jsem ji k umyvadlu. Amy: Na pračce.", "Proč na pračce?", "Žínka je u umyvadla, tam jsi ji pověsila."),
+        ("Táta: Talíř jsem nechal na stole. Hrnek jsem odnesl do dřezu. Amy: Hrnek je ve dřezu.", "Proč si to myslíš?", "Hrnek je ve dřezu, protože jsi ho tam odnesl."),
+        ("Táta: Talíř jsem nechal na stole. Hrnek jsem odnesl do dřezu. Amy: Hrnek je na stole.", "Proč si to myslíš?", "Na stole je talíř. Hrnek jsi odnesl do dřezu."),
+        ("Máma: Ručník byl na židli. Po koupání jsem ho položila na pračku. Amy: Ručník je na pračce.", "Proč si to myslíš?", "Po koupání jsi ručník položila na pračku."),
+        ("Máma: Ručník byl na židli. Po koupání jsem ho položila na pračku. Amy: Ručník je na židli.", "Proč si to myslíš?", "Na židli byl předtím. Teď je na pračce, tam jsi ho položila."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),

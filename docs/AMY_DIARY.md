@@ -5320,6 +5320,34 @@ proti referenčním 20/32. Lekce hrnku měla 98/160 známých
 a 1/3 oddělených scén proti referenčním 120/160 a 2/3.
 Referenci ponechávám. Test se nepoužil.
 
+## 2026-12-05 — stejná otázka po správné i chybné odpovědi
+
+Přidal jsem dva původní domácí dialogy po dvou variantách.
+Otázka „Proč si to myslíš?“ je stejná po správné i chybné
+odpovědi, takže ani v jedné variantě neprozrazuje polohu.
+Správnou odpověď Amy zdůvodní přesunem a chybnou podle něj
+opraví. Nové příklady nepřidaly žádný slovní tvar. Audit
+čtyř scén proti 1469 ostatním nenašel chyby ani varování.
+Dataset má 1191 tréninkových, 247 validačních a 33 testovacích scén.
+
+Běh `60227e882fb54e3398aacd254320e106` začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` a použil 152 scén
+(revize 16428587156152590784), CUDA, 800 kroků, rychlost
+0,000035, seed 41, dávku 2, okno 256 a 140 validačních
+oken. Validační ztráta klesla z 0,451159 na 0,313663.
+
+Na čtyřech známých scénách měly reference i kandidát 0/4
+přesných zdůvodnění. Kandidát v jedné známé opravě uvedl
+správnou polohu ručníku bez opory v ději. Na oddělených
+otázkách uvedl správnou polohu ve 2/5 potvrzení a 0/5
+oprav, bez zdůvodnění ve všech deseti. Reference měla
+4/5 potvrzení a 0/5 oprav polohy.
+
+Celá validace měla 93/247 proti referenčním 104/247.
+Časové skupiny měly 16/32 proti 20/32. Lekce hrnku měla
+104/160 známých a 2/3 oddělených scén proti 120/160
+a 2/3 u reference. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
