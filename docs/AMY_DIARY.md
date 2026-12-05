@@ -4901,6 +4901,32 @@ referenčním 20/32. Nádobí a poslední známá poloha zůstaly
 předsíňových scénách, zhoršila ale oddělenou lekci hrnku.
 Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Střední rychlost učení v předsíni
+
+Přidal jsem čtyři původní krátké scény s brýlemi, čepicí,
+ručníkem a klíči. Dataset má 1127 tréninkových scén.
+Přibylo pět slovních tvarů. Audit proti zbývajícím 1387
+záznamům nenašel chyby ani varování.
+
+Běh `7b94ebfd37de417f8b18626ecd5c2ed1` doplnil předchozí
+výběr o čtyři nové scény, celkem použil 248 scén z JSONL
+(revize 12248338709704990207). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000022, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,324189.
+
+Nové známé scény měly 3/4 proti 2/4 předchozího rychlejšího
+běhu a 1/4 reference. Oddělená nová předsíň udržela
+2/4 proti 0/4 u reference, starší předsíň 1/4 proti 0/4.
+Oddělená lekce hrnku se vrátila na referenční 2/3,
+známá měla 118/160 proti 120/160 u reference. Širší
+validace měla 101/229 proti 103/229 u reference,
+časové skupiny 18/32 proti 20/32. Nádobí zůstalo 0/4,
+poslední známá poloha měla 1/4. Oddělené opravy klesly
+na 5/10 proti referenčním 6/10, s jedním zopakovaným
+chybným tipem a 0/3 dvojic. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
