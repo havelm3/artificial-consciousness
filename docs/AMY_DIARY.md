@@ -5005,6 +5005,34 @@ modely 6/10, kandidát zvládl 1/3 celých dvojic proti
 1/3 oddělených scén proti referenčním 120/160 a 2/3.
 Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Vyloučené místo a vedlejší předmět
+
+Přidal jsem čtyři původní scény, v nichž vyloučenou
+polohu často zaujímá jiný předmět. Dataset má 1143
+tréninkových scén. Přibyly čtyři slovní tvary. Audit
+proti zbývajícím 1407 záznamům nenašel chyby ani varování.
+
+Běh `5a29e6293ee142548793315a44917ad5` doplnil předchozí
+výběr o čtyři scény, celkem použil 264 scén z JSONL
+(revize 1977690380917904288). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,000022, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,307391.
+
+Nové známé scény měly 2/4 stejně jako reference a proti
+0/4 u předchozího běhu. Oddělené negace udržely 2/4
+proti referenční 1/4. Širší validace měla 103/233
+proti 104/233 reference a 105/233 předchozího běhu.
+Nová předsíň zůstala 1/4, nádobí 0/4. Časové skupiny
+měly 18/32 proti referenčním 20/32 a poslední známá
+poloha 1/4 proti referenčním 0/4. Oddělené opravy
+stouply na 7/10 proti referenčním 6/10, se dvěma
+zopakovanými chybami a 1/3 celých dvojic. Lekce hrnku
+měla 119/160 známých a 1/3 oddělených scén proti
+referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
