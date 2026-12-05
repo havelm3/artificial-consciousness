@@ -4468,6 +4468,34 @@ oddělená poslední poloha zůstala 0/4. Starší lekce hrnku
 měla 116/160 známých a 2/3 oddělených scén proti 120/160
 a 2/3 u reference. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Oprava polohy s vedlejším předmětem
+
+Přidal jsem čtyři původní opravné rozhovory, v nichž se
+vedle správného místa zmiňuje poloha jiného předmětu.
+Dataset má 1059 tréninkových scén. Přibyly dva slovní
+tvary. Audit proti zbývajícím 1311 záznamům nenašel chyby
+ani varování. Pole `rejected_answer` zůstalo anotací,
+současný trénink použil opravenou odpověď jako cíl.
+
+Běh `c5b517c01c3e42ef912c9d26488fc36a` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 96 (revize
+7064588325949582063). Z reference `2f3bc27725b5468bb646bcb6717b4ef4`
+použil CUDA, 600 kroků, rychlost 0,00002, seed 41, dávku 2,
+okno 256 a 140 validačních oken. Ztráta klesla z 0,451159
+na 0,355074.
+
+Nové známé scény měly 3/4 oproti 1/4 předchozího běhu
+a 2/4 reference. Celá validace stoupla ze 103/221 na
+108/221. Na původních 211 scénách měl kandidát 103 správných
+odpovědí proti referenčním 97. Na oddělených opravách skóre
+kleslo z 6/10 na 5/10, počet zopakovaných chybných tipů
+klesl ze dvou na jeden a celé dvojice zůstaly na 0/3.
+Časové skupiny měly 19/32 proti referenčním 20/32,
+poslední známá poloha stoupla z 0/4 na 1/4. Starší
+lekce hrnku měla 119/160 známých a 2/3 oddělených proti
+referenčním 120/160 a 2/3. Kvůli regresi v cílové skupině
+oprav ponechávám referenci. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

@@ -49,14 +49,15 @@ POSITION_OTHER_CONTAINER_RANGES = {
     "validation": range(127, 147),
 }
 POSITION_CORRECTION_RANGES = {
-    "train": range(1043, 1055),
+    "train": range(1043, 1059),
     "validation": range(211, 221),
 }
 POSITION_REJECTED_ANSWERS = {
     "train": (
         "Na stole.", "Ve dřezu.", "Na pračce.", "U umyvadla.", "Na stole.",
         "V zásuvce.", "V krabici.", "Na lavici.", "Na stole.", "Na stole.",
-        "U umyvadla.", "U umyvadla.",
+        "U umyvadla.", "U umyvadla.", "Na lavici.", "Na pračce.",
+        "Na stole.", "V zásuvce.",
     ),
     "validation": (
         "Na lavici.", "Na lavici.", "Na židli.", "U umyvadla.", "Ve dřezu.",
@@ -1127,6 +1128,10 @@ POSITION_CASES = {
         ("Amy: Hrnek je na stole. Táta: Ne, na stole zůstal talíř. Hrnek jsem odložil do dřezu.", "Kde je hrnek po opravě?", "Ve dřezu."),
         ("Amy: Ručník je u umyvadla. Dítě: Ne, u umyvadla stojí kelímek. Ručník jsem položila na židli.", "Kde je ručník po opravě?", "Na židli."),
         ("Amy: Ručník je u umyvadla. Dítě: Ne, u umyvadla stojí kelímek. Ručník jsem položila na pračku.", "Kde je ručník po opravě?", "Na pračce."),
+        ("Amy: Hrnek jsem našla na lavici. Máma: Na lavici jsi viděla kelímek. Hrnek jsem nechala na stole, vedle talíře.", "Kde je hrnek po opravě?", "Na stole."),
+        ("Amy: Ručník je na pračce. Táta: Podívej se ještě jednou. Ručník visí u umyvadla. Na pračce zůstalo tričko.", "Kde je ručník po opravě?", "U umyvadla."),
+        ("Amy: Kelímek stojí na stole. Dítě: Ne. Položila jsem ho do dřezu. Na stole je miska.", "Kde je kelímek teď?", "Ve dřezu."),
+        ("Amy: Klíče jsou v zásuvce. Táta: Ne, zůstal tam jen papír. Klíče leží v misce na komodě.", "Kde jsou klíče?", "V misce."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
