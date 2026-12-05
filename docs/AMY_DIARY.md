@@ -4046,6 +4046,33 @@ scén oproti referenčním 120/160 a 2/3. Referenci ponechávám.
 Pro další pokus zkusím dát párovaným otázkám vyšší zastoupení
 ve výběru tréninkových scén. Test se nepoužil.
 
+### 5. prosince 2026 Vyšší zastoupení párovaných otázek
+
+Přidal jsem dvě dvojice otázek k původním rozhovorům
+o ručníku a tričku a o kelímku a hrnku. Dataset má 999
+tréninkových scén. Slovní zásoba se nezměnila. Audit proti
+zbývajícím 1237 záznamům nenašel chyby, varování ani překryvy.
+
+Běh `a23f5e969dca4fb3acf53c4925088bc3` použil 30 tréninkových
+scén se stejným popisem u více otázek a 48 náhodně vybraných
+starších scén (seed výběru 23). Revize JSONL 9950076071228299132.
+Z reference `2f3bc27725b5468bb646bcb6717b4ef4` proběhlo 600
+kroků CUDA s rychlostí 0,00002, seedem 23, dávkou 2 a oknem
+256. Ztráta na 140 oknech klesla z 0,451159 na 0,368050.
+
+Nové známé dvojice měl kandidát správně ve všech čtyřech
+scénách oproti 3/4 reference. Oddělené dvojice se změnou
+otázky zůstaly na 2/4 jednotlivých odpovědí a 0/2 celých
+dvojic. Kandidát znovu zopakoval polohu bez ohledu na
+dotazovaný předmět. Celá validace měla 89/207 proti
+referenčním 97/207, časové skupiny 14/32 proti 20/32
+a oddělené vysvětlující dialogy 0/4 proti 1/4. Starší
+kontrasty zůstaly na 4/8 jednotlivých scén a 1/4 dvojic.
+Známá lekce hrnku klesla ze 120/160 na 117/160, oddělená
+ze 2/3 na 1/3. Referenci ponechávám. Příště vyzkouším
+mezilehlé zastoupení dvojic v pestřejším výběru.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
