@@ -3692,6 +3692,33 @@ příklady s jednoznačnou vazbou předmětu a místa
 v jedné krátké větě i u méně častých odpovědí.
 Test se nepoužil.
 
+### 5. prosince 2026 Přímé pojmenování méně časté polohy
+
+Přidal jsem čtyři tréninkové a čtyři oddělené validační
+scény s jednou krátkou větou o poloze hrnku, ručníku,
+kostky nebo klíčů. Audit nenašel chyby, varování ani
+přesné překryvy. Sada má 945 tréninkových a 195
+validačních scén.
+
+Běh `40e06080e4ec469b9cbebd382f6304f3` použil všech
+945 tréninkových scén (`mixed-direct-0853`, verze
+4936711657960790602) a checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,366176.
+
+Reference dosáhla 94/195, kandidát 91/195. V nové
+čtveřici měli oba 1/4, správně našli hrnek na lavici.
+Ručník na židli, kostku v misce a klíče v zásuvce
+minuli i bez vedlejšího předmětu. Miska a kelímek
+stouply z 2/12 na 3/12 a zásuvka z 1/4 na 2/4.
+Krabice zůstala 7/16, časové scény 4/8, skupina s
+pořadím 4/8 a hrnek 120/160 známých a 2/3 oddělených
+scén. Výchozí checkpoint ponechávám. Příště procvičím
+stejné méně časté polohy i u dalších známých předmětů.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
