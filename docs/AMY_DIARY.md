@@ -3932,6 +3932,32 @@ scény zůstaly správně v 1/4 dvojic. Známá lekce hrnku měla
 Referenci ponechávám. Další pokus může cílit na rozdíl mezi
 dalším přesunem a přesunem jiného předmětu. Test se nepoužil.
 
+### 5. prosince 2026 Přesun jiného předmětu
+
+Přidal jsem čtyři původní scény s návratem předmětu na původní
+místo nebo přesunem jiného předmětu. Dataset má 983 tréninkových
+scén. Přibyl jeden slovní tvar. Audit proti zbývajícím 1213
+záznamům nenašel chyby, varování ani překryvy.
+
+Běh `41809b2f27c1485198bbd7ea6cd174d9` přidal čtyři scény
+k předchozímu výběru, celkem použil 142 scén z JSONL (revize
+17576182497169912663). Začal z ověřené reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly CUDA,
+600 kroků, rychlost 0,00002, seed 23, dávka 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,329214.
+
+Na čtyřech nových známých scénách kandidát dosáhl 2/4 proti
+1/4 předchozího běhu i reference. Oddělené vysvětlující dialogy
+zůstaly 1/4. Široká validace měla 94/199, předchozí běh 93/199
+a reference 95/199. Časové skupiny kandidáta měly 19/32 oproti
+předchozím 18/32 a referenčním 20/32. Obě scény v dvojici
+vyřešil ve 2/4 dvojic oproti referenční 1/4. Hrnek stoupl
+z 2/4 na 3/4, ručník zůstal na 2/4. Starší známá lekce hrnku
+měla 123/160 oproti referenčním 120/160, oddělená zůstala 2/3.
+Referenci ponechávám. Další pokus může ověřit stejné rozlišení
+na nových dvojicích s jinou kombinací domácích předmětů.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
