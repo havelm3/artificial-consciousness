@@ -5376,6 +5376,36 @@ Ponechávám referenci. Příště procvičit stejný typ poslední
 známé polohy s více různými místy a s dalšími domácími předměty.
 Test se nepoužil.
 
+## 2026-12-05 — poslední poloha napříč předměty
+
+Přidal jsem čtyři ručně psané scény s ručníkem, hrnkem,
+kelímkem a brýlemi. Každá spojuje odnesení předmětu s jiným
+posledním známým místem. Cílem bylo omezit hádání místa podle
+druhu předmětu. Nepřibyl žádný slovní tvar. Audit čtyř scén
+proti 1477 ostatním nenašel chyby ani varování. Dataset má
+1199 tréninkových, 247 validačních a 33 testovacích scén.
+
+Běh `22c5e62aef224826b90ed3f1850cb914` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil předchozí výběr
+156 scén a čtyři nové scény z JSONL (revize 12446326050983945518).
+Zvolil jsem kratší běh CUDA s 300 kroky a rychlostí 0,000012,
+seed 41, dávku 2, okno 256 a 140 validačních oken.
+Ztráta klesla z 0,451159 na 0,409997.
+
+Na čtyřech známých scénách kandidát získal 1/4 proti
+referenčním 0/4. Správně uvedl poslední polohu hrnku.
+Na oddělených scénách s cílem „Naposledy“ měly oba modely
+0/8 přesných odpovědí. Kandidát v jedné odpovědi uvedl
+správnou polohu ve dřezu s chybným slovesným tvarem a v jiné
+zaměnil umyvadlo za pračku. Na otázkách o ručníku získal
+28/70 proti 34/70, v širší validaci 85/247 proti 104/247.
+Známé scény hrnku měly 118/160 proti 120/160, oddělené
+scény hrnku 2/3 u obou modelů a parafráze 2/2 u obou.
+
+Ponechávám referenci. V dalším pokusu porovnat současnou a
+poslední známou polohu stejného předmětu při stejné otázce.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
