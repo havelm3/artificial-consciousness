@@ -6363,6 +6363,38 @@ Ponechávám referenci. Příště procvičit i další přesun
 jiného předmětu, při kterém poslední opravená poloha
 zůstává v platnosti. Test se nepoužil.
 
+## 2026-12-05 — po opravě se přesune jiný předmět
+
+V 16 nových rozhovorech referenční Amy odpověděla dvakrát
+správně a čtrnáctkrát uvedla srozumitelné chybné místo.
+Po opravě následoval přesun jiného předmětu. Správná
+poloha předmětu z otázky tedy zůstala stejná.
+Místní přepis je v `snapshots/transformer/position-live-other-object/rollout.json`.
+Osm dvojic je v tréninku a šest oddělených ve validaci.
+Nepřibyl slovní tvar. Audity nenašly chyby ani varování.
+Dataset má 1595 tréninkových, 313 validačních a 33 testovacích scén.
+
+Běh `0ee9aa0c52ee44e798f8e7bbe5acc80d` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech 1595
+tréninkových scén (revize 4049906838179883115).
+V lokálním výběru dostalo všech 16 nových tréninkových
+scén uživatelský značkovač před opravou. CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256 a 140
+oken. Ztráta klesla z 1,060200 na 0,859206.
+
+Ve formátu se značkovačem měly oba modely na známých
+opravách 1/8 a po přesunu jiného předmětu kandidát 0/8
+proti 1/8. Na oddělených opravách měly oba 2/6 a po
+přesunu jiného předmětu 0/6. V běžném formátu získal
+kandidát 107/313 proti 114/313, z toho v novém bloku
+měly oba 2/12. Známý hrnek měl 118/160 proti 120/160,
+oddělený hrnek oba 2/3 a parafráze 2/2.
+
+Ponechávám referenci. Příště zpřehlednit děje tak, aby
+se zpočátku měnil jen předmět v poslední větě a bylo
+možné porovnat, kdy má odpověď zůstat a kdy se změnit.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
