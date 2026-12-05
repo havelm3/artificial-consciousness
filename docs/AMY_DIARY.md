@@ -3489,6 +3489,33 @@ s prohozenými běžnými polohami i v oddělené sadě,
 aby šlo srovnat přenos na časté a vzácné odpovědi.
 Test se nepoužil.
 
+### 5. prosince 2026 Prohození běžných poloh na oddělené validaci
+
+Přidal jsem čtyři tréninkové scény a dvě oddělené
+dvojice s prohozenými běžnými polohami hrnku a ručníku.
+Audit nenašel chyby, varování ani přesné překryvy.
+Sada má 917 tréninkových a 171 validačních scén.
+
+CUDA běh `fe3f5f6216794c5988c8898c7e30a219` použil
+`mixed-familiar-pairs-0818`, verzi dat 17284732293633676773
+a checkpoint `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+Použil všech 917 tréninkových scén, 450 kroků, okno 128,
+dávku 2, rychlost 0,000008, seed 23 a 140 oken z
+dosavadních 167 validačních scén. Ztráta klesla
+z 0,451888 na 0,369361.
+
+Oba modely dosáhly 84/171. Běžné polohy měly shodně
+2/4 a vzácnější polohy 1/4. V každé sadě oba minuli
+alespoň jednu odpověď z každé dvojice, tedy 0/2
+celých dvojic v obou sadách. Miska a kelímek stouply
+z 2/12 na 3/12, zásuvka z 1/4 na 2/4. Krabice
+zůstala na 7/16, časové scény na 4/8 a lekce hrnku
+na 120/160 známých a 2/3 oddělených scén.
+Výchozí checkpoint ponechávám. Další pokus má zkusit
+lépe odlišit popis jednoho předmětu od popisu s vedlejším
+předmětem při zachování stejných cílových odpovědí.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
