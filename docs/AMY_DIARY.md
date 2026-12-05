@@ -6465,6 +6465,39 @@ Ponechávám referenci. Příště změřit, zda Amy rozliší
 samotný předmět přesunu v krátké otázce „Co jsem
 přesunul?“ vedle otázky na polohu. Test se nepoužil.
 
+## 2026-12-05 — který předmět se přesunul
+
+V 12 nových rozhovorech jsem se Amy ptal „Co jsem
+přenesl/a?“. Jedenáctkrát uvedla místo a jednou
+nesrozumitelnou repliku. U srozumitelných chyb jsem jí
+řekl, který předmět byl přesunut. Ani po opravě sama
+správný předmět nepojmenovala. Přepis je v
+`snapshots/transformer/position-live-what/rollout.json`.
+Do tréninku přibylo sedm přímých otázek na předmět,
+sedm jejich oprav a dvě otázky na polohu. Čtyři nové
+děje s otázkami na předmět, opravou a polohou zůstaly
+ve validaci. Nepřibyl žádný slovní tvar. Audity nenašly
+chyby ani varování. Dataset má 1643 tréninkových,
+347 validačních a 33 testovacích scén.
+
+Běh `16abb64c87284c52afcfa767475a0e22` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech 1643
+tréninkových scén z JSONL (revize 1091795853758725417).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken. Ztráta klesla z 1,048000 na
+0,832435.
+
+Na známých nových scénách měly oba modely 2/16.
+V oddělené sadě oba měly 0/4 u přímé otázky na předmět
+i u její opravy. Na polohu odpověděl kandidát správně
+ve 3/4 proti 2/4 u reference. V celé validaci získal
+120/347 proti 122/347, u známého hrnku 121/160 proti
+120/160, u odděleného hrnku oba 2/3 a u parafrází 2/2.
+
+Ponechávám referenci. Příště vyzkoušet vyvážený výběr
+jednoduchých otázek „Co“ a „Kde“, aby trénink nového
+druhu odpovědi v celé sadě nezanikl. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
