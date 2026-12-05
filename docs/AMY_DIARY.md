@@ -5755,6 +5755,44 @@ Ponechávám referenci. Příště zařadit krátké situace
 z předsíně, v nichž se učí poloha klíčů, brýlí a čepice
 i bez přesunu mezi místnostmi. Test se nepoužil.
 
+## 2026-12-05 — kontrolovaný pokus s mezikrokem
+
+Přidal jsem 16 ručně psaných dějů se dvěma přesuny
+a otázkou na současnou polohu. Přibyly tvary „hledala“
+a „kuchyň“. Audit obou variant proti ostatním scénám
+nenašel chyby ani varování. Publikovaná sada obsahuje
+1343 tréninkových, 247 validačních a 33 testovacích scén.
+
+Oba běhy začaly z `2f3bc27725b5468bb646bcb6717b4ef4`
+a použily stejných 283 starších a 16 nových dějů z JSONL.
+Kontrola `b949c2602c7a41f2814429f67237811e` učila jen
+současné místo (revize 18259588198480623373). Varianta
+`d4efd10809b742879d6f3332a02bb475` přidala za stejnou
+první větu větu „Po prvním přesunu byl/a/y …“
+(revize 7542814682412934977). Oba běhy měly CUDA,
+400 kroků, rychlost 0,000012, seed 41, dávku 2,
+kontext 256 a 140 stejných validačních oken.
+Ztráta z 0,451159 klesla na 0,390287 a 0,389381.
+Delší cíle změnily délku tréninkového korpusu a tím
+i složení tokenových oken.
+
+Na známých nových dějích měly oba běhy 5/16 proti 6/16
+u reference. Na čtyřech oddělených dějích z validace
+(indexy 79–82) jsem přidal diagnostickou otázku na polohu
+po prvním přesunu a ponechal původní otázku na konec.
+Všechny modely měly 1/4 správných mezikroků a 0/4 celých
+dvojic. Obě varianty měly v celé validaci 93/247 proti
+104/247, u pořadí 4/12 proti 7/12, u otázky na čas 0/4
+proti 2/4, u ručníku 31/70 proti 34/70, u známého hrnku
+118/160 proti 120/160, u odděleného hrnku všechny 2/3
+a u parafrází 1/2 proti 2/2.
+
+Ponechávám referenci. Připojení mezikroku za konečnou
+odpověď nepřineslo na těchto sondách zlepšení. Další
+porovnání může učit mezikrok jako samostatnou otázku
+s krátkou cílovou odpovědí a odpovídajícím počtem
+kontrolních scén. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
