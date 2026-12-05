@@ -3877,6 +3877,36 @@ oddělená zůstala 2/3. Referenci ponechávám. Další pokus může
 ke stejnému typu přesunu přidat krátké příklady bez průběžného
 pojmenování polohy. Test se nepoužil.
 
+### 5. prosince 2026 Vysvětlující dialogy s průběžnou otázkou
+
+Přidal jsem osm původních rozhovorů rodiče s dítětem.
+Postavy po přesunu pojmenují novou polohu a závěrečná otázka
+ověřuje aktuální či dřívější polohu nebo polohu předmětu,
+který zůstal na místě. Vnitřní repliky jsou součástí scény.
+Dataset má 975 tréninkových scén. Přibylo osm slovních tvarů.
+Audit proti zbývajícím 1201 záznamům nenašel chyby, varování
+ani překryvy.
+
+Běh `bf29dfe567ca4661b72b2aff677ef96c` použil JSONL
+předchozího koupelnového pokusu doplněný o osm dialogů,
+celkem 134 scén (revize 1462367845218423598). Začal ze stejné
+reference `2f3bc27725b5468bb646bcb6717b4ef4` se stejnými
+parametry (CUDA, 600 kroků, rychlost 0,00002, seed 23, dávka 2,
+okno 256, 140 validačních oken). Ztráta klesla z 0,451159
+na 0,340168. Předchozí běh na 126 scénách skončil na 0,334585.
+
+Na osmi nových tréninkových dialozích měla reference 1/8,
+předchozí koupelnový běh 4/8 a nový běh 6/8. Na čtyřech
+samostatně napsaných dialozích mimo trénink a export měly
+všechny tři modely 1/4. Lokální sonda a odpovědi jsou v
+`snapshots/transformer/position-explanatory-dialogues`.
+Celá validace měla postupně 95/199, 93/199 a 94/199.
+Časové skupiny měly 20/32, 18/32 a 18/32. Hrnek i ručník
+zůstaly v kontrastech na 2/4, skóre celých dvojic na 1/4.
+Známá lekce hrnku měla 120/160, 121/160 a 122/160,
+oddělená lekce zůstala 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
