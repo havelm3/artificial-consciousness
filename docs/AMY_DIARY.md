@@ -3607,6 +3607,34 @@ Výchozí checkpoint ponechávám. Další ověření má
 zkřížit pořadí vět s polohou, aby správné odpovědi
 nešlo získat opakováním obvyklého místa. Test se nepoužil.
 
+### 5. prosince 2026 Změna polohy při obou pořadích vět
+
+Přidal jsem čtyři tréninkové a osm validačních scén.
+U každého ptaného předmětu se nezávisle mění jeho poloha
+i pořadí vět. Audit nenašel chyby, varování ani přesné
+překryvy. Sada má 933 tréninkových a 191 validačních scén.
+
+Běh `bb522a332e474c9aa001af4ce9ec0b69` použil všech
+933 tréninkových scén (`mixed-cross-order-0838`, verze
+13946764408776184480) a výchozí checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`. Shodné
+byly CUDA, 450 kroků, okno 128, dávka 2, rychlost
+0,000008, seed 23 a 140 oken z původních 167 scén.
+Ztráta klesla z 0,451888 na 0,364688.
+
+Reference dosáhla 93/191, kandidát 87/191. Oba měli
+v nové osmičce stejné první odpovědi a 4/8. Hrnek
+kladli ve všech variantách do dřezu. Ručník našli
+v obou polohách jen tehdy, když věta o něm byla druhá.
+Krabice zůstala 7/16, miska a kelímek stouply z 2/12
+na 3/12 a zásuvka z 1/4 na 2/4. Časové scény klesly
+ze 4/8 na 3/8, hrnek zůstal na 120/160 známých a
+2/3 oddělených scén.
+
+Výchozí checkpoint ponechávám. Příště zařadím další
+odlišně formulované příklady, kde je ptaný předmět
+zmíněn první. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
