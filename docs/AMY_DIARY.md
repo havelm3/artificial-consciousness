@@ -6601,6 +6601,40 @@ do krabice a zásuvky a dál sbírat skutečné odpovědi
 Amy. Otázky na předmět zůstanou v oddělených sondách.
 Test se nepoužil.
 
+## 2026-12-05 — v krabici, na krabici a vedle ní
+
+V 16 nových rozhovorech o ukládání věcí odpověděla
+referenční Amy čtyřikrát správně, osmkrát srozumitelným
+chybným místem a čtyřikrát nesrozumitelně. Osm věcných
+chyb jsem opravil a zopakoval otázku. Amy se sama
+neopravila ani jednou. Přepis je v
+`snapshots/transformer/position-live-storage/rollout.json`.
+Do tréninku přibyly čtyři opravy a dvanáct přímých
+otázek. Ve validaci zůstaly čtyři jiné děje, každý
+s přímou otázkou a opravou. Přibyl tvar „zavřenou“.
+Audity nenašly chyby ani varování. Dataset má
+1707 tréninkových, 388 validačních a 33 testovacích scén.
+
+Běh `c5e92cf765094c23915b000598710c0c` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1707 tréninkových scén z JSONL (revize 13586617632148045987).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken z úplné validace. Ztráta klesla
+z 1,378550 na 1,132680.
+
+Na známých nových scénách kandidát získal 4/16 proti
+5/16. Na čtyřech oddělených přímých otázkách měly
+oba 0/4. Po opravě měl kandidát 1/4 proti 0/4 a na
+starších blocích s nádobami měly oba 14/36. V celé
+validaci měl kandidát 121/388 proti 124/388. U známého
+hrnku měly oba 120/160, odděleného hrnku 2/3 a
+parafrází 2/2.
+
+Ponechávám referenci. Příště procvičit dvojice, kde
+stejný předmět skončí buď uvnitř krabice, nebo na
+jejím víku, a znovu zapojit skutečné chyby z rozhovorů.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
