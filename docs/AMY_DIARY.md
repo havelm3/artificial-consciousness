@@ -5723,6 +5723,38 @@ a spojit nové situace s koupelnou v krátkých dějích,
 v nichž se poloha mění při přechodu mezi místnostmi.
 Test se nepoužil.
 
+## 2026-12-05 — z koupelny do předsíně
+
+Přidal jsem 16 ručně psaných scén v osmi dvojicích
+s předsíní, koupelnou a kuchyní. Otázky míří na předmět,
+který přešel do jiné místnosti, a na druhý předmět se
+známou polohou. Nepřibyl žádný slovní tvar. Audit proti
+1593 ostatním záznamům nenašel chyby ani varování.
+Dataset má 1327 tréninkových, 247 validačních a 33
+testovacích scén.
+
+Běh `d89afe9b579f470ba0c0a00335fd37ef` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil předchozích 267 a 16 nových scén z JSONL
+(revize 15207934057605407639). CUDA, 400 kroků,
+rychlost 0,000012, seed 41, dávka 2, kontext 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na
+0,390616.
+
+Na známých nových scénách kandidát získal 8/16 proti
+7/16 u reference a oba měly správné obě otázky ve
+2/8 dvojic. Na oddělených otázkách z předsíně měly oba
+0/4 a u přesunu mezi místnostmi oba 3/4. Kandidát měl
+u pořadí 4/12 proti 7/12, u ručníku 31/70 proti 34/70
+a na celé validaci 95/247 proti 104/247. U posledního
+známého místa měly oba 0/8. Známý hrnek měl 119/160
+proti 120/160, oddělený hrnek oba 2/3 a parafráze 1/2
+proti 2/2.
+
+Ponechávám referenci. Příště zařadit krátké situace
+z předsíně, v nichž se učí poloha klíčů, brýlí a čepice
+i bez přesunu mezi místnostmi. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
