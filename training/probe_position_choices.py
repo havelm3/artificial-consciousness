@@ -18,7 +18,9 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--bin-dir", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Programs/Sensory/bin")
     parser.add_argument("--subtract-question-only", action="store_true")
-    parser.add_argument("--cup", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--cup", action="store_true")
+    group.add_argument("--when", action="store_true", help="Rank the times in each held-out scene.")
     parser.add_argument("--compact-chat", action="store_true")
     parser.add_argument("--question-first", action="store_true")
     parser.add_argument("--position-tokenizer", type=Path)
@@ -61,10 +63,17 @@ def main():
         return float(loss.group(1))
 
     cases = [case for case in POSITION_CASES["validation"] if not args.cup or case[1] == CUP_QUESTION]
+    if args.when:
+        cases = [case for case in cases if case[1].startswith("Kdy ")]
     rows = []
     question_only = {}
     for index, (scene, question, expected) in enumerate(cases):
-        choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
+        if args.when:
+            choices = sorted({answer for observation, _, answer in cases if observation == scene})
+            if len(choices) != 2:
+                raise ValueError(f"Expected two time options for {scene!r}")
+        else:
+            choices = sorted({answer for _, query, answer in cases if query == question} | {"Nevím."})
         prompt = position_prompt(scene, question, args.question_first)
         losses = {
             answer: score(f"{index}-{choice}", position_chat_record(prompt, answer, args.compact_chat))
@@ -72,12 +81,13 @@ def main():
         }
         ranking = losses
         if args.subtract_question_only:
-            if question not in question_only:
-                question_only[question] = {
+            key = (question, tuple(choices)) if args.when else question
+            if key not in question_only:
+                question_only[key] = {
                     answer: score(f"question-{index}-{choice}", position_chat_record(question, answer, args.compact_chat))
                     for choice, answer in enumerate(choices)
                 }
-            ranking = {answer: loss - question_only[question][answer] for answer, loss in losses.items()}
+            ranking = {answer: loss - question_only[key][answer] for answer, loss in losses.items()}
         best = min(ranking.values())
         winners = [answer for answer, loss in ranking.items() if loss == best]
         predicted = winners[0] if len(winners) == 1 else None
@@ -87,9 +97,12 @@ def main():
     report = {"schema": "amy-position-choice-probe-v1", "split": "validation",
               "cup": args.cup, "compact_chat": args.compact_chat, "question_first": args.question_first,
               "tokenizer_sha256": hashlib.sha256(tokenizer.read_bytes()).hexdigest() if tokenizer else None,
-              "subtract_question_only": args.subtract_question_only, "question_only_losses": question_only,
+              "subtract_question_only": args.subtract_question_only,
+              "question_only_losses": {str(key): losses for key, losses in question_only.items()},
               "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
               "correct": correct, "cases": rows}
+    if args.when:
+        report["when"] = True
     path = run / "report.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Expected answer ranked first: {correct}/{len(rows)}")

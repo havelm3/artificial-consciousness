@@ -88,6 +88,11 @@ Validační a testový blok mají po jedné oddělené scéně. Sonda vykazuje
 skóre kontrastního bloku v poli `contrast_locations`. Pro ověření efektu
 vyvážení sleduj také výsledky u obou známých poloh a chybějícího údaje.
 
+Sonda `probe_position_choices.py --when --subtract-question-only`
+porovná dva časy z každého odděleného děje podle ztráty odpovědí.
+Report obsahuje skóre s dějem i ztráty pro samotnou otázku.
+Při srovnání s volnou odpovědí uveď také počet celých správných dvojic.
+
 ## Nový běh od začátku
 
 Nová řada checkpointů začíná s náhodnými vahami a stávajícím českým

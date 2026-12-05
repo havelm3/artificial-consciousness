@@ -6001,6 +6001,40 @@ vybrat správný. Tím lze ověřit, zda potíže spočívají
 ve výběru času, ve formulaci odpovědi nebo v obojím.
 Test se nepoužil.
 
+## 2026-12-05 — volná odpověď a výběr času
+
+Přidal jsem 16 ručně psaných scén se střídáním času
+a místa při stejné otázce. Nepřibyl žádný slovní tvar.
+Audit proti 1737 ostatním záznamům nenašel chyby ani
+varování. Dataset má 1455 tréninkových, 263 validačních
+a 33 testovacích scén.
+
+Běh `3b6b4df9c9984283b11bc6b49c9c50d3` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil předchozích
+96 scén a 16 nových z JSONL (revize 8527630061351284330).
+CUDA, 600 kroků, rychlost 0,000035, seed 41, dávka 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,411506.
+
+Na známých nových scénách kandidát získal 7/16 proti
+3/16 u reference. V oddělené sadě „Kdy“ oba volně
+odpověděly správně v 0/8. Při porovnání ztrát dvou
+nabídnutých časů měl kandidát 3/8 a reference 4/8.
+Po odečtení ztrát samotné otázky měly oba 6/8 a 2/4
+úplné dvojice. Jen ze samotné otázky měly oba 3/8
+a 0/4 dvojic. Sonda ukazuje, že popis děje mění
+pořadí odpovědí; osm scén zatím nestačí k odhadu
+obecné úspěšnosti a tato metoda vybírá z nabídky.
+
+Na celé validaci kandidát získal 85/263 proti 107/263,
+u pořadí 5/12 proti 7/12, u časových otázek na polohu
+1/4 proti 2/4, u původního ručníku 30/70 proti 34/70,
+u známého hrnku 112/160 proti 120/160, u odděleného
+hrnku 1/3 proti 2/3 a u parafrází 1/2 proti 2/2.
+Ponechávám referenci. Příště rozšířit oddělené měření
+časových i prostorových dvojic s vyváženými výsledky.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
