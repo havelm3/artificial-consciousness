@@ -108,8 +108,10 @@ podle toho, který předmět zůstal na místě. Když scéna dokládá jen
 poslední známou polohu, odpověď začíná „Naposledy byl…“.
 Dosavadní validace s „Nevím“ slouží i ke srovnání s dřívějšími běhy.
 
-V každé iteraci doplň malou ověřenou várku vlastních scén, zaznamenej
-případné nové slovní tvary a před tréninkem zkontroluj překryv splitů.
+V každé iteraci přidej zpravidla 16 ručně psaných tréninkových scén.
+Střídej děj i otázky a při procvičování rozdílů používej dvojice scén
+se stejným pozorováním a jiným cílovým předmětem. Zaznamenej případné
+nové slovní tvary a před tréninkem zkontroluj překryv splitů.
 Začni kombinováním známých slov. Nové slovo přidej, když má jasnou
 roli v dané lekci, a procvič ho v několika různých situacích.
 Chroma slouží jako inspirace pro styl krátkých výměn.
