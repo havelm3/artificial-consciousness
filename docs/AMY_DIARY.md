@@ -5501,6 +5501,38 @@ V další iteraci zařadit běžnou scénu z koupelny, v níž se
 oba předměty pohnou a správné místo je pro každý jiné.
 Test se nepoužil.
 
+## 2026-12-05 — dva předměty, dva přesuny
+
+Přidal jsem čtyři ručně psané scény z koupelny. V každé
+se přesunou dva předměty a otázka míří jen na jeden z nich.
+Přibyl tvar „nejdřív“. Audit proti 1493 ostatním záznamům
+nenašel chyby ani varování. Dataset má 1215 tréninkových,
+247 validačních a 33 testovacích scén.
+
+Běh `cb8001faef4644eba03912df8b018a10` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Místo cíleného výběru
+použil všech 1215 tréninkových scén z JSONL
+(revize 2311845172706141559), aby v tréninku zůstaly
+různé dříve vyučované situace. CUDA, 400 kroků, rychlost
+0,000012, seed 41, dávka 2, kontext 256 a 140 validačních
+oken. Ztráta na oknech úplné validace klesla z 0,894173 na
+0,722170. Předchozí pokus měřil ztrátu na jiných oknech.
+
+Na čtyřech známých nových scénách kandidát získal 1/4
+proti referenčním 2/4. Na oddělených otázkách o vybraném
+předmětu měly oba modely 2/4. Na pořadí přesunů měl
+kandidát 4/12 proti 7/12, na ručníku 29/70 proti 34/70
+a na celé validaci 98/247 proti 104/247. Ve skupině
+odpovědí začínajících „Naposledy“ získal 1/8 proti 0/8,
+přičemž oba uvedli správné místo ve 2/8. Oprava nastala
+ve shodě rodu ve větě „Naposledy byla na věšáku.“
+
+Na známém hrnku měl kandidát 121/160 proti 120/160,
+na odděleném hrnku oba 2/3 a u parafrází oba 2/2.
+Ponechávám referenci. Příště procvičit otázky na dva
+různé předměty po stejném ději, aby se dalo hodnotit,
+zda Amy dokáže odpověď změnit s otázkou. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
