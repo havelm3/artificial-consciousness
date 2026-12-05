@@ -7191,6 +7191,47 @@ jednoho předmětu. V další lekci bude mít tentýž jednoduchý
 děj dvě možná cílová místa, aby šlo ověřit, zda se odpověď
 změní podle cíle přesunu.
 
+
+### 2026-12-05 — Jeden předmět a dvě možná cílová místa
+
+V deseti živých dvojicích zůstala otázka i začátek příběhu
+stejný a změnilo se cílové místo přesunu. Výchozí Amy
+odpověděla správně v 9/20 jednotlivých scén a v 2/10
+celých dvojic. Ve čtyřech dvojicích zopakovala stejné
+místo i po změně cíle. Z jedenácti věcných oprav
+zvládla jednu ihned, když učitel upřesnil nový cíl hrnku.
+
+Do tréninku přibylo 16 přímých scén a devět skutečných
+oprav. Dva samostatné děje daly do validace čtyři
+přímé scény a dvě opravy. Audit prošel bez chyb a varování.
+Tréninkový slovník se nerozšířil. Dataset má 1958
+tréninkových, 525 validačních a 33 testovacích scén.
+
+CUDA běh `33f0b947aea14202866d476805f1e710` použil
+25 nových a 195 dřívějších scén, checkpoint
+`2f3bc27725b5468bb646bcb6717b4ef4`, 400 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256
+a stejných 140 interních validačních oken.
+
+V revizi 6699087567496500476 klesla ztráta z 0,451159
+na 0,377622 a checkpoint se uložil. Na známých přímých
+scénách vzrostlo skóre ze 7/16 na 9/16 a na celých
+dvojicích z 2/8 na 3/8. Známé opravy stouply z 1/9 na 3/9.
+
+Na oddělených dějích oba modely správně zodpověděly dvě
+ze čtyř přímých otázek. Ani jedna z obou dvojic nebyla
+celá správně a obě opravy zůstaly chybné. Celkově kandidát
+získal 130/525 proti referenčním 134/525. U ručníku měl
+28/106 proti 35/106, u žínky 6/37 proti 5/37, u kelímku
+12/44 proti 10/44 a u hrnku oba 32/78. Známý hrnek dopadl
+119/160 proti 120/160, oddělený hrnek u obou 2/3 a
+parafráze 1/2 proti 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště vedle živých oprav zkusím
+krátkou výuku otázky na konečné místo zvlášť od otázky na
+výchozí místo. Tím lze ověřit, zda se Amy učí směrová slova
+„z“ a „na“ a zda obě místa umí odlišit v novém ději.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
