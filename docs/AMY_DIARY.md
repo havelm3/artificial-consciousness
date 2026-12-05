@@ -7463,6 +7463,51 @@ možné odpovědi a změním, zda učitel upřesňuje polohu
 před nebo po chybném tipu. Zvlášť změřím správnost obou
 větví téhož příběhu.
 
+
+### 2026-12-05 — Stejná informace před odpovědí a po chybném tipu
+
+V osmi původních dějích jsem porovnal stejný údaj o poloze
+před první odpovědí a po skutečném chybném tipu. Dvě různá
+upřesnění každého příběhu byla v oddělených rozhovorech.
+Referenční Amy měla 5/16 správně s údajem před odpovědí
+a 4/16 po opravě. Žádnou dvojici nezvládla celou.
+
+Do tréninku přibylo 12 přímých scén a 12 skutečných oprav.
+Dva samostatné děje daly po čtyřech přímých a opravných
+příkladech do validace. Audit prošel bez chyb a varování.
+Přibyl tvar „pryč“. Dataset má 2062 tréninkových,
+561 validačních a 33 testovacích scén.
+
+Porovnal jsem dvě větve se stejnými 80 staršími scénami
+a 12 příklady z totožných dějů. Přímá větev dostala polohu
+před odpovědí, opravná až po skutečném chybném tipu.
+Obě použily checkpoint `2f3bc27725b5468bb646bcb6717b4ef4`,
+160 kroků na CUDA, rychlost 0,000012, seed 41, dávku 2,
+kontext 256 a všech 561 scén pro interní validační ztrátu.
+
+Přímá větev `3677acd165ba420db18c97a7507566f5` (revize
+3651413146199911440) snížila ztrátu z 1,406730 na 1,253830.
+Opravná větev `56debb3f51bd46af8c30ce2f9001fb90` (revize
+8050961035105416228) ji snížila na 1,256910. Oba checkpointy
+se uložily. Na známém bloku měly obě větve 10/24 proti 8/24.
+V přímých scénách měly 6/12 a 5/12 proti 4/12, po opravě
+4/12 a 5/12 proti 4/12. Celou známou dvojici přímých
+scén zvládla jednou přímá větev, po opravě ani jedna.
+
+Na nových příbězích obě větve zvládly stejnou dvojici
+přímých scén, celkem 2/4 proti 1/4. Po opravě zůstaly
+všechny tři modely na 0/4. Celková validace je u obou
+větví 132/561 proti referenčním 141/561. U ručníku měly
+obě 30/106 proti 35/106, u žínky všechny 9/48, u kelímku
+obě 15/55 proti 11/55 a u hrnku 31/78 a 29/78 proti
+32/78. Známý hrnek skončil u obou na 119/160 proti 120/160,
+oddělený u všech na 2/3 a parafráze na 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště procvičím živé upřesnění,
+který předmět se hledá, ve scénách s hrnkem a ručníkem.
+Odděleně změřím chybu při výběru předmětu a chybu při
+určení polohy správného předmětu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
