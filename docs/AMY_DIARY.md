@@ -6139,6 +6139,42 @@ Ponechávám referenci. Příště sbírat dál skutečné chyby
 a učit opravy spolu s přímými otázkami na odlišné děje,
 aby se dala měřit retence. Test se nepoužil.
 
+## 2026-12-05 — opravy při tréninku na celé sadě
+
+V 16 nových rozhovorech referenční Amy čtyřikrát
+uvedla přesnou polohu, jednou uvedla správné místo
+jako poslední známé a jedenáctkrát uvedla srozumitelné
+chybné místo. U těchto jedenácti jsem jí ukázal větu,
+která polohu dokládá, a otázku zopakoval. Amy po výzvě
+ani jednou neuvedla správné místo. Místní přepis je v
+`snapshots/transformer/position-live-retention/rollout.json`.
+
+Osm opravných dialogů a osm samostatných otázek z jiných
+dějů přibylo do tréninku. Tři další opravy jsou oddělené
+pro validaci. Přibyly tvary „bývaly“ a „mohl“. Audity
+nenašly chyby ani varování. Dataset má 1499 tréninkových,
+277 validačních a 33 testovacích scén.
+
+Běh `fd1ca290421e4017aa171624adad62b6` navázal na
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1499 tréninkových scén z JSONL (revize 14572592135556402036).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken z úplné validace. Ztráta
+klesla z 0,955536 na 0,778083. Oproti cílenému běhu se
+změnil rozsah výběru i počet kroků a rychlost.
+
+Oba modely měly na známých opravách 0/8, na nových
+známých přímých otázkách 4/8, na třech nových
+oddělených opravách 0/3 a na čtyřech z předchozího
+běhu 0/4. Kandidát měl v celé validaci 100/277 proti
+107/277, u známého hrnku 119/160 proti 120/160,
+na odděleném hrnku oba 2/3 a u parafrází oba 2/2.
+
+Ponechávám referenci. Příště v rozhovorech zkusit
+stručně označit, který předmět se pohnul a kam, a porovnat
+to s dosavadní opravou. Oddělené děje zůstanou pro měření.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
