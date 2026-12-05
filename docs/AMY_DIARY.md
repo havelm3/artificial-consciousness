@@ -5293,6 +5293,33 @@ lekce hrnku 109/160 známých a 2/3 oddělených scén proti
 referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Krátká stopa a pestřejší opakování
+
+Přidal jsem dvě původní dvojice „proč“ s hrnkem a žínkou.
+Při potvrzení odpověď přímo zopakuje tvrzení o přesunu,
+při opravě uvede nové místo i stopu. Dataset má 1187
+tréninkových scén. Slovní zásoba se nezměnila. Audit
+proti zbývajícím 1465 záznamům nenašel chyby ani varování.
+
+Běh `9b1916b90304448a85a52cd577fe834c` přidal čtyři
+nové příklady a 80 dřívějších scén, vybraných po čtyřiceti
+z obtížností context a multi-object (seed výběru 23).
+Celkem použil 148 scén z JSONL (revize 12152775600772329988).
+Začal z reference `2f3bc27725b5468bb646bcb6717b4ef4`.
+Parametry byly CUDA, 800 kroků, rychlost 0,000035, seed 41,
+dávka 2, okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,328640.
+
+Čtyři nové známé scény měly 0/4 přesných zdůvodnění
+u všech tří měřených modelů. Na oddělených otázkách
+kandidát správně uvedl polohu ve 3/5 potvrzení, ani v
+jedné z pěti oprav a v žádné nedodal oporu v ději.
+Širší validace stoupla ze 78/247 na 92/247 proti
+referenčním 104/247. Časové skupiny zůstaly 15/32
+proti referenčním 20/32. Lekce hrnku měla 98/160 známých
+a 1/3 oddělených scén proti referenčním 120/160 a 2/3.
+Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
