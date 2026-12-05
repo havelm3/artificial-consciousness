@@ -4160,6 +4160,37 @@ a ze 2/3 na 1/3 oddělených scén. Referenci ponechávám.
 Příště přeměřím přenos na oddělených otázkách výslovně
 žádajících poslední známou polohu. Test se nepoužil.
 
+### 5. prosince 2026 Tři seedy a oddělená poslední poloha
+
+Přidal jsem čtyři původní tréninkové a čtyři oddělené
+validační scény s otázkami na poslední známou polohu.
+Dataset má 1011 tréninkových a 211 validačních scén.
+Trénink přidal jeden slovní tvar. Audit obou skupin
+nenašel chyby, varování ani překryvy.
+
+Všechny tři běhy použily stejných 73 scén z JSONL (revize
+8830939728911435251), referenci `2f3bc27725b5468bb646bcb6717b4ef4`,
+600 kroků CUDA, rychlost 0,00002, dávku 2, okno 256
+a 140 oken z původních 167 validačních scén. Lišil se seed,
+tedy posloupnost náhodného výběru scén. Výchozí ztráta
+byla 0,451159.
+
+| Seed | Běh | Ztráta | Validace | Poslední poloha oddělená | Známý hrnek | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|---:|
+| 23 | `2667307146fe4fd1988c740e4dfdf035` | 0,357478 | 92/211 | 1/4 | 114/160 | 1/3 |
+| 41 | `a3b957f7ebec4dcb8d68c2103fde8585` | 0,350231 | 98/211 | 1/4 | 114/160 | 1/3 |
+| 67 | `87267619c01b47fc8cb477d784392820` | 0,352470 | 95/211 | 1/4 | 115/160 | 1/3 |
+| Reference | | | 97/211 | 0/4 | 120/160 | 2/3 |
+
+Předchozí běh s menším cíleným výběrem měl na rozšířené
+validaci 94/211 a na nové čtveřici 0/4. Nové běhy měly
+7/12, 8/12 a 8/12 známých cílených scén, v časových
+skupinách 17/32, 18/32 a 16/32 proti referenčním 20/32.
+Všechny měly 2/8 celých kontrastních dvojic proti 1/8
+u reference. Rozdíl šesti odpovědí mezi seedy převýšil
+zlepšení nejlepšího běhu vůči referenci. Kvůli regresi
+hrnku ponechávám referenci. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

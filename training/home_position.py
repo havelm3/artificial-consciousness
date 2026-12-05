@@ -1064,6 +1064,10 @@ POSITION_CASES = {
         ("Než jsem umyla talíř, stál kelímek na stole. Sestra si ho pak vzala a z kuchyně odešla.", "Kde byl kelímek naposledy?", "Na stole."),
         ("Klíče jsem viděla v misce. Táta je vyndal, ale neviděla jsem, kam je potom dal.", "Kde byly klíče naposledy?", "V misce."),
         ("Čepici hledám po příchodu domů. Na židli je jen ručník a na lavici leží brýle.", "Kde je čepice?", "Kde jsi ji viděla naposledy?"),
+        ("Táta mi ukázal hrnek ve dřezu. Pak ho vyndal a odnesl. Nevím, kam ho dal.", "Kde byl hrnek naposledy?", "Ve dřezu."),
+        ("Než jsem šla do koupelny, ležel ručník na židli. Potom si ho vzala sestra a já už ho neviděla.", "Kde byl ručník naposledy?", "Na židli."),
+        ("Kelímek stál na pračce vedle ručníku. Máma ho vzala, ale z pokoje jsem neviděla, kam ho odnesla.", "Kde byl kelímek naposledy?", "Na pračce."),
+        ("Brýle ležely na komodě vedle klíčů. Děda si brýle vzal a pak je někam odložil.", "Kde byly brýle naposledy?", "Na komodě."),
     ],
     "validation": [
         ("V koupelně visí ručník u umyvadla.", "Kde je ručník?", "U umyvadla."),
@@ -1273,6 +1277,10 @@ POSITION_CASES = {
         ("Když jsem utřela vodu u umyvadla, nechala jsem ručník na pračce. Kelímek jsem odnesla na lavici.", "Kde je kelímek?", "Na lavici."),
         ("Po snídani jsem umyl hrnek a položil ho na stůl. Talíř jsem nechal ve dřezu.", "Kde je hrnek?", "Na stole."),
         ("Po snídani jsem umyl hrnek a položil ho na stůl. Talíř jsem nechal ve dřezu.", "Kde je talíř?", "Ve dřezu."),
+        ("Když jsem odcházela z koupelny, viděla jsem ručník na lavici. Táta ho pak vzal a místo mi neřekl.", "Kde byl ručník naposledy?", "Na lavici."),
+        ("Před obědem jsem našel hrnek na stole. Bratr ho odnesl, když jsem nesl misku do kuchyně.", "Kde byl hrnek naposledy?", "Na stole."),
+        ("U umyvadla stál kelímek vedle kartáčku. Sestra si kelímek vzala. Nevím, kam s ním šla.", "Kde byl kelímek naposledy?", "U umyvadla."),
+        ("V zásuvce jsem odpoledne zahlédla klíče. Máma je vyndala, ale ze židle jsem pak už na klíče neviděla.", "Kde byly klíče naposledy?", "V zásuvce."),
     ],
     "test": [
         # The first six cases form the original progression gate.
