@@ -4799,6 +4799,30 @@ Lekce hrnku měla 120/160 známých a 1/3 oddělených scén
 proti referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Krátké přesuny v předsíni
+
+Přidal jsem čtyři původní krátké scény, v nichž se poloha
+jednoho předmětu mění a poloha druhého zůstává. Dataset
+má 1111 tréninkových scén. Slovní zásoba se nezměnila.
+Audit proti zbývajícím 1367 záznamům nenašel chyby ani varování.
+
+Běh `92a2217f5d8d4e9bbceb93f2e5b0e93a` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 232
+(revize 13040986549083024720). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,349712.
+
+Nové známé scény měly 2/4 proti 1/4 předchozího běhu
+i reference. Oddělená předsíň zůstala 1/4 proti 0/4
+u reference. Celková validace měla 99/225 proti
+referenčním 103/225, časové skupiny 18/32 proti 20/32.
+Nádobí a poslední známá poloha zůstaly na 0/4. Oddělené
+opravy měly 6/10, dvě zopakované chyby a 0/3 celých dvojic.
+Lekce hrnku měla 120/160 známých a 1/3 oddělených scén
+proti referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
