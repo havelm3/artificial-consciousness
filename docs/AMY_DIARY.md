@@ -6072,6 +6072,39 @@ a zdůvodnění dvěma sondami. V této dávce se obě dovednosti
 učily současně a oddělené měření mělo jen tři děje.
 Test se nepoužil.
 
+## 2026-12-05 — krátká oprava po vlastní odpovědi Amy
+
+Položil jsem referenční Amy 16 nových otázek a požádal ji
+o kontrolu vlastní odpovědi. Místní přepis je v
+`snapshots/transformer/position-live-short/rollout.json`.
+Dvanáct dějů je v tréninku a čtyři ve validaci. Tentokrát
+je cílem jen doložená poloha. Dvě nesrozumitelné repliky
+„V kračce“ zůstaly v tréninkovém kontextu jako autentické
+odpovědi Amy, cíle obsahují správná místa. Audity obou
+přírůstků nenašly chyby ani varování. Dataset má 1475
+tréninkových, 270 validačních a 33 testovacích scén.
+
+Běh `d2c01dbb47a84be9afe5752a12bcf8a0` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil předchozí
+výběr 120 scén a 12 nových z JSONL (revize
+803492830205860772). CUDA, 600 kroků, rychlost 0,000035,
+seed 41, dávka 2, kontext 256 a 140 interních validačních
+oken. Ztráta klesla z 0,451159 na 0,389602.
+
+Na známých nových scénách kandidát získal 9/12 proti
+3/12 u reference. V oddělené sadě měl 1/4 proti 0/4.
+Opravil polohu hrnku ze stolu na lavici. Na ostatních
+dvou chybných replikách polohu neopravil a v jedné
+scéně nepotvrdil správnou repliku. V celé validaci
+měl 89/270 proti 107/270, u ručníku 32/74 proti 36/74
+a u pořadí přesunů 5/12 proti 7/12. U známého hrnku
+měl 119/160 proti 120/160, u odděleného hrnku oba 2/3
+a u parafrází 1/2 proti 2/2.
+
+Ponechávám referenci. Příště rozšířit oddělenou sadu
+o více skutečných chyb a správných odpovědí a porovnat
+opravu s přímou odpovědí na stejný děj. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
