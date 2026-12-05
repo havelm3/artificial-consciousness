@@ -6175,6 +6175,40 @@ stručně označit, který předmět se pohnul a kam, a porovnat
 to s dosavadní opravou. Oddělené děje zůstanou pro měření.
 Test se nepoužil.
 
+## 2026-12-05 — v dialogu je výslovně označen učitel
+
+V 16 nových rozhovorech referenční Amy odpověděla pětkrát
+správně, desetkrát uvedla srozumitelné chybné místo a jednou
+vygenerovala nesrozumitelnou polohu. U deseti věcných chyb
+jsem uvedl krátkou opravu ve tvaru „Učitel: Předmět je na
+místě“ a zopakoval otázku. Amy se opravila v 1/10.
+Místní přepis je v `snapshots/transformer/position-live-role/rollout.json`.
+
+Osm opravných dialogů a osm samostatných otázek z jiných
+dějů přibylo do tréninku. Dvě další opravy jsou oddělené
+pro validaci. Nesrozumitelná replika zůstala v přepisu.
+Přibyl tvar „učitel“. Audity nenašly chyby ani varování.
+Dataset má 1515 tréninkových, 279 validačních a 33 testovacích scén.
+
+Běh `8bf58eecf77d4eb192c374005754ef0b` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použil všech
+1515 tréninkových scén z JSONL (revize 5192723472701198354).
+CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
+kontext 256 a 140 oken z úplné validace. Ztráta klesla
+z 0,874381 na 0,710158 na oknech rozšířené validace.
+
+Na známých opravách kandidát získal 2/8 proti 1/8
+u reference, na známých přímých otázkách měly oba 3/8.
+Na dvou nových oddělených opravách měly oba 0/2 a na
+sedmi dřívějších 0/7. Na celé validaci získal kandidát
+100/279 proti 107/279, na známém hrnku 118/160 proti
+120/160, na odděleném hrnku oba 2/3 a u parafrází oba 2/2.
+
+Ponechávám referenci. Příště ověřit, zda lze učitelovu
+opravu v tréninku předat jako samostatnou uživatelskou
+repliku. Dosavadní označení je uvnitř společného vstupu.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
