@@ -6703,6 +6703,42 @@ nádoby a jejího obsahu. Otázka na předmět uvnitř má
 ukázat, zda Amy zachová vztah při přesunu celé nádoby.
 Test se nepoužil.
 
+## 2026-12-05 — nádoba se přesune i s obsahem
+
+V 12 nových rozhovorech měla referenční Amy uvést nádobu
+i její nové místo. Deset odpovědí bylo srozumitelných,
+ale neúplných nebo věcně chybných, dvě nesrozumitelné.
+Po opravě Amy neuvedla oba údaje společně. Přepis je v
+`snapshots/transformer/position-live-container-moves/rollout.json`.
+Do tréninku přibylo osm přímých otázek s oběma údaji,
+šest oprav a dvě kratší otázky na samotné místo nádoby.
+Čtyři další děje s přímou otázkou a opravou jsou oddělené
+pro validaci. Přibyly tvary „přesunul“ a „uveď“.
+Audity nenašly chyby ani varování. Dataset má 1755
+tréninkových, 427 validačních a 33 testovacích scén.
+
+Běh `0172cfe94835434e962a0a346ae70160` začal z
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální výběr
+použil 16 nových scén, 40 starších scén s nádobami,
+40 scén hrnku a 40 dalších přímých otázek (seed výběru
+23), celkem 136 scén z JSONL (revize 15815325740328208130).
+CUDA, 600 kroků, rychlost 0,000025, seed 41, dávka 2,
+kontext 256 a 140 interních validačních oken.
+Ztráta klesla z 0,451159 na 0,307474.
+
+Na známých nových scénách kandidát získal 2/16 proti
+0/16. Na čtyřech oddělených přímých otázkách i na
+čtyřech opravách měly oba modely 0/4 úplných odpovědí.
+Kandidát například po opravě uvedl „V misce“, ale
+vynechal stůl. Starší otázky o nádobách měly u obou
+14/36. Celá validace měla 110/427 proti 126/427,
+známý hrnek 121/160 proti 120/160, oddělený hrnek
+1/3 proti 2/3 a parafráze 1/2 proti 2/2.
+
+Ponechávám referenci. Příště procvičit na stejném ději
+dvě krátké otázky, jednu na nádobu předmětu a druhou
+na místo nádoby. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
