@@ -4602,6 +4602,30 @@ zvládl jednu celou dvojici ze tří proti referenčním 0/3.
 121/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Kratší scény s miskou a talířem
+
+Přidal jsem čtyři původní krátké scény, dvě o aktuální
+a dvě o dřívější poloze nádobí. Dataset má 1079 tréninkových
+scén. Slovní zásoba se nezměnila. Audit proti zbývajícím
+1335 záznamům nenašel chyby ani varování.
+
+Běh `0c39e0ef6c1f4eb9b13799fd7767008c` použil JSONL
+předchozího výběru a čtyři nové scény, celkem 136
+(revize 17468069898320359229). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,00002, seed 41, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,351899.
+
+Nové známé scény měly 4/4 proti 1/4 předchozího běhu
+i reference. Oddělené scény s nádobím zůstaly na 0/4.
+Celá validace měla 106/225 proti referenčním 103/225.
+Časové skupiny stouply z 18/32 na referenčních 20/32,
+poslední známá poloha zůstala 0/4. Oddělené opravy měly
+referenčních 6/10, dvě odmítnuté odpovědi a 0/3 celých
+dvojic. Lekce hrnku měla 120/160 známých a 1/3 oddělených
+scén proti referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
