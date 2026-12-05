@@ -6888,6 +6888,43 @@ vyváženou lekci s častějšími doplňujícími otázkami
 a současně měřit, zda se Amy neptá tam, kde už
 polohu zná. Test se nepoužil.
 
+
+### 2026-12-05 — Vyvážená lekce s doptáním na polohu
+
+Ve 12 živých rozhovorech odpověděla Amy správně jednou napoprvé.
+Zbylých 11 odpovědí bylo srozumitelných a šlo je věcně opravit.
+V šesti příbězích s neurčenou polohou se Amy správně nedoptala
+ani po učitelově upřesnění.
+
+Do tréninku přibylo devět přímých scén a sedm skutečných oprav.
+Do validace přibyly čtyři samostatné příběhy, každý v přímé
+a opravné variantě. Audit nenašel chyby ani varování.
+Přibyl jeden slovní tvar („jinam“). Dataset má 1835 tréninkových,
+479 validačních a 33 testovacích scén.
+
+Oba běhy začaly z checkpointu
+`2f3bc27725b5468bb646bcb6717b4ef4`. Lokální lekce měla 26
+cílových otázek a 26 odpovědí s doloženou polohou
+(revize 1348364108416125766). Oba běhy použily CUDA,
+seed 41, dávku 2, kontext 256 a 140 interních validačních oken.
+Při 700 krocích s rychlostí 0,000035 ztráta vzrostla
+z 0,451159 na 0,575699 a checkpoint se neuložil.
+Při 400 krocích s rychlostí 0,000012 ztráta klesla na 0,435869
+a uložil se checkpoint `a470c259ce7d4daeb1ef3b88da49f4b1`.
+
+Na 16 známých nových scénách získal kandidát 2/16 proti 1/16.
+Na nových oddělených scénách měly oba modely 0/4 u doptání
+a 0/4 u doložené polohy. V celé validaci získal kandidát
+101/479 proti 130/479, u známého hrnku 114/160 proti 120/160,
+u odděleného hrnku 1/3 proti 2/3 a u parafrází oba 2/2.
+Test se nepoužil.
+
+Referenční checkpoint zůstává výchozím bodem. Příští lekci
+postavit na dvojicích rozhovorů, kde jediná věcná informace
+rozhoduje mezi odpovědí a doptáním, a přimíchat více dřívějších
+scén s doloženou polohou. Opravy dál odvozovat ze skutečných
+srozumitelných chyb.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
