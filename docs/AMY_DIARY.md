@@ -4133,6 +4133,33 @@ celých dvojic. Starší lekce hrnku měla 121/160 známých a
 Referenci ponechávám. Příště zkusím lekci s poslední známou
 polohou v menším cíleném výběru. Test se nepoužil.
 
+### 5. prosince 2026 Cílená lekce poslední známé polohy
+
+Přidal jsem čtyři původní scény s ručníkem, kelímkem,
+klíči a čepicí. Dataset má 1007 tréninkových scén. Přibyly
+dva slovní tvary. Audit proti zbývajícím 1245 záznamům
+nenašel chyby, varování ani překryvy.
+
+Běh `40c8e406f5c44139b84ad2950c031d11` použil JSONL
+s 21 scénami o požadovaném čase nebo doptání a 48 staršími
+scénami (revize 4573692441234731697, seed výběru 23).
+Začal z reference `2f3bc27725b5468bb646bcb6717b4ef4`.
+Parametry byly CUDA, 600 kroků, rychlost 0,00002, seed 23,
+dávka 2, okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,369102.
+
+Na osmi procvičovaných scénách kandidát dosáhl 5/8 proti
+2/8 reference i předchozího běhu. Správně uvedl všech pět
+posledních známých poloh, žádnou ze tří doplňujících otázek.
+Celá validace měla 94/207 proti 97/207 u reference, časové
+skupiny 17/32 proti 20/32. Celé kontrastní dvojice stouply
+z 1/8 na 2/8. Oddělené vysvětlující dialogy zůstaly na 1/4
+a scén bez stopy s odpovědí „Nevím.“ zůstalo 0/11.
+Starší lekce hrnku klesla ze 120/160 na 115/160 známých
+a ze 2/3 na 1/3 oddělených scén. Referenci ponechávám.
+Příště přeměřím přenos na oddělených otázkách výslovně
+žádajících poslední známou polohu. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
