@@ -11,7 +11,7 @@ from home_position import (
     POSITION_ROOM_MOVE_RANGES, POSITION_RETURN_RANGES, POSITION_MOVE_ORDER_RANGES, POSITION_TIME_QUESTION_RANGES,
     POSITION_ENTRYWAY_RANGES, POSITION_OBJECT_QUESTION_RANGES, POSITION_SHARED_LOCATION_RANGES,
     POSITION_CONTAINER_RANGES, POSITION_OTHER_CONTAINER_RANGES, POSITION_CORRECTION_RANGES,
-    POSITION_REJECTED_ANSWERS,
+    POSITION_REJECTED_ANSWERS, POSITION_JUSTIFICATION_RANGES,
 )
 
 
@@ -84,6 +84,9 @@ def export():
                 skills.append("track_multiple_objects")
             if index in POSITION_CORRECTION_RANGES.get(split, ()):
                 skills.append("revise_location_after_correction")
+            if index in POSITION_JUSTIFICATION_RANGES.get(split, ()):
+                offset = index - POSITION_JUSTIFICATION_RANGES[split].start
+                skills.append("justify_correct_location" if offset % 2 == 0 else "justify_location_revision")
             group = "progression_gate" if split == "test" and index < len(POSITION_GATE_CASES) else split
             row = {
                 "id": f"{DOMAIN}-{identity}",

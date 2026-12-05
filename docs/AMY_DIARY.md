@@ -5194,6 +5194,47 @@ chyby a 0/3 dvojic. Lekce hrnku měla 120/160 známých a
 1/3 oddělených scén proti referenčním 120/160 a 2/3.
 Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Otázka „proč“ po správné a chybné odpovědi
+
+Přidal jsem čtyři tréninkové a tři oddělené validační
+dvojice. V každé dvojici mají otázky stejný výchozí děj,
+ale Amy předtím jednou uvedla správnou a podruhé chybnou
+polohu. Člověk se zeptá na zdůvodnění a novou stopu nedodá.
+Odpověď má uvést doloženou polohu a konkrétní důvod.
+Dataset má 1175 tréninkových a 243 validačních scén.
+Přibyly čtyři tréninkové slovní tvary. Audit obou skupin
+nenašel chyby ani varování. Sonda dává těmto odpovědím
+64 tokenů, ostatním nadále 32.
+
+Oba srovnávací běhy začaly z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Použily CUDA,
+1000 kroků, rychlost 0,00004, seed 41, dávku 2, okno 256
+a 140 oken z původních 167 validačních scén. Kontrola
+použila 48 scén opakování a druhý běh přidal osm
+vysvětlujících příkladů. Výchozí ztráta byla 0,451159.
+
+| Varianta | Běh | Revize dat | Ztráta | Celá validace | Oddělený hrnek |
+|---|---|---:|---:|---:|---:|
+| Reference | | | | 104/243 | 2/3 |
+| Kontrola | `1bb023ff5b014422b6b3e98ee843eff7` | 8703050143174423371 | 0,380801 | 92/243 | 2/3 |
+| S otázkami „proč“ | `fc9ac4cfc1584e6fba74e34f3e890260` | 8916340519128583868 | 0,411487 | 89/243 | 1/3 |
+
+Na šesti oddělených otázkách jsem zvlášť zkontroloval
+polohu a oporu odpovědi v ději. Reference potvrdila
+správnou polohu ve 3/3 případech, kontrola ve 2/3
+a kandidát v 1/3. Žádný model správně nezměnil původní
+chybnou odpověď ani nedodal zdůvodnění. Na osmi známých
+scénách měly všechny modely 0/8 přesných vysvětlení.
+Známá lekce hrnku měla 120/160 u reference, 121/160
+u kontroly a 119/160 u kandidáta.
+
+Cílený běh `4b881df0013649a2a6a5f3e9f25013e2` použil
+osm vysvětlujících scén a 16 scén opakování (revize
+10419472491311024291), 650 kroků a rychlost 0,00015.
+Validační ztráta stoupla na 0,570766 a Cognia kandidáta
+neuložila. Referenční checkpoint ponechávám. Test se
+nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího

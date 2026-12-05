@@ -35,6 +35,12 @@ pro samostatný porovnávací trénink.
 Na validaci sleduj přesnou shodu, opakování původní chyby a obě
 odpovědi ve dvojici se stejným chybným tipem a různými opravami.
 
+Dovednosti `justify_correct_location` a `justify_location_revision`
+mají stejný výchozí děj a dvě předchozí odpovědi Amy. Otázka
+„proč“ se ptá na odpověď, kterou Amy právě vyslovila. Správný
+výsledek uvede doloženou polohu a ve stejné větě vysvětlí stopu
+v popisu. Druhý mluvčí při otázce nepřidává nový údaj o poloze.
+
 Volba `--cuda` použije nainstalovaný CUDA trenér Cognia.
 Pro delší dialogy v řadě o šířce 128 lze použít `--sequence-length 256`.
 Volba `--eval-windows` umožňuje použít pevný počet validačních oken.

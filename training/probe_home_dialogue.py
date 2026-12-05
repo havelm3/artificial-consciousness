@@ -17,7 +17,7 @@ from czech_words import word_forms
 
 from home_position import (
     CAPACITY_CASES, CUP_QUESTION, POSITION_BPE_MODELS, POSITION_CASES, POSITION_CONTRAST_RANGES,
-    POSITION_GATE_CASES, POSITION_PARAPHRASES,
+    POSITION_GATE_CASES, POSITION_PARAPHRASES, POSITION_JUSTIFICATION_RANGES,
     position_chat_prompt, position_prompt,
 )
 from position_dataset import load_position_split
@@ -65,10 +65,10 @@ def utf8_server(runner, model, checkpoint, tokenizer):
                 server.terminate()
 
 
-def generate(prompt, runner, model, checkpoint, tokenizer, url):
+def generate(prompt, runner, model, checkpoint, tokenizer, url, max_new_tokens=32):
     utf8_fallback = False
     if url:
-        for limit in range(32, 28, -1):
+        for limit in range(max_new_tokens, max_new_tokens - 4, -1):
             data = json.dumps({"prompt": prompt, "max_new_tokens": limit, "mode": "greedy"}).encode("utf-8")
             request = urllib.request.Request(url + "/generate", data=data,
                                              headers={"Content-Type": "application/json"})
@@ -81,16 +81,16 @@ def generate(prompt, runner, model, checkpoint, tokenizer, url):
                 if error.code == 400:
                     details = error.read()
                     incomplete = b"incomplete UTF-8 string" in details
-                    if incomplete and limit > 29:
+                    if incomplete and limit > max_new_tokens - 3:
                         # Stop before the partial character to preserve the greedy prefix.
                         continue
                     if incomplete or b"invalid UTF-8 byte" in details:
                         utf8_fallback = True
                         break
                 raise
-            status = result["stop_reason"] if limit == 32 else f"utf8_retry_{limit}"
+            status = result["stop_reason"] if limit == max_new_tokens else f"utf8_retry_{limit}"
             return result["text"].strip(), status
-    command = [str(runner), prompt, "32", "--model", str(model),
+    command = [str(runner), prompt, str(max_new_tokens), "--model", str(model),
                "--network", "AmyLanguage", "--artifact", str(checkpoint)]
     if tokenizer:
         command.extend(["--tokenizer", str(tokenizer)])
@@ -158,10 +158,12 @@ def main():
         for scene, question, answer in position_splits[args.split]
     ]
     server = utf8_server(runner, model, checkpoint, tokenizer) if args.transport == "http" else nullcontext()
+    justification = POSITION_JUSTIFICATION_RANGES.get(args.split, ()) if args.suite == "position" else ()
     with server as url:
-        for theme, question, target in cases:
+        for index, (theme, question, target) in enumerate(cases):
             prompt = position_chat_prompt(question, args.compact_chat) if args.chat_format else question + " "
-            completion, status = generate(prompt, runner, model, checkpoint, tokenizer, url)
+            limit = 64 if index in justification else 32
+            completion, status = generate(prompt, runner, model, checkpoint, tokenizer, url, limit)
             if args.suite == "position":
                 first_sentence = re.split(r"[.!?\n]|<\|end\|>", completion, maxsplit=1)[0].strip()
                 matched = first_sentence.casefold() == target.rstrip(".!?").casefold()
@@ -203,6 +205,13 @@ def main():
         report["position_gate_total"] = len(gate_rows)
         print(f"Position test gate passed: {passed} ({gate_matches}/{len(gate_rows)})")
     if args.suite == "position":
+        if justification:
+            report["justification"] = {
+                "max_new_tokens": 64,
+                "confirmation_exact": sum(rows[i]["target_present"] for i in justification[::2]),
+                "revision_exact": sum(rows[i]["target_present"] for i in justification[1::2]),
+                "total_per_kind": len(justification) // 2,
+            }
         if args.split in POSITION_CONTRAST_RANGES:
             contrast_rows = [rows[index] for index in POSITION_CONTRAST_RANGES[args.split]]
             report["contrast_locations"] = {
