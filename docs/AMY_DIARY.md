@@ -4676,6 +4676,32 @@ chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
 120/160 známých a 1/3 oddělených scén proti referenčním
 120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
 
+### 5. prosince 2026 Předsíň propojená s kuchyní a koupelnou
+
+Přidal jsem čtyři původní scény s přesuny mezi předsíní
+a známými místnostmi. Dataset má 1091 tréninkových scén.
+Přibyly dva slovní tvary. Audit proti zbývajícím 1347
+záznamům nenašel chyby ani varování.
+
+Běh `856abf02d4f84d9cb78ddcebd418e12f` doplnil předchozí
+výběr o čtyři nové scény, celkem použil 148 scén z JSONL
+(revize 14414146802268242483). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000012, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,389760.
+Oproti předchozímu běhu se vedle dat lišil seed.
+
+Nové známé scény měly 4/4 proti 3/4 předchozího běhu
+a 2/4 reference. Oddělené předsíňové scény zůstaly 0/4,
+oddělené scény s nádobím klesly z 1/4 na 0/4.
+Širší validace stoupla z 99/225 na 102/225 proti
+referenčním 103/225. Časové skupiny měly 18/32 proti
+referenčním 20/32, poslední známá poloha zůstala 1/4.
+Opravy zůstaly na referenčních 6/10, se dvěma zopakovanými
+chybnými tipy a 0/3 celých dvojic. Lekce hrnku měla
+120/160 známých a 1/3 oddělených scén proti referenčním
+120/160 a 2/3. Referenci ponechávám. Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
