@@ -5111,6 +5111,33 @@ hrnku měla 122/160 známých a 1/3 oddělených scén proti
 referenčním 120/160 a 2/3. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Poslední známá poloha u otázky na současnost
+
+Přidal jsem čtyři původní scény, v nichž je známá dřívější
+poloha a další přesun nemá známý cíl. Odpověď uvádí
+„Naposledy byl…“. Dataset má 1159 tréninkových scén.
+Slovní zásoba se nezměnila. Audit proti zbývajícím
+1423 záznamům nenašel chyby ani varování.
+
+Běh `ce88a52085a745ebbe5a9f360b36f230` doplnil předchozí
+výběr o čtyři scény, celkem použil 280 scén z JSONL
+(revize 11329186491314543122). Začal z reference
+`2f3bc27725b5468bb646bcb6717b4ef4`. Parametry byly
+CUDA, 600 kroků, rychlost 0,000017, seed 67, dávka 2,
+okno 256 a 140 validačních oken. Ztráta klesla
+z 0,451159 na 0,326919. Oproti předchozímu běhu se
+vedle dat snížila rychlost učení.
+
+Nové známé scény měly 0/4 stejně jako předchozí běh
+a proti 1/4 reference. Oddělená poslední známá poloha
+zůstala 0/4. Širší validace měla 103/233 proti 104/233
+u reference, časové skupiny 17/32 proti 20/32. Oddělené
+negace udržely 2/4, novější předsíň klesla na 1/4.
+Oddělené opravy měly 6/10, dvě zopakované chyby a 1/3
+dvojic. Lekce hrnku měla 123/160 známých a znovu
+referenčních 2/3 oddělených scén. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
