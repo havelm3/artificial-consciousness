@@ -4927,6 +4927,31 @@ na 5/10 proti referenčním 6/10, s jedním zopakovaným
 chybným tipem a 0/3 dvojic. Referenci ponechávám.
 Test se nepoužil.
 
+### 5. prosince 2026 Časové dvojice v předsíni a koupelně
+
+Přidal jsem dva původní popisy, ke každému otázku na polohu
+před přesunem a po něm. Dataset má 1131 tréninkových scén.
+Slovní zásoba se nezměnila. Audit proti zbývajícím 1391
+záznamům nenašel chyby ani varování.
+
+Běh `b436dad9b5014a9f9a1bdbb6c63c7016` doplnil předchozí
+výběr o čtyři scény, celkem použil 252 scén z JSONL
+(revize 3456779609653448524). Z reference
+`2f3bc27725b5468bb646bcb6717b4ef4` použil CUDA,
+600 kroků, rychlost 0,000022, seed 23, dávku 2, okno 256
+a 140 validačních oken. Ztráta klesla z 0,451159 na 0,308911.
+
+Nové známé otázky měly 3/4 proti předchozí 1/4 a referenčním
+2/4. Širší validace měla 102/229 proti referenčním 103/229
+a předchozím 101/229. Starší i novější předsíňová validace
+měla 1/4 proti referenčním 0/4. Nádobí stouplo na 1/4,
+poslední známá poloha klesla na 0/4. Časové skupiny
+zůstaly 18/32 proti referenčním 20/32. Na oddělených
+opravách měl kandidát 5/10, dvě zopakované chyby a 0/3
+dvojic. Lekce hrnku měla 122/160 známých a 2/3 oddělených
+scén proti referenčním 120/160 a 2/3. Referenci ponechávám.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
