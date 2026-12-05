@@ -7418,6 +7418,51 @@ se stejnou první chybnou polohou a různou správnou
 polohou, aby šlo oddělit vliv učitelovy věty od opakování
 stejné odpovědi.
 
+
+### 2026-12-05 — Stejný chybný tip, dvě různé opravy
+
+V osmi živých příbězích jsem nejprve nechal cílovou polohu
+neurčenou. Poté jsem Amy ve dvou samostatných pokračováních
+sdělil dvě různé polohy. Obě repliky vycházely ze stejného
+skutečného tipu. V jednom příběhu byla odpověď nesrozumitelná,
+proto má jen varianty s polohou uvedenou přímo. Referenční
+Amy zvládla 7/16 přímých scén a 5/14 oprav. Pouze u jednoho
+děje správně použila obě různá upřesnění.
+
+Prvních šest dějů dalo 12 přímých scén a deset skutečných
+oprav do tréninku. Poslední dva daly čtyři přímé scény a
+čtyři opravy do validace. Audit prošel bez chyb a varování.
+Slovník se nerozšířil. Dataset má 2038 tréninkových,
+553 validačních a 33 testovacích scén.
+
+CUDA běh `70b37010ad48461a80086df08fb6ed7d` použil revizi
+1140451038808514782, 22 nových a 80 dřívějších scén,
+checkpoint `2f3bc27725b5468bb646bcb6717b4ef4`, 160 kroků,
+rychlost 0,000012, seed 41, dávku 2, kontext 256
+a všech 553 validačních scén. Kratší běh měl omezit změny
+v dříve zvládnutých příbězích. Ztráta klesla z 1,404690
+na 1,246150 a checkpoint se uložil.
+
+Na známých scénách kandidát získal 10/22 proti 8/22.
+Přímé odpovědi se zlepšily z 5/12 na 6/12 a opravy
+z 3/10 na 4/10. Žádnou úplnou dvojici známých oprav
+nezvládl ani jeden model.
+
+Na oddělených dějích kandidát získal 1/4 přímo proti 2/4
+a po opravě 1/4 proti 2/4. Referenční model přijal obě
+různá upřesnění v ději se žínkou. Kandidát se opravil jen
+při upřesnění, že žínka je u umyvadla. Celková validace je
+136/553 proti 140/553. U ručníku kandidát získal 32/106
+proti 35/106, u žínky 8/44 proti 9/44, u kelímku 12/51
+proti 10/51 a u hrnku 30/78 proti 32/78. Známý hrnek
+skončil na 122/160 proti 120/160, oddělený hrnek u obou
+na 2/3 a parafráze na 2/2. Test se nepoužil.
+
+Ponechávám referenci. Příště ponechám stejnou otázku i obě
+možné odpovědi a změním, zda učitel upřesňuje polohu
+před nebo po chybném tipu. Zvlášť změřím správnost obou
+větví téhož příběhu.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
