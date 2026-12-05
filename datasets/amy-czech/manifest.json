@@ -34,8 +34,8 @@
       "sha256": "8bcc86506cb1796dcb42a3654728bdeaeef9d5dddc1db40d9786e331c4591b2f"
     },
     "data/home-location/multi-object/train.jsonl": {
-      "rows": 187,
-      "sha256": "cde557098726db4d521093cf4741c29d7668faff032b8413030b0b624d053d11"
+      "rows": 191,
+      "sha256": "aa36afb35fc2596a8a6a56ae71468d68cc1e033a53bdfb3fe23b9dbd361c0c09"
     },
     "data/home-location/multi-object/validation.jsonl": {
       "rows": 163,

@@ -3661,6 +3661,37 @@ Výchozí checkpoint ponechávám. Další pokus může
 pracovat s výběrem podle pořadí zmínek, aby se změnil
 podíl tohoto jevu v tréninku. Test se nepoužil.
 
+### 5. prosince 2026 Vyšší podíl scén s pořadím zmínek
+
+Přidal jsem čtyři tréninkové scény, v nichž se poloha
+hrnku nebo ručníku objeví před polohou jiného předmětu.
+Audit nenašel chyby, varování ani přesné překryvy.
+Sada má 941 tréninkových a 191 validačních scén.
+
+Běh `2907af517daf4fd79fe25c3a7813a9a5` použil
+`mixed-target-focus-0848`, všech 24 scén přidaných
+od pokusu s vedlejším předmětem a náhodný výběr 200
+starších se seedem 23. Verze dat byla 10271354832207382013.
+Výchozí checkpoint byl `2f3bc27725b5468bb646bcb6717b4ef4/language.ctm`.
+CUDA, 450 kroků, okno 128, dávka 2, rychlost 0,000008,
+seed 23 a 140 oken z původních 167 validačních scén.
+Ztráta klesla z 0,451888 na 0,360943.
+
+Kandidát dosáhl 89/191 proti výchozím 93/191.
+V osmi scénách se změnou pořadí a polohy měly oba
+modely stejné výsledky, 4/8. V obou případech ručníku
+chybovaly, když jeho poloha byla zmíněna první.
+Vzácnější prohozené polohy stouply z 1/4 na 2/4,
+běžné klesly z 2/4 na 1/4. Miska a kelímek stouply
+z 2/12 na 3/12, zásuvka zůstala 1/4, krabice 7/16
+a časové scény 4/8. Lekce hrnku měla 120/160 známých
+a 2/3 oddělených scén v obou případech.
+
+Výchozí checkpoint ponechávám. Příště vyzkouším
+příklady s jednoznačnou vazbou předmětu a místa
+v jedné krátké větě i u méně častých odpovědí.
+Test se nepoužil.
+
 ## Co zachycovat při každém pokusu
 
 Deník aktualizovat v každé iteraci tréninku před výběrem dalšího
