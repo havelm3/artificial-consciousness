@@ -6260,8 +6260,13 @@ Oba běhy začaly z `2f3bc27725b5468bb646bcb6717b4ef4`
 a použily všech 1547 tréninkových scén. V kontrole
 `977c5b9e9e344f80bb04a1c64f66516b` (revize 8953729011726269512)
 zůstalo „Učitel:“. Ve variantě `9789cf7514e944c995dab83da4bfa56b`
-(revize 17903302733457252133) byl jen u sedmi nových
-tréninkových oprav nahrazen značkovačem `<|user|>`.
+(revize 17903302733457252133) byl značkou `<|user|>`
+nahrazen u sedmi oprav z předchozí dávky. Nové scény
+byly v pracovním exportu vloženy před předchozí dávku,
+takže indexy pro změnu formátu ukazovaly na starší scény.
+Publikovaný export jsem následně seřadil tak, aby
+dosavadní tréninkové identifikátory a pořadí zůstaly
+zachovány. Uvedené výsledky patří původním exportům.
 CUDA, 400 kroků, rychlost 0,000012, seed 41, dávka 2,
 kontext 256 a stejných 140 validačních oken.
 Ztráta šla z 0,997681 na 0,813788 a 0,814031.
@@ -6275,7 +6280,7 @@ uživatelského značkovače u obou běhů. Výměna značkovače
 v tréninku sama jejich skóre nezměnila.
 
 Na celé rozšířené validaci měly oba běhy 100/287.
-Na původní části měly 99/283 proti referenčním 107/283.
+Na původní části měly 100/283 proti referenčním 107/283.
 Známý hrnek měl u obou 119/160 proti 120/160,
 oddělený hrnek všechny 2/3 a parafráze 2/2.
 Ponechávám referenci. Příště rozšířit oddělenou sondu
